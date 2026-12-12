@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>早稲田人物図鑑 ― キャンパスで会える人たち | ド図鑑ラボ</title>
+<meta name="description" content="大隈講堂、演劇博物館、中央図書館の胸像。早稲田のキャンパスに名前が残る人たちを、図鑑にしました。">
+<meta property="og:title" content="早稲田人物図鑑 ― キャンパスで会える人たち">
+<meta property="og:description" content="毎日通る場所の「あれ誰？」がわかる図鑑。ド図鑑ラボ制作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--enji:#7a1f2b;--enji2:#5c1420;--paper:#f5eedf;--paper2:#ece2cc;--ink:#2b231f;--mute:#6f6358;--gold:#b48a3c;--gold2:#d9b66a;--line:#d8cbb1;
+ --c-found:#7a1f2b;--c-learn:#2f5d62;--c-sport:#3d6b2f;--c-dsh:#8a5a1c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere;
+ background-image:radial-gradient(rgba(120,90,40,.06) 1px,transparent 1px);background-size:5px 5px}
+.serif{font-family:"Shippori Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+a{color:var(--enji)}
+.ib{display:inline-block}
+header.top{background:var(--enji);color:#f7ead0;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(60,10,20,.25)}
+header.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.logo{font-weight:800;letter-spacing:.12em;white-space:nowrap;color:#f7ead0;text-decoration:none;font-size:17px}
+.logo small{font-weight:500;letter-spacing:.06em;opacity:.8;margin-left:8px;font-size:12px}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:#f7ead0;text-decoration:none;white-space:nowrap}
+header.top nav a:hover{color:var(--gold2)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--enji2),var(--enji) 60%,#8b2a36);color:#f8ecd2;text-align:center;padding:72px 20px 84px}
+.hero:after{content:"";position:absolute;inset:auto 0 -1px 0;height:40px;background:var(--paper);clip-path:ellipse(60% 100% at 50% 100%)}
+.hero .kick{letter-spacing:.35em;font-size:13px;color:var(--gold2)}
+.hero h1{margin:.3em 0 .2em;font-size:clamp(34px,7vw,64px);font-weight:800;letter-spacing:.12em;line-height:1.25;
+ background:linear-gradient(100deg,#e9c97f 0%,#fff3d2 35%,#d9b066 55%,#fff0c8 75%,#c99a4c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:shine 9s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.hero p{max-width:640px;margin:0 auto;font-size:16px;color:#f1dfc0}
+.hero .btns{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;letter-spacing:.04em}
+.btn.gold{background:var(--gold2);color:#3b1a10}
+.btn.line{background:transparent;color:#f8ecd2;box-shadow:inset 0 0 0 1.5px #e7cf98}
+.btn.enji{background:var(--enji);color:#fff}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe6a8;opacity:.0;animation:float 9s linear infinite}
+@keyframes float{0%{transform:translateY(20px);opacity:0}20%{opacity:.8}100%{transform:translateY(-120px);opacity:0}}
+main{max-width:1080px;margin:0 auto;padding:10px 18px 40px}
+section{margin:56px 0}
+h2.sec{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:.08em;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2.sec:before{content:"";width:6px;height:1.1em;background:var(--gold);border-radius:3px}
+.lead{color:var(--mute);margin:0 0 22px}
+/* map */
+.mapwrap{background:#fbf6ea;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 24px rgba(90,60,20,.08)}
+.mapwrap svg{width:100%;height:auto;display:block}
+.pin{cursor:pointer}
+.pin circle.dot{transition:r .2s}
+.pin:hover circle.dot,.pin:focus circle.dot{r:13}
+.pin text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fbf6ea;stroke-width:4px}
+.maplist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff8ea;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--enji);color:#fff;border-color:var(--enji)}
+.note{font-size:13px;color:var(--mute)}
+/* cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{position:relative;background:#fffaf0;border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit;
+ transition:transform .25s,box-shadow .25s;box-shadow:0 2px 0 rgba(120,90,40,.08)}
+.card:hover,.card:focus-visible{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 14px 28px rgba(90,40,20,.14);outline:none}
+.seal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:28px;letter-spacing:0;
+ box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 3px 10px rgba(0,0,0,.15);flex:none}
+.card .top{display:flex;gap:12px;align-items:center}
+.card h3{margin:0;font-size:21px;line-height:1.3}
+.card .yr{font-size:12.5px;color:var(--mute)}
+.card .role{font-size:13px;color:var(--enji);font-weight:700;margin-top:10px}
+.card .catch{font-size:14.5px;margin:4px 0 0;word-break:normal;line-break:strict}
+.m-body p,.m-body li,.lead,.bridge p{word-break:normal;line-break:strict}
+.card .tag{position:absolute;right:12px;top:-10px;font-size:11px;background:#f3e3c4;color:#7a4b10;border-radius:999px;padding:2px 8px}
+/* walk */
+.walk{counter-reset:w;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.walk li{counter-increment:w;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.walk li:before{content:counter(w);flex:none;width:30px;height:30px;border-radius:50%;background:var(--enji);color:#fff;display:grid;place-items:center;font-weight:700}
+.walk b{display:block}
+.cta{margin-top:18px;background:var(--enji);color:#f8ecd2;border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta p{margin:0;max-width:560px}
+/* bridge */
+.bridge{background:linear-gradient(135deg,#fff6e2,#f3e5c6);border:1px solid #e3cf9f;border-radius:20px;padding:24px;display:grid;gap:14px}
+.bridge .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bridge h3{margin:0;font-size:24px}
+/* modal */
+dialog{border:none;border-radius:22px;padding:0;max-width:760px;width:calc(100% - 24px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(30,10,10,.45)}
+dialog::backdrop{background:rgba(30,12,10,.55);backdrop-filter:blur(2px)}
+.m-head{background:var(--enji);color:#f8ecd2;padding:22px 22px 18px;display:flex;gap:16px;align-items:center;position:relative}
+.m-head h3{margin:0;font-size:clamp(24px,5vw,32px);line-height:1.25;color:#fff}
+.m-head .kana{font-size:13px;opacity:.85}
+.m-head .role{color:var(--gold2);font-weight:700;font-size:14px}
+.m-close{position:absolute;right:12px;top:10px;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.m-body{padding:18px 22px 24px;max-height:70vh;overflow:auto}
+.m-catch{font-size:18px;font-weight:700;margin:0 0 10px}
+.m-body h4{margin:22px 0 8px;font-size:15px;color:var(--enji);letter-spacing:.08em}
+.life{list-style:none;padding:0;margin:0;border-left:2px solid var(--gold);padding-left:14px}
+.life li{margin:0 0 8px}
+.life b{color:var(--enji);margin-right:8px;white-space:nowrap}
+.place{background:#fff8ea;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px}
+.word{font-size:19px;line-height:1.7;border-left:4px solid var(--enji);padding:4px 0 4px 14px;margin:0}
+.word small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fffaf0;font:inherit;cursor:pointer}
+.quiz button.ok{background:#e3f0dc;border-color:#7da56b}
+.quiz button.ng{background:#f6dcdc;border-color:#c88}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.meet{background:linear-gradient(135deg,#fff3dc,#f1dfba);border:1px solid #dcc08a;border-radius:14px;padding:14px}
+.src{font-size:12.5px;color:var(--mute);padding-left:18px;margin:0}
+footer{background:#2b1d1a;color:#e6d8bf;margin-top:40px}
+footer .in{max-width:1080px;margin:0 auto;padding:32px 18px;display:grid;gap:14px}
+footer a{color:var(--gold2)}
+footer .lab{font-weight:800;letter-spacing:.12em;font-size:18px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:15;background:var(--gold2);color:#3b1a10;border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px}
+@media (max-width:640px){header.top nav{display:none}.hero{padding:56px 16px 70px}.m-body{max-height:64vh}.card h3{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="logo serif" href="#">早稲田人物図鑑<small>ド図鑑ラボ</small></a>
+ <nav><a href="#map">キャンパス略図</a><a href="#people">人物一覧</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a></nav>
+</div></header>
+
+<div class="hero">
+ <div class="dust" id="dust"></div>
+ <div class="kick">DOZUKAN LAB ・ WASEDA PEOPLE</div>
+ <h1 class="serif"><span class="ib">早稲田</span><span class="ib">人物図鑑</span></h1>
+ <p><span class="ib">大隈講堂、演劇博物館、</span><span class="ib">図書館のそばの胸像。</span><br><span class="ib">毎日通るあの場所の</span><span class="ib">「あれ誰？」が、</span><span class="ib">この図鑑でわかります。</span></p>
+ <div class="btns"><a class="btn gold" href="#map">キャンパスで探す</a><a class="btn line" href="#walk">人物さんぽに行く</a></div>
+</div>
+
+<main>
+<section id="map">
+ <h2 class="sec serif">キャンパス略図</h2>
+ <p class="lead"><span class="ib">印を押すと、</span><span class="ib">そこで会える人が出てきます。</span></p>
+ <div class="mapwrap">
+  <svg viewBox="0 0 720 500" role="img" aria-label="早稲田キャンパスの略図" id="mapsvg"></svg>
+ </div>
+ <p class="note">位置はおおよその略図です。建物の中の展示は、開館日をたしかめてから訪ねてください。</p>
+</section>
+
+<section id="people">
+ <h2 class="sec serif">人物一覧</h2>
+ <p class="lead"><span class="ib">早稲田をつくった人、</span><span class="ib">学問と文化を育てた人、</span><span class="ib">スポーツの父たち。</span></p>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="walk">
+ <h2 class="sec serif">人物さんぽ</h2>
+ <p class="lead"><span class="ib">キャンパスをめぐって、</span><span class="ib">人物に会いにいくルートです。</span><span class="ib">ゆっくり歩いて1時間ほどが目安です。</span></p>
+ <ol class="walk" id="walklist"></ol>
+ <div class="cta">
+  <p><b class="serif" style="font-size:20px">みんなで歩く「人物さんぽ」</b><br><span class="ib">ド図鑑ラボのメンバーが案内します。</span><span class="ib">参加は無料、途中で抜けても大丈夫です。</span></p>
+  <a class="btn gold" id="joinBtn" href="#">参加を申し込む</a>
+ </div>
+</section>
+
+<section id="bridge">
+ <h2 class="sec serif">早稲田と同志社をつないだ人</h2>
+ <div class="bridge" id="bridgebox"></div>
+</section>
+</main>
+
+<footer><div class="in">
+ <div class="lab serif">ド図鑑ラボ</div>
+ <div><span class="ib">「興味を持ったもの何でも図鑑に」をテーマに、</span><span class="ib">早稲田大学のOB・OGの有志がつくっています。</span><span class="ib">メンバーは早稲田のニューハーモニーチャーチに通っています。</span></div>
+ <div class="links"><a href="https://dosgozi-beep.github.io/bible-drive/lab/">ド図鑑ラボについて</a><span>／</span><a href="https://dosgozi-beep.github.io/bible-drive/">聖書図鑑 バイブルドライブ</a><span>／</span><a href="#" id="askBtn">この図鑑について質問する</a></div>
+ <div class="note" style="color:#bfae92">この図鑑は早稲田大学の公式のものではありません。内容は早稲田大学・同志社大学などの公開資料で確かめ、各人物のページに出典を記しています。人物の絵は準備中です。</div>
+ <div class="note" style="color:#bfae92">© ド図鑑ラボ</div>
+</div></footer>
+
+<a class="fab" href="https://dosgozi-beep.github.io/bible-drive/">図鑑の本棚へ</a>
+
+<dialog id="dlg"><div id="dlgc"></div></dialog>
+
+<script src="data.js"></script>
+<script>
+/* 申し込み・質問フォームのURL（決まったらここに入れる） */
+const FORM_JOIN = "", FORM_ASK = "";
+const Z = window.ZK, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const catCol = p => `var(--c-${p.cat[0]})`;
+const byId = id => Z.people.find(p => p.id === id) || (Z.bridgePerson.id === id ? Z.bridgePerson : null);
+const first = n => n.replace(/（.*）/,"").slice(0,1);
+
+/* 光の粒 */
+(() => { const d = $("#dust"); for (let i = 0; i < 26; i++) { const e = document.createElement("i"); e.style.left = Math.random()*100+"%"; e.style.top = 40+Math.random()*60+"%"; e.style.animationDelay = (Math.random()*9)+"s"; d.appendChild(e); } })();
+
+/* 略図 */
+(() => {
+ const s = $("#mapsvg"), S = Z.spots;
+ const people = id => Z.people.filter(p => p.place.spot === id);
+ let h = `<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#efe4cc" stroke-width="1"/></pattern></defs>
+ <rect width="720" height="500" fill="url(#g)"/>
+ <path d="M0 470 H720" stroke="#d9c9a6" stroke-width="22"/><text x="20" y="476" font-size="12" fill="#8a7a62">早大通り</text>
+ <path d="M560 0 V500" stroke="#d9c9a6" stroke-width="20"/>
+ <path d="M200 0 V500" stroke="#e3d6b9" stroke-width="12"/>
+ <rect x="230" y="150" width="300" height="290" rx="14" fill="#efe5cf" stroke="#d6c39c"/>
+ <text x="244" y="172" font-size="13" fill="#8a7a62">早稲田キャンパス</text>
+ <rect x="40" y="60" width="150" height="110" rx="12" fill="#eadfc6" stroke="#d6c39c"/>
+ <text x="52" y="80" font-size="12" fill="#8a7a62">中央図書館の一帯</text>
+ <rect x="580" y="360" width="120" height="90" rx="12" fill="#e7dbc0" stroke="#d6c39c"/>
+ <path d="M640 360 v-40" stroke="#c9b48a" stroke-width="6"/>
+ <rect x="510" y="440" width="70" height="20" rx="4" fill="#7a1f2b"/><text x="545" y="455" text-anchor="middle" font-size="11" fill="#fff">正門</text>`;
+ for (const [id, sp] of Object.entries(S)) {
+  const ps = people(id); if (!ps.length) continue;
+  const label = sp.name;
+  h += `<g class="pin" tabindex="0" role="button" data-spot="${id}" aria-label="${esc(label)}">
+   <circle class="dot" cx="${sp.x}" cy="${sp.y}" r="10" fill="#7a1f2b" stroke="#fff" stroke-width="3"/>
+   ${sp.x > 540 ? `<text x="${sp.x - 16}" y="${sp.y + 5}" text-anchor="end">${esc(label)}</text>` : `<text x="${sp.x + 16}" y="${sp.y + 5}">${esc(label)}</text>`}</g>`;
+ }
+ s.innerHTML = h;
+ s.querySelectorAll(".pin").forEach(g => { const go = () => openSpot(g.dataset.spot); g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+})();
+function openSpot(id) {
+ const sp = Z.spots[id], ps = Z.people.filter(p => p.place.spot === id);
+ if (ps.length === 1) return openPerson(ps[0].id);
+ $("#dlgc").innerHTML = `<div class="m-head"><div><div class="role">ここで会える人</div><h3 class="serif">${esc(sp.name)}</h3></div><button class="m-close" aria-label="閉じる">×</button></div>
+  <div class="m-body"><div class="grid">${ps.map(cardHTML).join("")}</div></div>`;
+ bindCards($("#dlgc")); showDlg();
+}
+
+/* カード */
+function cardHTML(p) {
+ return `<button class="card" data-id="${p.id}">${p.bridge ? `<span class="tag">同志社から</span>` : ""}
+  <div class="top"><div class="seal serif" style="background:${catCol(p)}">${esc(first(p.name))}</div>
+  <div><h3 class="serif">${esc(p.name)}</h3><div class="yr">${esc(p.yr)}</div></div></div>
+  <div class="role">${esc(p.role)}</div><p class="catch">${esc(p.catch)}</p></button>`;
+}
+function bindCards(root) { root.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => openPerson(c.dataset.id))); }
+let cur = "all";
+function renderGrid() {
+ const list = Z.people.filter(p => cur === "all" || p.cat.includes(cur));
+ $("#grid").innerHTML = list.map(cardHTML).join(""); bindCards($("#grid"));
+ $("#filters").innerHTML = [{id:"all",name:"すべて"}, ...Z.cats].map(c => `<button class="chip ${c.id === cur ? "on" : ""}" data-c="${c.id}">${esc(c.name)}</button>`).join("");
+ $("#filters").querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { cur = b.dataset.c; renderGrid(); }));
+}
+renderGrid();
+
+/* 人物ページ */
+function openPerson(id) {
+ const p = byId(id); if (!p) return;
+ if (p.id === "niijima") { location.hash = "#bridge"; $("#dlg").close(); return; }
+ const sp = p.place.spot ? Z.spots[p.place.spot] : null;
+ const rel = (p.rel || []).map(byId).filter(Boolean);
+ $("#dlgc").innerHTML = `
+ <div class="m-head"><div class="seal serif" style="background:${catCol(p)};width:72px;height:72px;font-size:32px">${esc(first(p.name))}</div>
+  <div><div class="role">${esc(p.role)}</div><h3 class="serif">${esc(p.name)}</h3><div class="kana">${esc(p.kana)}　${esc(p.yr)}</div></div>
+  <button class="m-close" aria-label="閉じる">×</button></div>
+ <div class="m-body">
+  <p class="m-catch serif">${esc(p.catch)}</p>
+  ${p.story.map(t => `<p>${esc(t)}</p>`).join("")}
+  <h4>キャンパスで会える場所</h4><div class="place">${sp ? `<b>${esc(sp.name)}</b><br>` : ""}${esc(p.place.text)}</div>
+  ${p.word ? `<h4>ことば</h4><blockquote class="word serif">「${esc(p.word.t)}」<small>${esc(p.word.s)}</small></blockquote>` : ""}
+  <h4>生涯</h4><ul class="life">${p.life.map(l => `<li><b>${esc(l[0])}</b>${esc(l[1])}</li>`).join("")}</ul>
+  <h4>豆知識</h4><p>${esc(p.trivia)}</p>
+  ${p.bridgeNote ? `<p class="note">${esc(p.bridgeNote)}</p>` : ""}
+  ${p.bridge ? `<h4>この人の人生を変えた出会い</h4><div class="meet"><b class="serif">新島襄（同志社の創立者）</b><br>${esc(p.name)}は、新島襄の同志社で学びました。新島襄が大切にしたのは、聖書でした。<div class="links" style="margin-top:10px"><a class="btn enji" href="#bridge" data-close>早稲田と同志社をつないだ人</a><a class="btn gold" href="https://dosgozi-beep.github.io/bible-drive/" target="_blank" rel="noopener">聖書図鑑 バイブルドライブへ</a></div></div>` : ""}
+  <h4>クイズ</h4><div class="quiz"><p style="margin:0 0 4px">${esc(p.quiz.q)}</p>${p.quiz.a.map((a, i) => `<button data-i="${i}">${esc(a)}</button>`).join("")}<p class="qr note" aria-live="polite"></p></div>
+  ${rel.length ? `<h4>つながる人</h4><div class="links">${rel.map(r => `<button class="chip" data-rel="${r.id}">${esc(r.name)}</button>`).join("")}</div>` : ""}
+  <h4>出典</h4><ul class="src">${p.src.map(s => `<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul>
+ </div>`;
+ const box = $("#dlgc");
+ box.querySelectorAll(".quiz button").forEach(b => b.addEventListener("click", () => {
+  const ok = +b.dataset.i === p.quiz.c;
+  box.querySelectorAll(".quiz button").forEach(x => { x.disabled = true; if (+x.dataset.i === p.quiz.c) x.classList.add("ok"); });
+  if (!ok) b.classList.add("ng");
+  box.querySelector(".qr").textContent = ok ? "正解です。" : "おしい。正解は緑のものです。";
+ }));
+ box.querySelectorAll("[data-rel]").forEach(b => b.addEventListener("click", () => openPerson(b.dataset.rel)));
+ box.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => $("#dlg").close()));
+ showDlg();
+}
+function showDlg() {
+ const d = $("#dlg"); $("#dlgc").querySelector(".m-close").onclick = () => d.close();
+ if (!d.open) d.showModal(); $("#dlgc").querySelector(".m-body").scrollTop = 0;
+}
+$("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") e.target.close(); });
+
+/* 人物さんぽ */
+$("#walklist").innerHTML = Z.walk.map(id => {
+ const sp = Z.spots[id], ps = Z.people.filter(p => p.place.spot === id);
+ return `<li><div><b class="serif">${esc(sp.name)}</b>${ps.map(p => `<button class="chip" style="margin:4px 6px 0 0" data-id="${p.id}">${esc(p.name)}</button>`).join("")}</div></li>`;
+}).join("");
+$("#walklist").querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => openPerson(b.dataset.id)));
+
+/* 早稲田と同志社 */
+(() => {
+ const b = Z.bridgePerson, ids = ["abe","ukita","onishi"].map(byId);
+ $("#bridgebox").innerHTML = `<div class="row"><div class="seal serif" style="background:var(--c-dsh);width:76px;height:76px;font-size:34px">新</div>
+  <div><div style="color:var(--c-dsh);font-weight:700;font-size:14px">${esc(b.role)}　${esc(b.yr)}</div><h3 class="serif">${esc(b.name)}</h3></div></div>
+  <p style="margin:0">${esc(b.text)}</p>
+  <div class="links">${ids.map(p => `<button class="chip" data-id="${p.id}">${esc(p.name)}</button>`).join("")}</div>
+  <div class="links"><a class="btn enji" href="https://dosgozi-beep.github.io/bible-drive/" target="_blank" rel="noopener">新島襄が大切にした聖書を、図鑑で見る</a></div>
+  <ul class="src">${b.src.map(s => `<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul>`;
+ $("#bridgebox").querySelectorAll("[data-id]").forEach(x => x.addEventListener("click", () => openPerson(x.dataset.id)));
+})();
+
+/* フォーム（未設定なら案内） */
+function formLink(el, url, msg) { el.addEventListener("click", e => { if (url) { el.href = url; el.target = "_blank"; return; } e.preventDefault(); alertBox(msg); }); }
+function alertBox(msg) { $("#dlgc").innerHTML = `<div class="m-head"><div><h3 class="serif">準備中です</h3></div><button class="m-close" aria-label="閉じる">×</button></div><div class="m-body"><p>${esc(msg)}</p></div>`; showDlg(); }
+formLink($("#joinBtn"), FORM_JOIN, "申し込みフォームは準備中です。4月の新歓期間に、ここから申し込めるようになります。");
+formLink($("#askBtn"), FORM_ASK, "質問フォームは準備中です。いただいた質問には、ド図鑑ラボの運営チームがお返事します。");
+</script>
+</body>
+</html>
