@@ -141,7 +141,7 @@ window.ZK = {
   src:[["新島伝の隠れ穴（同志社大学キリスト教文化センター）","https://christian-center.doshisha.ac.jp/files/cc/page/DSW20201028%E6%9C%9B%E6%9C%88%E4%BF%AE%E6%B2%BB.pdf"]]},
  spots:{
   okumahall:{name:"大隈講堂・大隈像", x:640, y:405},
-  ono:{name:"小野記念講堂・小野梓像", x:625, y:300},
+  ono:{name:"小野記念講堂・小野梓像", x:625, y:335},
   aizu:{name:"2号館 會津八一記念博物館", x:290, y:380},
   enpaku:{name:"演劇博物館", x:290, y:210},
   library:{name:"中央図書館（旧安部球場）", x:120, y:110},
