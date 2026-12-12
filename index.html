@@ -76,7 +76,7 @@ section{position:relative;z-index:1;padding:110px 0}
 .card{display:block;text-align:left;background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer}
 .arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--t);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .arch:before{content:"";position:absolute;inset:10px 10px 0 10px;border:1px solid rgba(31,26,23,.14);border-bottom:none;border-radius:999px 999px 0 0;z-index:2}
-.arch img{position:absolute;left:50%;bottom:-2%;height:94%;width:auto;transform:translateX(-50%);transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 12px 14px rgba(40,20,10,.18));z-index:1}
+.arch img{position:absolute;left:50%;bottom:4%;height:86%;width:auto;transform:translateX(-50%);transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 12px 14px rgba(40,20,10,.18));z-index:1}
 .arch .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:96px;color:rgba(31,26,23,.16)}
 .card:hover .arch img,.card:focus-visible .arch img{transform:translateX(-50%) translateY(-10px)}
 .card:hover .arch{transform:translateY(-4px)}
@@ -130,7 +130,8 @@ dialog::backdrop{background:rgba(20,14,10,.62);backdrop-filter:blur(3px)}
 #dlgc{position:relative;max-height:calc(100svh - 24px);overflow:auto}
 .mdl{display:grid;grid-template-columns:380px 1fr}
 .mdl .l{background:var(--t);position:sticky;top:0;align-self:start;height:calc(100svh - 24px)}
-.mdl .l img{position:absolute;left:50%;bottom:0;height:86%;transform:translateX(-50%);filter:drop-shadow(0 14px 18px rgba(40,20,10,.2))}
+.mdl .l img{position:absolute;left:50%;bottom:5%;height:82%;transform:translateX(-50%);filter:drop-shadow(0 14px 18px rgba(40,20,10,.2))}
+.has>.ini{opacity:0}
 .mdl .l .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:200px;color:rgba(31,26,23,.12)}
 .mdl .l .num{position:absolute;top:22px;left:26px;font-family:var(--latin);font-size:46px;color:var(--enji);line-height:1;z-index:2}
 .mdl .r{padding:44px 48px 48px}
@@ -289,7 +290,7 @@ const tint = p => `var(--t-${p.cat[0]})`;
 const byId = id => Z.people.find(p => p.id === id) || (Z.bridgePerson.id === id ? Z.bridgePerson : null);
 const first = n => n.replace(/（.*）/,"").slice(0,1);
 const num = p => String(Z.people.indexOf(p) + 1).padStart(2,"0");
-const fig = p => `<div class="ini">${esc(first(p.name))}</div><img src="img/p/${p.id}.webp" alt="" loading="lazy" onerror="this.remove()">`;
+const fig = p => `<div class="ini">${esc(first(p.name))}</div><img src="img/p/${p.id}.webp?v=2" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()">`;
 const yrL = p => p.yr.replace("–"," — ");
 addEventListener("scroll", () => $("#hd").classList.toggle("solid", scrollY > 40), {passive:true});
 
@@ -370,7 +371,7 @@ function openSpot(id) {
 
 (() => {
  const b = Z.bridgePerson;
- $("#bArch").innerHTML = `<div class="ini">新</div><img src="img/p/niijima.webp" alt="" loading="lazy" onerror="this.remove()">`;
+ $("#bArch").innerHTML = `<div class="ini">新</div><img src="img/p/niijima.webp?v=2" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()">`;
  $("#bridgebox").innerHTML = `<div class="sh" style="margin-bottom:24px;grid-template-columns:auto 1fr"><div class="no">03</div><div><h2><small>Waseda &amp; Doshisha</small><span class="ib">早稲田と同志社を</span><span class="ib">つないだ人</span></h2></div></div>
   <p style="font-family:var(--serif);font-size:22px;margin:0 0 6px;color:#fff">${esc(b.name)}<span class="latin" style="font-size:16px;margin-left:12px;color:#b9c6bf">${yrL(b)}</span></p>
   <p style="margin:0 0 4px;font-size:13px;letter-spacing:.14em;color:var(--gold2)">${esc(b.role)}</p>
