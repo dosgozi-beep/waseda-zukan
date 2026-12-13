@@ -260,6 +260,22 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 @media (max-width:640px){.vcard.nofig{grid-template-columns:1fr}}
 @media (max-width:980px){.hrow{grid-template-columns:110px 1fr 30px;gap:8px 20px}.hrow .ct{grid-column:2/3}.hrow .ar{grid-row:1/3;grid-column:3}.hrow .yr{grid-row:1/3}}
 @media (max-width:640px){.hrow{grid-template-columns:76px 1fr 20px;padding:24px 2px}.hrow .yr{font-size:34px}.hrow h3{font-size:19px}.hrow .ct{font-size:15px}}
+
+/* unsung */
+.unsung{background:#e9e1d1;border-top:1px solid var(--line)}
+.ulist{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.ucard{position:relative;text-align:left;font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 34px 30px 150px;min-height:220px;transition:background .35s}
+.ucard:hover,.ucard:focus-visible{background:rgba(255,255,255,.45)}
+.ucard .q{position:absolute;left:30px;top:26px;width:92px;height:122px;border-radius:999px 999px 4px 4px;border:1.5px dashed rgba(31,26,23,.45);display:grid;place-items:center;font-family:var(--latin);font-size:58px;color:rgba(31,26,23,.35);font-style:italic}
+.ucard .q.named{border-style:solid;font-family:var(--serif);font-style:normal;font-size:40px;color:var(--enji);border-color:rgba(125,29,44,.5)}
+.ucard .date{font-family:var(--latin);font-size:13px;letter-spacing:.16em;color:var(--enji)}
+.ucard h3{margin:6px 0 2px;font-family:var(--serif);font-size:21px;letter-spacing:.06em;line-height:1.5}
+.ucard .tg{font-size:12px;letter-spacing:.14em;color:var(--mute)}
+.ucard .tg b{display:inline-block;border:1px solid var(--ink);padding:0 6px;margin-right:8px;font-family:var(--latin);font-weight:600;letter-spacing:.2em;font-size:10px;color:var(--ink)}
+.ucard .ct{font-family:var(--serif);font-size:16px;line-height:1.9;margin:14px 0 0}
+.mpin.left .l{order:0}
+@media (max-width:980px){.ulist{grid-template-columns:1fr}}
+@media (max-width:640px){.ucard{padding:26px 20px 24px 108px;min-height:180px}.ucard .q{left:18px;width:70px;height:94px;font-size:42px}.ucard .q.named{font-size:30px}.ucard h3{font-size:18.5px}}
 @media (max-width:980px){
  .grid{grid-template-columns:repeat(3,1fr)}
  .hero{grid-template-columns:1fr;min-height:auto;padding-top:96px}
@@ -294,7 +310,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <body>
 <header class="hd" id="hd"><div class="in">
  <a class="brand" href="#top">早稲田人物図鑑<small>DOZUKAN LAB</small></a>
- <nav><a href="#people">人物</a><a href="#visitors">訪れた人</a><a href="#hidden">知る人ぞ知る</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a></nav>
+ <nav><a href="#people">人物</a><a href="#visitors">訪れた人</a><a href="#hidden">知る人ぞ知る</a><a href="#unsung">名もなき人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a></nav>
 </div></header>
 
 <div class="hero" id="top">
@@ -343,8 +359,14 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
  <p class="note rv" style="margin-top:26px">早稲田大学のニュース、早稲田大学歴史館、競技スポーツセンターの記事などをもとにしています。</p>
 </div></section>
 
+<section class="unsung" id="unsung"><div class="wrap">
+ <div class="sh rv"><div class="no">04</div><div><h2><small>Unsung</small><span class="ib">名もなき</span><span class="ib">人たち</span></h2></div><p>名前は残っていない、あるいは誰にも知られていない。それでも、その人がいなければ、いまの早稲田はちがう姿だったかもしれません。</p></div>
+ <div class="ulist" id="ulist"></div>
+ <p class="note rv" style="margin-top:26px">早稲田大学のニュース、早稲田ウィークリーの記事をもとにしています。</p>
+</div></section>
+
 <section id="walk"><div class="wrap">
- <div class="sh rv"><div class="no">04</div><div><h2><small>Campus Walk</small>人物さんぽ</h2></div><p>キャンパスをめぐって、人物に会いにいくルートです。ゆっくり歩いて1時間ほどが目安です。</p></div>
+ <div class="sh rv"><div class="no">05</div><div><h2><small>Campus Walk</small>人物さんぽ</h2></div><p>キャンパスをめぐって、人物に会いにいくルートです。ゆっくり歩いて1時間ほどが目安です。</p></div>
  <div class="mapbox">
   <div class="mapsvg rv"><div class="mapscroll"><div class="mapinner" id="mapinner"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg class="mapov" id="mapov" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="mappins"></div></div></div><p class="note" style="margin:10px 0 0">地図データ © OpenStreetMap contributors。建物の中の展示は、開館日をたしかめてから訪ねてください。<span class="sp-only">（地図は横にスクロールできます）</span></p></div>
   <div class="rv">
@@ -438,7 +460,7 @@ function openPerson(id) {
  show();
 }
 /* 早稲田を訪れた人たち */
-const ALLV = () => [...(Z.visitors || []), ...(Z.hidden || [])];
+const ALLV = () => [...(Z.visitors || []), ...(Z.hidden || []), ...(Z.unsung || [])];
 const VT = ["#e7d6cf","#dfe3d6","#e6dcc7","#d9e1e1"];
 const vfig = (v, i) => v.noimg ? "" : `<div class="vfig" style="--vt:${VT[i % 4]}"><img src="img/v/${v.id}.webp?v=1" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`;
 const stampHTML = v => `<span class="stamp" aria-hidden="true"><span><b>${v.y}</b><i>WASEDA</i></span></span>`;
@@ -453,9 +475,14 @@ const spotName = id => id && Z.spots[id] ? Z.spots[id].name : "";
  box.innerHTML = [...Z.hidden].sort((a, b) => a.y - b.y).map(v => `<li class="rv"><button class="hrow" data-v="${v.id}"><div class="yr">${v.y}<small>${esc(v.date.replace(/^\d{4}年/, "") || "　")}</small></div><div><h3>${esc(v.name)}</h3><div class="en">${esc(v.en)}</div><div class="tg">${esc(v.tag)}${v.yr ? "　" + esc(v.yr) : ""}</div></div><p class="ct">${esc(v.catch)}</p><span class="ar">→</span></button></li>`).join("");
  box.querySelectorAll(".hrow").forEach(c => c.onclick = () => openVisitor(c.dataset.v));
 })();
+(function () {
+ const box = $("#ulist"); if (!box || !Z.unsung) return;
+ box.innerHTML = Z.unsung.map(v => `<button class="ucard rv" data-v="${v.id}"><span class="q${v.unknown ? "" : " named"}" aria-hidden="true">${v.unknown ? "?" : esc(v.name[0])}</span><div class="date">${esc(v.date)}</div><h3>${esc(v.name).replace("した", "した<wbr>")}</h3><div class="tg">${v.unknown ? "<b>NAME UNKNOWN</b>" : ""}${esc(v.tag)}</div><p class="ct">${esc(v.catch)}</p></button>`).join("");
+ box.querySelectorAll(".ucard").forEach(c => c.onclick = () => openVisitor(c.dataset.v));
+})();
 function openVisitor(id) {
  const v = ALLV().find(x => x.id === id);
- $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div class="vmdl">${stampHTML(v)}<div class="eyebrow">${v.noimg ? "Hidden Visitors" : "Visitors' Book"}</div><div class="vhead${v.noimg ? " nofig" : ""}">${vfig(v, Z.visitors.indexOf(v))}<div><div class="date" style="font-family:var(--latin);letter-spacing:.16em;color:var(--enji);margin-top:14px">${esc(v.date)}</div><h3 class="serif" style="font-size:clamp(26px,3.6vw,36px);margin:4px 0 0;letter-spacing:.06em;line-height:1.35">${esc(v.name)}</h3><div style="font-family:var(--latin);font-style:italic;color:var(--mute);font-size:17px">${esc(v.en)}${v.yr ? "　" + esc(v.yr) : ""}</div><div style="font-size:13px;letter-spacing:.12em;color:var(--ink2);margin-top:4px">${esc(v.tag)}</div></div></div>
+ $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div class="vmdl">${stampHTML(v)}<div class="eyebrow">${(Z.unsung || []).includes(v) ? "Unsung" : v.noimg ? "Hidden Visitors" : "Visitors' Book"}</div><div class="vhead${v.noimg ? " nofig" : ""}">${vfig(v, Z.visitors.indexOf(v))}<div><div class="date" style="font-family:var(--latin);letter-spacing:.16em;color:var(--enji);margin-top:14px">${esc(v.date)}</div><h3 class="serif" style="font-size:clamp(26px,3.6vw,36px);margin:4px 0 0;letter-spacing:.06em;line-height:1.35">${esc(v.name)}</h3><div style="font-family:var(--latin);font-style:italic;color:var(--mute);font-size:17px">${esc(v.en)}${v.yr ? "　" + esc(v.yr) : ""}</div><div style="font-size:13px;letter-spacing:.12em;color:var(--ink2);margin-top:4px">${esc(v.tag)}</div></div></div>
  <p class="serif" style="font-size:19px;line-height:1.85;margin:24px 0 18px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);clear:both">${esc(v.catch)}</p>
  <p style="line-height:2.05">${esc(v.story)}</p>
  ${v.spot ? `<p style="margin-top:20px"><a class="btn" href="#walk" data-close>地図で「${esc(spotName(v.spot))}」を見る <span class="ar">→</span></a></p>` : ""}
@@ -486,9 +513,9 @@ $("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") e.target.c
   <g transform="translate(1120 80)"><circle r="46" fill="#fdfaf3" fill-opacity=".85" stroke="#1f1a17" stroke-width="1"/><circle r="38" fill="none" stroke="#1f1a17" stroke-width=".6"/><path d="M0 -40 L9 0 L0 40 L-9 0Z" fill="#1f1a17" opacity=".12"/><path d="M0 -40 L9 0 L-9 0Z" fill="#7d1d2c"/><path d="M-40 0 L0 -7 L40 0 L0 7Z" fill="#1f1a17" opacity=".25"/><text y="-50" text-anchor="middle" font-family="Cormorant Garamond" font-size="20" font-weight="600" fill="#1f1a17">N</text></g>
   <g transform="translate(60 40)"><rect x="-14" y="-22" width="${sb + 28}" height="56" fill="#fdfaf3" fill-opacity=".9" stroke="#1f1a17" stroke-width=".8"/><rect y="0" width="${sb / 2}" height="7" fill="#1f1a17"/><rect x="${sb / 2}" y="0" width="${sb / 2}" height="7" fill="none" stroke="#1f1a17"/><text y="24" font-family="Cormorant Garamond" font-size="16" fill="#1f1a17">0</text><text x="${sb}" y="24" text-anchor="end" font-family="Cormorant Garamond" font-size="16" fill="#1f1a17">100 m</text><text y="-6" font-family="Cormorant Garamond" font-size="15" font-style="italic" fill="#5a5048" letter-spacing="2">WASEDA CAMPUS</text></g>`;
  const all = [...order, ...Object.keys(S).filter(id => S[id].off || S[id].side)];
- $("#mappins").innerHTML = all.map(id => { const sp = S[id], n = order.indexOf(id) + 1, v = vis(id).length, left = sp.x > 900;
+ $("#mappins").innerHTML = all.map(id => { const sp = S[id], n = order.indexOf(id) + 1, v = vis(id).length, left = (sp.x > 900 || sp.left) && !sp.right;
   return `<button class="mpin${left ? " left" : ""}${sp.off ? " off" : ""}${sp.side ? " side" : ""}" data-spot="${id}" style="left:${sp.x / M.w * 100}%;top:${sp.y / M.h * 100}%" aria-label="${esc(sp.name)}"><span class="n">${sp.off ? "↙" : sp.side ? "★" : n}</span><span class="l">${esc(sp.name)}</span>${v ? `<span class="v" title="訪れた人">★${v}</span>` : ""}</button>`; }).join("");
- $("#stations").innerHTML = order.map(id => `<li data-spot="${id}" tabindex="0"><div><b>${esc(S[id].name)}</b>${Z.people.some(p => p.place.spot === id) ? `<span>${Z.people.filter(p => p.place.spot === id).map(p => esc(p.name)).join("・")}</span>` : ""}${vis(id).length ? `<span class="vis">★ 訪れた人：${vis(id).map(v => `<span class="ib">${esc(v.name.split("・").pop())}</span>`).join("、")}</span>` : ""}</div></li>`).join("");
+ $("#stations").innerHTML = order.map(id => `<li data-spot="${id}" tabindex="0"><div><b>${esc(S[id].name)}</b>${Z.people.some(p => p.place.spot === id) ? `<span>${Z.people.filter(p => p.place.spot === id).map(p => esc(p.name)).join("・")}</span>` : ""}${vis(id).filter(v => !(Z.unsung || []).includes(v)).length ? `<span class="vis">★ 訪れた人：${vis(id).filter(v => !(Z.unsung || []).includes(v)).map(v => `<span class="ib">${esc(v.name.split("・").pop())}</span>`).join("、")}</span>` : ""}</div></li>`).join("");
  const sc = $(".mapscroll"); if (sc) requestAnimationFrame(() => { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * 0.55; });
  document.querySelectorAll("[data-spot]").forEach(g => { const go = () => openSpot(g.dataset.spot); g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); });
 })();
@@ -506,7 +533,7 @@ function openSpot(id) {
 (() => {
  const b = Z.bridgePerson;
  $("#bArch").innerHTML = `<div class="ini">新</div><img src="img/p/niijima.webp?v=2" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()">`;
- $("#bridgebox").innerHTML = `<div class="sh" style="margin-bottom:24px;grid-template-columns:auto 1fr"><div class="no">05</div><div><h2><small>Waseda &amp; Doshisha</small><span class="ib">早稲田と同志社を</span><span class="ib">つないだ人</span></h2></div></div>
+ $("#bridgebox").innerHTML = `<div class="sh" style="margin-bottom:24px;grid-template-columns:auto 1fr"><div class="no">06</div><div><h2><small>Waseda &amp; Doshisha</small><span class="ib">早稲田と同志社を</span><span class="ib">つないだ人</span></h2></div></div>
   <p style="font-family:var(--serif);font-size:22px;margin:0 0 6px;color:#fff">${esc(b.name)}<span class="latin" style="font-size:16px;margin-left:12px;color:#b9c6bf">${yrL(b)}</span></p>
   <p style="margin:0 0 4px;font-size:13px;letter-spacing:.14em;color:var(--gold2)">${esc(b.role)}</p>
   <p>${esc(b.text)}</p>
