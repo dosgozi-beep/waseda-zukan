@@ -311,6 +311,14 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 .yours .fine{font-size:12px;color:#e3d3bb;margin-top:16px;line-height:1.9}
 @media (max-width:980px){.yours .wrap{grid-template-columns:1fr;gap:40px}.yours .ya{height:280px;max-width:220px}.yours .ya b{font-size:110px}}
 @media (max-width:640px){.ysteps{grid-template-columns:1fr}.ysteps li{padding:14px 0;border-bottom:1px solid rgba(246,239,226,.18)}.yours .no{font-size:56px}}
+
+.tourcta{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-decoration:none;background:var(--ink);color:#f3ede2;padding:20px 24px;margin-bottom:18px;transition:transform .3s}
+.tourcta:hover{transform:translateY(-3px)}
+.tourcta .ic{width:44px;height:44px;border-radius:50%;background:var(--gold2);color:var(--ink);display:grid;place-items:center;font-size:15px}
+.tourcta b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.08em}
+.tourcta small{font-size:12.5px;color:#cfc3ae;line-height:1.7;display:block}
+.tourcta .ar{font-family:var(--latin);font-size:24px;color:var(--gold2)}
+.hd nav a.tourlink{color:var(--enji);font-weight:700}
 @media (max-width:980px){
  .grid{grid-template-columns:repeat(3,1fr)}
  .hero{grid-template-columns:1fr;min-height:auto;padding-top:96px}
@@ -345,7 +353,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <body>
 <header class="hd" id="hd"><div class="in">
  <a class="brand" href="#top">早稲田人物図鑑<small>DOZUKAN LAB</small></a>
- <nav><a href="#people">人物</a><a href="#visitors">訪れた人</a><a href="#hidden">知る人ぞ知る</a><a href="#unsung">名もなき人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a></nav>
+ <nav><a href="#people">人物</a><a href="#visitors">訪れた人</a><a href="#hidden">知る人ぞ知る</a><a href="#unsung">名もなき人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a><a href="tour.html" class="tourlink">音声ツアー</a></nav>
 </div></header>
 
 <div class="hero" id="top">
@@ -406,7 +414,8 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
   <div class="mapsvg rv"><div class="mapscroll"><div class="mapinner" id="mapinner"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg class="mapov" id="mapov" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="mappins"></div></div></div><p class="note" style="margin:10px 0 0">地図データ © OpenStreetMap contributors。建物の中の展示は、開館日をたしかめてから訪ねてください。<span class="sp-only">（地図は横にスクロールできます）</span></p></div>
   <div class="rv">
    <ol class="stations" id="stations"></ol>
-   <div class="join"><h3>みんなで歩く「人物さんぽ」</h3><p>ド図鑑ラボのメンバーが案内します。参加は無料、途中で抜けても大丈夫です。</p><a class="btn" id="joinBtn" href="#">参加を申し込む <span class="ar">→</span></a></div>
+   <div><a class="tourcta" href="tour.html"><span class="ic" aria-hidden="true">▶</span><span><b>音声ツアーで歩く</b><small>イヤホンで聞きながら、8か所をひとりでめぐる（音声 約9分）</small></span><span class="ar">→</span></a>
+   <div class="join"><h3>みんなで歩く「人物さんぽ」</h3><p>ド図鑑ラボのメンバーが案内します。参加は無料、途中で抜けても大丈夫です。</p><a class="btn" id="joinBtn" href="#">参加を申し込む <span class="ar">→</span></a></div></div>
   </div>
  </div>
 </div></section>
@@ -601,6 +610,8 @@ formLink($("#askBtn"), FORM_ASK, "質問フォームは準備中です。いた�
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"}) : null;
 function observe() { document.querySelectorAll(".rv:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in")); }
 renderGrid();
+
+(function () { const m = location.hash.match(/^#([pv])=([a-z0-9_-]+)$/); if (!m) return; setTimeout(() => { try { m[1] === "p" ? openPerson(m[2]) : openVisitor(m[2]); } catch (e) {} }, 300); })();
 </script>
 </body>
 </html>
