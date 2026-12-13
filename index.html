@@ -91,7 +91,12 @@ section{position:relative;z-index:1;padding:110px 0}
 .band cite{display:block;text-align:center;margin-top:18px;font-style:normal;font-size:13px;letter-spacing:.2em;color:var(--gold2)}
 .band:before,.band:after{content:"\201C";position:absolute;font-family:var(--latin);font-size:300px;color:rgba(216,189,132,.1);top:-80px;left:4%;line-height:1}
 .band:after{content:"\201D";left:auto;right:4%;top:auto;bottom:-170px}
-.mapbox{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:start}
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.mapbox>*{min-width:0}
+.mapbox>.rv:last-child{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.stations{columns:2;column-gap:36px}
+.stations li{break-inside:avoid}
+@media (max-width:980px){.mapbox>.rv:last-child{grid-template-columns:1fr}.stations{columns:1}}
 .mapsvg{background:var(--card);border:1px solid var(--line);padding:16px}
 .mapsvg svg{display:block;width:100%;height:auto}
 .pin{cursor:pointer}
@@ -174,6 +179,48 @@ footer ul{list-style:none;padding:0;margin:0;font-size:14px;line-height:2.4}
 footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-size:12px;color:#9a9083}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
+
+/* 04 visitors */
+.visitors{background:linear-gradient(#efe7d8,#efe7d8);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vlist{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.vcard{position:relative;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:26px 28px 24px 28px;display:grid;grid-template-columns:1fr 92px;gap:6px 18px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vcard:before{content:"";position:absolute;inset:6px;border:1px dashed rgba(125,29,44,.22);pointer-events:none}
+.vcard:hover,.vcard:focus-visible{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(60,30,20,.55)}
+.vcard .date{font-family:var(--latin);font-size:13px;letter-spacing:.16em;color:var(--enji)}
+.vcard h3{margin:2px 0 0;font-family:var(--serif);font-size:22px;letter-spacing:.06em;line-height:1.45}
+.vcard .en{font-family:var(--latin);font-style:italic;font-size:15px;color:var(--mute);letter-spacing:.04em}
+.vcard .tag{font-size:12.5px;color:var(--ink2);letter-spacing:.1em;margin-top:2px}
+.vcard .ct{grid-column:1/-1;font-family:var(--serif);font-size:15.5px;line-height:1.85;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.vcard .pl{grid-column:1/-1;font-size:12.5px;color:var(--mute);letter-spacing:.08em}
+.vcard .pl b{color:var(--moss);font-weight:600}
+.stamp{grid-column:2;grid-row:1/4;align-self:start;width:88px;height:88px;border-radius:50%;border:2px solid var(--enji);color:var(--enji);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);opacity:.85;position:relative}
+.stamp:before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--enji)}
+.stamp b{font-family:var(--latin);font-size:26px;line-height:1;font-weight:600;display:block}
+.stamp i{font-style:normal;font-family:var(--latin);font-size:9px;letter-spacing:.24em;display:block;margin-top:3px}
+.vmdl{padding:50px 48px 46px;max-width:760px}
+.vmdl .stamp{float:right;margin:0 0 10px 18px}
+@media (max-width:640px){.vmdl .stamp{margin-top:34px}}
+@media (max-width:980px){.vlist{grid-template-columns:1fr}}
+@media (max-width:640px){.vcard{padding:22px 20px 20px;grid-template-columns:1fr 70px}.stamp{width:68px;height:68px}.stamp b{font-size:20px}.vmdl{padding:40px 22px 34px}}
+
+.mapsvg{padding:12px}
+.mapscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line)}
+.mapinner{position:relative;min-width:720px}
+.mpin .l{font-size:12.5px}
+@media (min-width:981px){.mpin .n{width:34px;height:34px;font-size:19px}.mpin{transform:translate(-17px,-50%)}.mpin.left{transform:translate(calc(-100% + 17px),-50%)}.mpin .l{font-size:13.5px;padding:3px 10px}}
+.mapinner img{display:block;width:100%;height:auto}
+.mapov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mpin{position:absolute;transform:translate(-15px,-50%);display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink);z-index:2}
+.mpin .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--enji);color:#fff;display:grid;place-items:center;font-family:var(--latin);font-weight:600;font-size:17px;box-shadow:0 0 0 3px var(--paper),0 6px 14px -4px rgba(60,20,20,.5);transition:transform .25s}
+.mpin .l{background:rgba(253,250,243,.94);border:1px solid var(--line);padding:2px 8px;font-size:12px;letter-spacing:.06em;white-space:nowrap;box-shadow:0 4px 10px -6px rgba(0,0,0,.3)}
+.mpin .v{position:absolute;top:-9px;left:21px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--gold);color:#fff;font-size:10.5px;font-family:var(--latin);display:grid;place-items:center;font-weight:600}
+.mpin:hover .n,.mpin:focus-visible .n,.mpin.on .n{transform:scale(1.15)}
+.mpin.left{flex-direction:row-reverse;transform:translate(calc(-100% + 15px),-50%)}
+.mpin.left .v{left:auto;right:21px}
+.mpin.off .n{background:var(--moss)}
+.sp-only{display:none}
+@media (max-width:640px){.sp-only{display:inline}}
+.stations li .vis{display:block;font-size:12px;color:var(--gold);margin-top:2px;letter-spacing:.06em}
 @media (max-width:980px){
  .grid{grid-template-columns:repeat(3,1fr)}
  .hero{grid-template-columns:1fr;min-height:auto;padding-top:96px}
@@ -208,7 +255,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <body>
 <header class="hd" id="hd"><div class="in">
  <a class="brand" href="#top">早稲田人物図鑑<small>DOZUKAN LAB</small></a>
- <nav><a href="#people">人物</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a></nav>
+ <nav><a href="#people">人物</a><a href="#visitors">訪れた人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a></nav>
 </div></header>
 
 <div class="hero" id="top">
@@ -245,10 +292,16 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
  <cite>小野梓 ／ 1882年、東京専門学校の開校にあたって</cite>
 </div></div>
 
+<section class="visitors" id="visitors"><div class="wrap">
+ <div class="sh rv"><div class="no">02</div><div><h2><small>Visitors' Book</small><span class="ib">早稲田を</span><span class="ib">訪れた人たち</span></h2></div><p>アインシュタインも、ヘレン・ケラーも、この場所に立ちました。世界の歴史をつくった人たちが、早稲田で何を語ったのか。訪れた日の記録をのぞいてみましょう。</p></div>
+ <div class="vlist" id="vlist"></div>
+ <p class="note rv" style="margin-top:26px">早稲田ウィークリーの創立記念特集「早稲田の杜を訪れし、歴史に名を刻む偉人たち」（2024年）、早稲田大学歴史館などの記事をもとにしています。</p>
+</div></section>
+
 <section id="walk"><div class="wrap">
- <div class="sh rv"><div class="no">02</div><div><h2><small>Campus Walk</small>人物さんぽ</h2></div><p>キャンパスをめぐって、人物に会いにいくルートです。ゆっくり歩いて1時間ほどが目安です。</p></div>
+ <div class="sh rv"><div class="no">03</div><div><h2><small>Campus Walk</small>人物さんぽ</h2></div><p>キャンパスをめぐって、人物に会いにいくルートです。ゆっくり歩いて1時間ほどが目安です。</p></div>
  <div class="mapbox">
-  <div class="mapsvg rv"><svg viewBox="0 0 720 500" role="img" aria-label="早稲田キャンパスの略図" id="mapsvg"></svg><p class="note" style="margin:10px 0 0">位置はおおよその略図です。建物の中の展示は、開館日をたしかめてから訪ねてください。</p></div>
+  <div class="mapsvg rv"><div class="mapscroll"><div class="mapinner" id="mapinner"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg class="mapov" id="mapov" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="mappins"></div></div></div><p class="note" style="margin:10px 0 0">地図データ © OpenStreetMap contributors。建物の中の展示は、開館日をたしかめてから訪ねてください。<span class="sp-only">（地図は横にスクロールできます）</span></p></div>
   <div class="rv">
    <ol class="stations" id="stations"></ol>
    <div class="join"><h3>みんなで歩く「人物さんぽ」</h3><p>ド図鑑ラボのメンバーが案内します。参加は無料、途中で抜けても大丈夫です。</p><a class="btn" id="joinBtn" href="#">参加を申し込む <span class="ar">→</span></a></div>
@@ -339,40 +392,68 @@ function openPerson(id) {
  box.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $("#dlg").close());
  show();
 }
+/* 早稲田を訪れた人たち */
+const stampHTML = v => `<span class="stamp" aria-hidden="true"><span><b>${v.y}</b><i>WASEDA</i></span></span>`;
+const spotName = id => id && Z.spots[id] ? Z.spots[id].name : "";
+(function () {
+ const box = $("#vlist"); if (!box || !Z.visitors) return;
+ box.innerHTML = Z.visitors.map(v => `<button class="vcard rv" data-v="${v.id}"><div><div class="date">${esc(v.date)}</div><h3>${esc(v.name)}</h3><div class="en">${esc(v.en)}</div><div class="tag">${esc(v.tag)}　<span class="ib">${esc(v.yr)}</span></div></div>${stampHTML(v)}<p class="ct">${esc(v.catch)}</p>${v.spot ? `<div class="pl">訪れた場所　<b>${esc(spotName(v.spot))}</b></div>` : ""}</button>`).join("");
+ box.querySelectorAll(".vcard").forEach(c => c.onclick = () => openVisitor(c.dataset.v));
+})();
+function openVisitor(id) {
+ const v = Z.visitors.find(x => x.id === id);
+ $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div class="vmdl">${stampHTML(v)}<div class="eyebrow">Visitors' Book</div><div class="date" style="font-family:var(--latin);letter-spacing:.16em;color:var(--enji);margin-top:14px">${esc(v.date)}</div><h3 class="serif" style="font-size:clamp(26px,3.6vw,36px);margin:4px 0 0;letter-spacing:.06em;line-height:1.35">${esc(v.name)}</h3><div style="font-family:var(--latin);font-style:italic;color:var(--mute);font-size:17px">${esc(v.en)}　${esc(v.yr)}</div><div style="font-size:13px;letter-spacing:.12em;color:var(--ink2);margin-top:4px">${esc(v.tag)}</div>
+ <p class="serif" style="font-size:19px;line-height:1.85;margin:24px 0 18px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);clear:both">${esc(v.catch)}</p>
+ <p style="line-height:2.05">${esc(v.story)}</p>
+ ${v.spot ? `<p style="margin-top:20px"><a class="btn" href="#walk" data-close>地図で「${esc(spotName(v.spot))}」を見る <span class="ar">→</span></a></p>` : ""}
+ <h4 style="margin:30px 0 8px;font-family:var(--latin);font-size:13px;letter-spacing:.3em;color:var(--enji);font-weight:600">SOURCES<span style="font-family:var(--sans);letter-spacing:.14em;color:var(--ink);margin-left:10px">出典</span></h4>
+ <ul class="src">${v.src.map(s => `<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul></div>`;
+ $("#dlgc").querySelectorAll("[data-close]").forEach(a => a.onclick = () => $("#dlg").close());
+ show();
+}
+
 function show() { const d = $("#dlg"); $("#dlgc .x").onclick = () => d.close(); if (!d.open) d.showModal(); $("#dlgc").scrollTop = 0; }
 $("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") e.target.close(); });
 
 (() => {
- const S = Z.spots, order = Z.walk;
- let h = `<rect width="720" height="500" fill="#f8f4ec"/>
-  <g stroke="#e3dac8" fill="none"><path d="M0 470H720" stroke-width="20"/><path d="M560 0V500" stroke-width="18"/><path d="M200 0V500" stroke-width="10"/></g>
-  <g fill="none" stroke="#1f1a17" stroke-width="1" opacity=".5"><rect x="230" y="150" width="300" height="290"/><rect x="40" y="60" width="150" height="110"/><rect x="580" y="250" width="120" height="200"/></g>
-  <g font-family="Cormorant Garamond,serif" font-size="12" letter-spacing="2" fill="#8b8378"><text x="242" y="168">WASEDA CAMPUS</text><text x="52" y="78">LIBRARY</text><text x="592" y="268">OKUMA</text><text x="20" y="491">WASEDA-DORI</text></g>
-  <rect x="514" y="460" width="62" height="20" fill="#7d1d2c"/><text x="545" y="474" text-anchor="middle" font-size="11" fill="#fff">正門</text>
-  <path d="${order.map((id, i) => (i ? "L" : "M") + S[id].x + " " + S[id].y).join(" ")}" fill="none" stroke="#7d1d2c" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>`;
- order.forEach((id, i) => {
-  const sp = S[id], right = sp.x > 520;
-  h += `<g class="pin" tabindex="0" role="button" data-spot="${id}" aria-label="${esc(sp.name)}">
-   <circle class="o" cx="${sp.x}" cy="${sp.y}" r="14" fill="#f8f4ec" stroke="#7d1d2c" stroke-width="1.5"/>
-   <text x="${sp.x}" y="${sp.y + 5}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="16" font-weight="600" fill="#7d1d2c">${i + 1}</text>
-   <text x="${right ? sp.x - 22 : sp.x + 22}" y="${sp.y + 5}" ${right ? 'text-anchor="end"' : ""} font-size="12.5" fill="#1f1a17" paint-order="stroke" stroke="#f8f4ec" stroke-width="4">${esc(sp.name)}</text></g>`;
- });
- $("#mapsvg").innerHTML = h;
- $("#stations").innerHTML = order.map(id => `<li data-spot="${id}" tabindex="0"><div><b>${esc(S[id].name)}</b><span>${Z.people.filter(p => p.place.spot === id).map(p => esc(p.name)).join("・")}</span></div></li>`).join("");
+ const S = Z.spots, order = Z.walk, M = Z.map;
+ const vis = id => (Z.visitors || []).filter(v => v.spot === id);
+ // route
+ const pts = order.map(id => [S[id].x, S[id].y]);
+ let d = `M${pts[0][0]} ${pts[0][1]}`;
+ for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, k = i % 2 ? 0.18 : -0.18; d += ` Q${mx - (y1 - y0) * k} ${my + (x1 - x0) * k} ${x1} ${y1}`; }
+ const st = Object.entries(M.streets).map(([n, [x, y, a]]) => `<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})" text-anchor="middle" dy="5" class="st">${esc(n)}</text>`).join("");
+ const sb = M.scale100;
+ $("#mapov").innerHTML = `<style>.st{font:600 15px 'Zen Kaku Gothic New',sans-serif;letter-spacing:.4em;fill:#6b5f52}.lb{font:italic 22px 'Cormorant Garamond',serif;fill:#5e7362;letter-spacing:.12em}</style>
+  <path d="${d}" fill="none" stroke="#fdfaf3" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <path d="${d}" fill="none" stroke="#7d1d2c" stroke-width="3.2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  ${st}
+  <text x="${M.garden[0]}" y="${M.garden[1]}" text-anchor="middle" class="lb">Okuma Garden</text>
+
+  <g transform="translate(1120 80)"><circle r="46" fill="#fdfaf3" fill-opacity=".85" stroke="#1f1a17" stroke-width="1"/><circle r="38" fill="none" stroke="#1f1a17" stroke-width=".6"/><path d="M0 -40 L9 0 L0 40 L-9 0Z" fill="#1f1a17" opacity=".12"/><path d="M0 -40 L9 0 L-9 0Z" fill="#7d1d2c"/><path d="M-40 0 L0 -7 L40 0 L0 7Z" fill="#1f1a17" opacity=".25"/><text y="-50" text-anchor="middle" font-family="Cormorant Garamond" font-size="20" font-weight="600" fill="#1f1a17">N</text></g>
+  <g transform="translate(60 40)"><rect x="-14" y="-22" width="${sb + 28}" height="56" fill="#fdfaf3" fill-opacity=".9" stroke="#1f1a17" stroke-width=".8"/><rect y="0" width="${sb / 2}" height="7" fill="#1f1a17"/><rect x="${sb / 2}" y="0" width="${sb / 2}" height="7" fill="none" stroke="#1f1a17"/><text y="24" font-family="Cormorant Garamond" font-size="16" fill="#1f1a17">0</text><text x="${sb}" y="24" text-anchor="end" font-family="Cormorant Garamond" font-size="16" fill="#1f1a17">100 m</text><text y="-6" font-family="Cormorant Garamond" font-size="15" font-style="italic" fill="#5a5048" letter-spacing="2">WASEDA CAMPUS</text></g>`;
+ const all = [...order, ...Object.keys(S).filter(id => S[id].off)];
+ $("#mappins").innerHTML = all.map(id => { const sp = S[id], n = order.indexOf(id) + 1, v = vis(id).length, left = sp.x > 900;
+  return `<button class="mpin${left ? " left" : ""}${sp.off ? " off" : ""}" data-spot="${id}" style="left:${sp.x / M.w * 100}%;top:${sp.y / M.h * 100}%" aria-label="${esc(sp.name)}"><span class="n">${sp.off ? "↙" : n}</span><span class="l">${esc(sp.name)}</span>${v ? `<span class="v" title="訪れた人">★${v}</span>` : ""}</button>`; }).join("");
+ $("#stations").innerHTML = order.map(id => `<li data-spot="${id}" tabindex="0"><div><b>${esc(S[id].name)}</b>${Z.people.some(p => p.place.spot === id) ? `<span>${Z.people.filter(p => p.place.spot === id).map(p => esc(p.name)).join("・")}</span>` : ""}${vis(id).length ? `<span class="vis">★ 訪れた人：${vis(id).map(v => `<span class="ib">${esc(v.name.split("・").pop())}</span>`).join("、")}</span>` : ""}</div></li>`).join("");
+ const sc = $(".mapscroll"); if (sc) requestAnimationFrame(() => { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * 0.55; });
  document.querySelectorAll("[data-spot]").forEach(g => { const go = () => openSpot(g.dataset.spot); g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); });
 })();
 function openSpot(id) {
- const ps = Z.people.filter(p => p.place.spot === id);
- if (ps.length === 1) return openPerson(ps[0].id);
- $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div style="padding:44px 40px"><div class="eyebrow">Stop ${Z.walk.indexOf(id) + 1}</div><h3 class="serif" style="font-size:30px;margin:6px 0 26px;letter-spacing:.1em">${esc(Z.spots[id].name)}</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${ps.map(cardHTML).join("")}</div></div>`;
+ const ps = Z.people.filter(p => p.place.spot === id), vs = (Z.visitors || []).filter(v => v.spot === id);
+ if (ps.length === 1 && !vs.length) return openPerson(ps[0].id);
+ if (!ps.length && vs.length === 1) return openVisitor(vs[0].id);
+ const n = Z.walk.indexOf(id) + 1;
+ $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div style="padding:44px 40px"><div class="eyebrow">${n ? "Stop " + n : "Side trip"}</div><h3 class="serif" style="font-size:30px;margin:6px 0 26px;letter-spacing:.1em">${esc(Z.spots[id].name)}</h3>${ps.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${ps.map(cardHTML).join("")}</div>` : ""}${vs.length ? `<h4 style="margin:${ps.length ? 40 : 0}px 0 14px;font-family:var(--latin);font-size:13px;letter-spacing:.3em;color:var(--enji)">VISITORS<span style="font-family:var(--sans);letter-spacing:.14em;color:var(--ink);margin-left:10px">ここを訪れた人</span></h4><div class="vlist">${vs.map(v => `<button class="vcard in" data-v="${v.id}"><div><div class="date">${esc(v.date)}</div><h3>${esc(v.name)}</h3><div class="en">${esc(v.en)}</div></div>${stampHTML(v)}<p class="ct">${esc(v.catch)}</p></button>`).join("")}</div>` : ""}</div>`;
  $("#dlgc").querySelectorAll(".card").forEach(c => { c.classList.add("in"); c.onclick = () => openPerson(c.dataset.id); });
+ $("#dlgc").querySelectorAll(".vcard").forEach(c => c.onclick = () => openVisitor(c.dataset.v));
  show();
 }
 
 (() => {
  const b = Z.bridgePerson;
  $("#bArch").innerHTML = `<div class="ini">新</div><img src="img/p/niijima.webp?v=2" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()">`;
- $("#bridgebox").innerHTML = `<div class="sh" style="margin-bottom:24px;grid-template-columns:auto 1fr"><div class="no">03</div><div><h2><small>Waseda &amp; Doshisha</small><span class="ib">早稲田と同志社を</span><span class="ib">つないだ人</span></h2></div></div>
+ $("#bridgebox").innerHTML = `<div class="sh" style="margin-bottom:24px;grid-template-columns:auto 1fr"><div class="no">04</div><div><h2><small>Waseda &amp; Doshisha</small><span class="ib">早稲田と同志社を</span><span class="ib">つないだ人</span></h2></div></div>
   <p style="font-family:var(--serif);font-size:22px;margin:0 0 6px;color:#fff">${esc(b.name)}<span class="latin" style="font-size:16px;margin-left:12px;color:#b9c6bf">${yrL(b)}</span></p>
   <p style="margin:0 0 4px;font-size:13px;letter-spacing:.14em;color:var(--gold2)">${esc(b.role)}</p>
   <p>${esc(b.text)}</p>
