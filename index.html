@@ -283,7 +283,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <script src="data.js"></script>
 <script>
 /* 申し込み・質問フォームのURL（決まったらここに入れる） */
-const FORM_JOIN = "", FORM_ASK = "";
+const FORM_JOIN = "https://docs.google.com/forms/d/e/1FAIpQLSfhtL3twoaKi0PVkRkXtgBSHMTsbsnvYw6DZ1Edhbc4b_7lXA/viewform", FORM_ASK = "https://docs.google.com/forms/d/e/1FAIpQLScnOHKjz1QJEWVabUYWvlZhRVQv2Fdfpab6BSMpVoZsTUm7Hg/viewform";
 const Z = window.ZK, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tint = p => `var(--t-${p.cat[0]})`;
@@ -382,7 +382,7 @@ function openSpot(id) {
  $("#bridgebox").querySelectorAll("[data-id]").forEach(x => x.onclick = () => openPerson(x.dataset.id));
 })();
 
-function formLink(el, url, msg) { el.addEventListener("click", e => { if (url) { el.href = url; el.target = "_blank"; return; } e.preventDefault();
+function formLink(el, url, msg) { if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener"; } el.addEventListener("click", e => { if (url) return; e.preventDefault();
  $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div style="padding:48px 40px"><div class="eyebrow">Coming soon</div><h3 class="serif" style="font-size:28px;margin:6px 0 14px">準備中です</h3><p>${esc(msg)}</p></div>`; show(); }); }
 formLink($("#joinBtn"), FORM_JOIN, "申し込みフォームは準備中です。4月の新歓期間に、ここから申し込めるようになります。");
 formLink($("#askBtn"), FORM_ASK, "質問フォームは準備中です。いただいた質問には、ド図鑑ラボの運営チームがお返事します。");
