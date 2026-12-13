@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
  </div>
 </div>
 
-<footer><div class="wrap">ナレーション：VOICEVOX:青山龍星　／　地図データ © OpenStreetMap contributors　／　イラスト：ChatGPTで制作した後ろ姿のイメージ<br>制作：ド図鑑ラボ（早稲田のOB・OGの有志）。早稲田大学の公式のツアーではありません。内容は早稲田大学の公式記事などをもとにしています。</div></footer>
+<footer><div class="wrap">ナレーション：Style-Bert-VITS2「千曲川さかき」（itoolsjp/Style-Bert-VITS2-Voice-Assets）　／　地図データ © OpenStreetMap contributors　／　イラスト：ChatGPTで制作した後ろ姿のイメージ<br>制作：ド図鑑ラボ（早稲田のOB・OGの有志）。早稲田大学の公式のツアーではありません。内容は早稲田大学の公式記事などをもとにしています。</div></footer>
 
 <div class="player" id="player" aria-live="polite"><div class="in">
  <div class="pbtns"><button id="pPrev" aria-label="前へ">⏮</button><button class="main" id="pPlay" aria-label="再生">▶</button><button id="pNext" aria-label="次へ">⏭</button></div>
@@ -166,7 +166,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 <audio id="au" preload="none"></audio>
 
 <script src="data.js?v=3"></script>
-<script src="tour-data.js?v=1"></script>
+<script src="tour-data.js?v=2"></script>
 <script>
 const Z = window.ZK, T = window.TOUR, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -212,7 +212,7 @@ function mark() {
 }
 function go(i, play) {
  if (i < 0 || i >= T.length) return;
- cur = i; const t = T[i]; au.src = `audio/${t.id}.mp3?v=1`; $("#player").classList.add("on");
+ cur = i; const t = T[i]; au.src = `audio/${t.id}.mp3?v=2`; $("#player").classList.add("on");
  $("#pTitle").textContent = (t.spot ? `${Z.walk.indexOf(t.spot) + 1}. ` : "") + t.title; $("#pLine").textContent = "";
  mark(); const el = document.getElementById(t.id); el.querySelector("details").open = true;
  el.scrollIntoView({ behavior: "smooth", block: "start" });
