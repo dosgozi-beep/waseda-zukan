@@ -121,6 +121,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 .vsel button[aria-checked="true"]{background:rgba(246,239,226,.14);border-color:#f6efe2}
 .vsel button[aria-checked="true"]:after{content:"";position:absolute;left:19px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--gold2,#d8bd84)}
 .vsel b{display:block;font-size:14.5px;letter-spacing:.08em}
+.gsel button{flex-basis:120px;max-width:180px;padding-left:36px}
 .vsel small{display:block;font-size:11.5px;opacity:.75;letter-spacing:.06em;margin-top:2px}
 .pright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
 .pvoice{background:transparent;border:1px solid rgba(207,195,174,.5);color:#e9dfcd;font:500 11.5px var(--sans);letter-spacing:.06em;padding:4px 9px;cursor:pointer;white-space:nowrap}
@@ -168,9 +169,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 .compass i{position:absolute;left:50%;top:13px;width:0;height:0;border:5px solid transparent;border-bottom:10px solid var(--enji);transform:translate(-50%,-50%)}
 .stops{border-top:1px solid var(--ink)}
 .guide{position:absolute;right:0;bottom:0;height:64%;max-height:340px;aspect-ratio:400/760;z-index:7;pointer-events:none;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s}
-.guide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;transform-origin:50% 100%;filter:drop-shadow(0 10px 12px rgba(40,20,10,.28))}
-.guide.talk img{animation:gtalk 2.4s ease-in-out infinite}
-.guide.walk img{animation:gwalk .5s ease-in-out infinite}
+.gfig{position:absolute;inset:0;transform-origin:50% 100%}
+.guide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.guide #gImg{filter:drop-shadow(0 10px 12px rgba(40,20,10,.28))}
+.guide .gl{opacity:0;display:none}
+.guide.anime .gl{display:block}
+.guide.anime{aspect-ratio:443/760;height:62%}
+.guide.anime .gfig{animation:breathe 4.2s ease-in-out infinite}
+.guide.mo #gOpen,.guide.bl #gBlink{opacity:1}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}
+.guide.talk .gfig{animation:gtalk 2.4s ease-in-out infinite}
+.guide.walk .gfig{animation:gwalk .5s ease-in-out infinite}
 @keyframes gtalk{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-1.2deg)}65%{transform:translateY(-1px) rotate(1deg)}}
 @keyframes gwalk{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
 .gbub{position:absolute;right:calc(100% - 10px);bottom:50%;width:max-content;max-width:min(330px,calc(100cqw - 150px));background:#fffaf1;border:1px solid rgba(60,40,30,.18);border-radius:14px 14px 3px 14px;padding:10px 14px 11px;box-shadow:0 12px 26px -14px rgba(40,20,10,.55);font-size:13.5px;line-height:1.7;color:var(--ink);transition:opacity .3s}
@@ -182,12 +191,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 .stage.noguide .guide{transform:translateY(110%);opacity:0}
 .gbtn{position:absolute;right:12px;top:52px;background:rgba(248,244,236,.95);border:1px solid var(--line);font:500 12px var(--sans);letter-spacing:.08em;padding:6px 10px;cursor:pointer}
 .stage.noguide .gbtn{background:var(--enji);color:#fff;border-color:var(--enji)}
-@media (prefers-reduced-motion:reduce){.guide img{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.guide .gfig{animation:none!important}}
 .tourgrid .stop{grid-template-columns:64px 1fr;gap:8px 18px;padding:26px 0}
 .tourgrid .stop .num{font-size:46px}
 .tourgrid .stop h3{font-size:21px}
 @media (max-width:900px){.tourgrid{grid-template-columns:1fr;gap:0}.stagecol{top:49px;z-index:15;margin:0 -24px;background:var(--paper);padding:0 0 6px}.stage{aspect-ratio:auto;max-height:none;height:44vh;min-height:260px;border-left:0;border-right:0}.mapnote{display:none}}
-@media (max-width:560px){.guide{height:58%}.gbub{font-size:12.5px;padding:8px 11px;max-width:calc(100cqw - 120px)}.gbtn{top:48px;font-size:11px}.cam .mpin{width:36px;height:36px}.cam .mpin svg{width:21px;height:21px}.stagecol{margin:0 -18px}.hud b{font-size:14px}.ovbtn{font-size:11.5px;padding:6px 10px}}
+@media (max-width:560px){.guide{height:58%}.gbub{font-size:12.5px;padding:8px 11px;max-width:calc(100cqw - 150px)}.gbtn{top:48px;font-size:11px}.cam .mpin{width:36px;height:36px}.cam .mpin svg{width:21px;height:21px}.stagecol{margin:0 -18px}.hud b{font-size:14px}.ovbtn{font-size:11.5px;padding:6px 10px}}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:44px}.harch{height:300px;max-width:260px}.how{grid-template-columns:repeat(2,1fr)}.endbox{grid-template-columns:1fr}}
 @media (max-width:560px){.wrap{padding:0 18px}.stop{grid-template-columns:56px 1fr;gap:8px 14px}.stop .num{font-size:42px}.stop h3{font-size:20px}.how{grid-template-columns:1fr}.how div{padding:16px 0;border-bottom:1px solid var(--line)}.player .in{grid-template-columns:auto 1fr;padding:0 14px;gap:12px}.pright{grid-column:1/-1;display:flex;justify-content:space-between}.facts div{padding-right:0;margin-right:22px}.facts b{font-size:30px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -207,7 +216,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
    <button type="button" role="radio" data-v="f"><b>明るい女性</b><small>キャンパス案内ふう</small></button>
    <button type="button" role="radio" data-v="m"><b>落ち着いた男性</b><small>朗読劇ふう</small></button></div>
   <div class="vsel gsel" role="radiogroup" aria-label="案内人のキャラクター"><span class="vl">案内人のキャラクター</span>
-   <button type="button" role="radio" data-g="1"><b>あり</b><small>先輩が案内する</small></button>
+   <button type="button" role="radio" data-g="anime"><b>アニメ調</b><small>口や目が動く</small></button>
+   <button type="button" role="radio" data-g="paint"><b>水彩画</b><small>図鑑と同じ絵</small></button>
    <button type="button" role="radio" data-g="0"><b>なし</b><small>地図と音声だけ</small></button></div>
  </div>
  <div class="harch"><img src="img/hero.webp?v=2" alt="夕暮れの大隈講堂（イラスト）"></div>
@@ -228,7 +238,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
    <div class="hud" id="hud"><span id="hudNo">CAMPUS</span><b id="hudName">早稲田キャンパス</b></div>
    <button class="ovbtn" id="ovBtn" type="button">全体を見る</button>
    <div class="compass" aria-hidden="true">N<i></i></div>
-   <div class="guide" id="guide"><div class="gbub" id="gBub"><b id="gName"></b><span id="gText"></span></div><img id="gImg" src="img/g/f.webp?v=2" alt=""></div>
+   <div class="guide" id="guide"><div class="gbub" id="gBub"><b id="gName"></b><span id="gText"></span></div><div class="gfig" id="gFig"><img id="gImg" src="img/v2/f_base.webp?v=1" alt=""><img class="gl" id="gOpen" src="img/v2/f_open.webp?v=1" alt=""><img class="gl" id="gBlink" src="img/v2/f_blink.webp?v=1" alt=""></div></div>
    <button class="gbtn" id="gBtn" type="button">案内人をかくす</button>
   </div><p class="mapnote">地図データ © OpenStreetMap contributors。番号を押すと、その場所の音声へ移ります。</p></div>
   <ol class="stops" id="stops"></ol>
@@ -251,6 +261,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 
 <script src="data.js?v=3"></script>
 <script src="tour-data.js?v=4"></script>
+<script src="lips.js?v=1"></script>
 <script>
 const Z = window.ZK, T = window.TOUR, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -455,23 +466,39 @@ $("#pVoice").onclick = () => setVoice(VO === "m" ? "f" : "m");
 voiceUI();
 // guide character
 const GUIDE = {
- f: { name: "さかき先輩", role: "文化構想学部3年", img: "img/g/f.webp?v=2", hi: "こんにちは、案内役のさかきです。再生ボタンを押して、いっしょに歩こう！" },
- m: { name: "とうま先輩", role: "文学研究科 修士1年", img: "img/g/m.webp?v=2", hi: "案内役の、とうまです。準備ができたら、再生ボタンを押してください。" }
+ f: { name: "さかき先輩", role: "文化構想学部3年", img: "img/g/f.webp?v=2", vt: "img/v2/f", hi: "こんにちは、案内役のさかきです。再生ボタンを押して、いっしょに歩こう！" },
+ m: { name: "とうま先輩", role: "文学研究科 修士1年", img: "img/g/m.webp?v=2", vt: "img/v2/m", hi: "案内役の、とうまです。準備ができたら、再生ボタンを押してください。" }
 };
-let GON = true; try { GON = localStorage.getItem("wz_guide") !== "0"; } catch (e) {}
+let GMODE = "anime"; try { const s = localStorage.getItem("wz_guide"); GMODE = s === "0" ? "0" : s === "paint" ? "paint" : "anime"; } catch (e) {}
+let GON = GMODE !== "0", GLAST = GMODE === "0" ? "anime" : GMODE;
 let gLast = "";
 function gSay(text) { if (text === gLast) return; gLast = text; const b = $("#gBub"); $("#gText").textContent = text; b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap"); }
 function guideUI() {
- const g = GUIDE[VO]; $("#gImg").src = g.img; $("#gName").textContent = `${g.name}（${g.role}）`;
+ const g = GUIDE[VO], an = GMODE !== "paint"; $("#guide").classList.toggle("anime", an);
+ $("#gImg").src = an ? g.vt + "_base.webp?v=1" : g.img; if (an) { $("#gOpen").src = g.vt + "_open.webp?v=1"; $("#gBlink").src = g.vt + "_blink.webp?v=1"; }
+ $("#gName").textContent = `${g.name}（${g.role}）`;
  stage.classList.toggle("noguide", !GON); $("#gBtn").textContent = GON ? "案内人をかくす" : "案内人を出す";
- document.querySelectorAll(".gsel button").forEach(b => b.setAttribute("aria-checked", (b.dataset.g === "1") === GON));
+ document.querySelectorAll(".gsel button").forEach(b => b.setAttribute("aria-checked", b.dataset.g === GMODE));
  if (cur < 0) { gLast = ""; gSay(g.hi); }
 }
-function setGuide(on) { GON = on; try { localStorage.setItem("wz_guide", on ? "1" : "0"); } catch (e) {} guideUI(); if (V.s > cover() * 1.05) flyTo({ x: V.x, y: V.y, s: V.s }, null, 600); }
-document.querySelectorAll(".gsel button").forEach(b => b.onclick = () => setGuide(b.dataset.g === "1"));
-$("#gBtn").onclick = () => setGuide(!GON);
+function setGuide(m) { GMODE = m; GON = m !== "0"; if (GON) GLAST = m; try { localStorage.setItem("wz_guide", m); } catch (e) {} guideUI(); if (V.s > cover() * 1.05) flyTo({ x: V.x, y: V.y, s: V.s }, null, 600); }
+document.querySelectorAll(".gsel button").forEach(b => b.onclick = () => setGuide(b.dataset.g));
+$("#gBtn").onclick = () => setGuide(GON ? "0" : GLAST);
 const gState = s => { const el = $("#guide"); el.classList.toggle("talk", s === "talk"); el.classList.toggle("walk", s === "walk"); };
 guideUI();
+// lip sync (precomputed loudness) + blink
+let blinkUntil = 0, nextBlink = performance.now() + 2500;
+(function lipLoop(now) {
+ const gEl = $("#guide");
+ if (GON && GMODE === "anime") {
+  let mo = false;
+  if (!au.paused && cur >= 0 && window.LIPS) { const s = LIPS.d[VO] && LIPS.d[VO][T[cur].id]; if (s) { const k = Math.floor(au.currentTime / LIPS.hop); mo = +s[k] >= 5; } }
+  gEl.classList.toggle("mo", mo);
+  if (now > nextBlink) { blinkUntil = now + 130; nextBlink = now + 2200 + Math.random() * 3800; if (Math.random() < .2) nextBlink = now + 320; }
+  gEl.classList.toggle("bl", now < blinkUntil && !mo);
+ }
+ requestAnimationFrame(lipLoop);
+})(performance.now());
 if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => go(cur + 1, true)); navigator.mediaSession.setActionHandler("previoustrack", () => go(cur - 1, true)); }
 mark();
 </script>
