@@ -116,6 +116,33 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 .ptime{font-family:var(--latin);font-size:14px;color:#cfc3ae;white-space:nowrap}
 .auto{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#cfc3ae;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
 .auto input{accent-color:var(--gold2)}
+
+.tourgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.stagecol{position:sticky;top:66px}
+.stage{position:relative;aspect-ratio:1200/940;max-height:calc(100vh - 170px);width:100%;overflow:hidden;background:#efe8da;border:1px solid var(--line);box-shadow:0 20px 50px -34px rgba(40,20,10,.5)}
+.cam{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;will-change:transform}
+.cam.fly{transition:transform 1.3s cubic-bezier(.45,.05,.2,1)}
+.cam img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cam .mpin{z-index:2;transform:translate(-50%,-50%) scale(var(--inv,1));transform-origin:center}
+.cam .mpin.now{transform:translate(-50%,-50%) scale(calc(var(--inv,1)*1.3))}
+.walker{position:absolute;left:0;top:0;width:0;height:0;z-index:1;opacity:0;transition:opacity .4s}
+.walker.on{opacity:1}
+.walker i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--enji);box-shadow:0 4px 10px rgba(60,20,20,.45);transform:scale(var(--inv,1))}
+.walker i:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--enji);opacity:0;animation:ping 1.6s infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+.hud{position:absolute;left:14px;bottom:14px;background:rgba(31,26,23,.88);color:#f3ede2;padding:8px 14px 9px;max-width:calc(100% - 28px);pointer-events:none;transition:opacity .4s}
+.hud span{display:block;font-family:var(--latin);font-size:11px;letter-spacing:.3em;color:var(--gold2)}
+.hud b{font-family:var(--serif);font-size:16px;letter-spacing:.06em;font-weight:700}
+.ovbtn{position:absolute;right:12px;top:12px;background:rgba(248,244,236,.95);border:1px solid var(--line);font:500 12.5px var(--sans);letter-spacing:.1em;padding:7px 12px;cursor:pointer}
+.compass{position:absolute;right:16px;bottom:16px;width:34px;height:34px;border-radius:50%;background:rgba(248,244,236,.9);border:1px solid var(--ink);font:600 12px var(--latin);display:grid;place-items:start center;padding-top:1px}
+.compass i{position:absolute;left:50%;top:13px;width:0;height:0;border:5px solid transparent;border-bottom:10px solid var(--enji);transform:translate(-50%,-50%)}
+.stops{border-top:1px solid var(--ink)}
+.tourgrid .stop{grid-template-columns:64px 1fr;gap:8px 18px;padding:26px 0}
+.tourgrid .stop .num{font-size:46px}
+.tourgrid .stop h3{font-size:21px}
+@media (max-width:900px){.tourgrid{grid-template-columns:1fr;gap:0}.stagecol{top:49px;z-index:15;margin:0 -24px;background:var(--paper);padding:0 0 6px}.stage{aspect-ratio:auto;max-height:none;height:44vh;min-height:260px;border-left:0;border-right:0}.mapnote{display:none}}
+@media (max-width:560px){.stagecol{margin:0 -18px}.hud b{font-size:14px}.ovbtn{font-size:11.5px;padding:6px 10px}}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:44px}.harch{height:300px;max-width:260px}.how{grid-template-columns:repeat(2,1fr)}.endbox{grid-template-columns:1fr}}
 @media (max-width:560px){.wrap{padding:0 18px}.stop{grid-template-columns:56px 1fr;gap:8px 14px}.stop .num{font-size:42px}.stop h3{font-size:20px}.how{grid-template-columns:1fr}.how div{padding:16px 0;border-bottom:1px solid var(--line)}.player .in{grid-template-columns:auto 1fr;padding:0 14px;gap:12px}.pright{grid-column:1/-1;display:flex;justify-content:space-between}.facts div{padding-right:0;margin-right:22px}.facts b{font-size:30px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -143,12 +170,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
   <div><b>04</b><em>建物の中へ</em><span>博物館は休館日があります。開館日をたしかめてから。</span></div>
  </div>
 
- <div class="sh"><div class="no">I</div><h2><small>Route Map</small>めぐる道</h2></div>
- <div class="mapbox"><div class="mapscroll"><div class="mapinner" id="mapinner"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg id="route" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="pins"></div></div></div>
- <p class="mapnote">地図データ © OpenStreetMap contributors。番号を押すと、その場所の音声へ移ります。<span id="spHint"></span></p></div>
-
- <div class="sh"><div class="no">II</div><h2><small>Stops</small>8つの場所</h2></div>
- <ol class="stops" id="stops"></ol>
+ <div class="sh"><div class="no">I</div><h2><small>Walk the Map</small>地図を歩く</h2></div>
+ <div class="tourgrid">
+  <div class="stagecol"><div class="stage" id="stage">
+   <div class="cam" id="cam"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg id="route" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="pins"></div><div class="walker" id="walker" aria-hidden="true"><i></i></div></div>
+   <div class="hud" id="hud"><span id="hudNo">CAMPUS</span><b id="hudName">早稲田キャンパス</b></div>
+   <button class="ovbtn" id="ovBtn" type="button">全体を見る</button>
+   <div class="compass" aria-hidden="true">N<i></i></div>
+  </div><p class="mapnote">地図データ © OpenStreetMap contributors。番号を押すと、その場所の音声へ移ります。</p></div>
+  <ol class="stops" id="stops"></ol>
+ </div>
 
  <div class="endbox">
   <a href="./#walk"><b>みんなで歩く「人物さんぽ」</b><span>ド図鑑ラボのメンバーが案内する散歩会。図鑑のページから申し込めます。</span></a>
@@ -166,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 <audio id="au" preload="none"></audio>
 
 <script src="data.js?v=3"></script>
-<script src="tour-data.js?v=2"></script>
+<script src="tour-data.js?v=3"></script>
 <script>
 const Z = window.ZK, T = window.TOUR, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -193,17 +224,74 @@ $("#stops").innerHTML = T.map((t, i) => {
   <details class="tx"><summary>音声の文字</summary><ol>${t.lines.map((l, k) => `<li data-k="${k}" class="${l.q ? "q" : ""}">${esc(disp(l.text))}</li>`).join("")}</ol></details>
  </div></li>`;
 }).join("");
-// map
-const S = Z.spots, W = Z.walk;
+// map camera
+const S = Z.spots, W = Z.walk, MW = 1200, MH = 918;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stage = $("#stage"), cam = $("#cam"), walker = $("#walker");
+let view = { x: MW / 2, y: MH / 2, s: 0 }, anim = 0, walked = new Set();
+const segs = [];
 (() => {
- const pts = W.map(id => [S[id].x, S[id].y]); let d = `M${pts[0][0]} ${pts[0][1]}`;
- for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const k = i % 2 ? 0.18 : -0.18; d += ` Q${(x0 + x1) / 2 - (y1 - y0) * k} ${(y0 + y1) / 2 + (x1 - x0) * k} ${x1} ${y1}`; }
- $("#route").innerHTML = `<path d="${d}" fill="none" stroke="#fdfaf3" stroke-width="10" stroke-linecap="round" opacity=".9"/><path d="${d}" fill="none" stroke="#7d1d2c" stroke-width="3.4" stroke-dasharray="2 9" stroke-linecap="round"/>`;
- $("#pins").innerHTML = W.map((id, i) => `<button class="mpin" data-spot="${id}" style="left:${S[id].x / 1200 * 100}%;top:${S[id].y / 918 * 100}%" aria-label="${i + 1} ${esc(S[id].name)}">${i + 1}</button>`).join("");
- document.querySelectorAll(".mpin").forEach(b => b.onclick = () => { const i = T.findIndex(t => t.spot === b.dataset.spot); go(i, true); });
- const sc = $(".mapscroll"); requestAnimationFrame(() => { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * .55; });
- if (sc.scrollWidth > sc.clientWidth + 4) $("#spHint").textContent = "（地図は横にスクロールできます）";
+ const pts = W.map(id => [S[id].x, S[id].y]); let full = "";
+ for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const k = i % 2 ? 0.18 : -0.18; const d = `M${x0} ${y0} Q${(x0 + x1) / 2 - (y1 - y0) * k} ${(y0 + y1) / 2 + (x1 - x0) * k} ${x1} ${y1}`; segs.push(d); full += d + " "; }
+ $("#route").innerHTML = `<path d="${full}" fill="none" stroke="#fdfaf3" stroke-width="9" stroke-linecap="round" opacity=".9" vector-effect="non-scaling-stroke"/><path d="${full}" fill="none" stroke="#7d1d2c" stroke-width="2.6" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".75"/>` +
+  segs.map((d, i) => `<path id="seg${i}" d="${d}" fill="none" stroke="#7d1d2c" stroke-width="4.2" stroke-linecap="round"/>`).join("");
+ segs.forEach((d, i) => { const p = $("#seg" + i), L = p.getTotalLength(); p.dataset.len = L; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+ $("#pins").innerHTML = W.map((id, i) => `<button class="mpin" data-spot="${id}" style="left:${S[id].x / MW * 100}%;top:${S[id].y / MH * 100}%" aria-label="${i + 1} ${esc(S[id].name)}">${i + 1}</button>`).join("");
+ document.querySelectorAll(".mpin").forEach(b => b.onclick = () => go(T.findIndex(t => t.spot === b.dataset.spot), true));
 })();
+function fitScale() { const w = stage.clientWidth, h = stage.clientHeight; return Math.min(1, h / (w * MH / MW)); }
+function cover() { const w = stage.clientWidth, h = stage.clientHeight; return Math.max(1, h / (w * MH / MW)); }
+function apply(v, fly) {
+ const w = stage.clientWidth, h = stage.clientHeight, u = w / MW;
+ let s = v.s ? Math.max(v.s, cover() * 1.05) : fitScale();
+ let tx = w / 2 - s * v.x * u, ty = h / 2 - s * v.y * u;
+ if (v.s) { tx = Math.min(0, Math.max(w - s * w, tx)); ty = Math.min(0, Math.max(h - s * MH * u, ty)); }
+ cam.classList.toggle("fly", !!fly && !RM);
+ cam.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+ cam.style.setProperty("--inv", (1 / s).toFixed(3)); view = { x: v.x, y: v.y, s: v.s };
+}
+const zoomS = () => stage.clientWidth < 600 ? 2.5 : 2.2;
+function hud(no, name) { $("#hudNo").textContent = no; $("#hudName").textContent = name; }
+function drawSeg(i, f) { const p = $("#seg" + i); if (p) p.style.strokeDashoffset = (+p.dataset.len) * (1 - f); }
+function placeWalker(x, y) { walker.style.left = x / MW * 100 + "%"; walker.style.top = y / MH * 100 + "%"; walker.classList.add("on"); }
+function overview(fly) { cancelAnimationFrame(anim); apply({ x: MW / 2, y: MH / 2, s: 0 }, fly); hud("CAMPUS", "早稲田キャンパス"); }
+function focusStop(k, fly) { cancelAnimationFrame(anim); const s = S[W[k]]; placeWalker(s.x, s.y); apply({ x: s.x, y: s.y, s: zoomS() }, fly); hud("STOP " + String(k + 1).padStart(2, "0"), s.name); }
+function walkTo(k, done) {
+ // stop k-1 → stop k, camera follows
+ const p = $("#seg" + (k - 1)), L = +p.dataset.len, dur = RM ? 0 : 3200, t0 = performance.now(), s0 = view.s || fitScale(), sw = 1.6;
+ hud("WALKING", "→ " + S[W[k]].name);
+ cancelAnimationFrame(anim); cam.classList.remove("fly");
+ const step = now => {
+  const f = dur ? Math.min(1, (now - t0) / dur) : 1, e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+  const pt = p.getPointAtLength(L * e); placeWalker(pt.x, pt.y); drawSeg(k - 1, e);
+  const sc = f < .25 ? s0 + (sw - s0) * (f / .25) : sw; apply({ x: pt.x, y: pt.y, s: sc }, false);
+  if (f < 1) anim = requestAnimationFrame(step); else { walked.add(k - 1); done && done(); }
+ };
+ anim = requestAnimationFrame(step);
+}
+function showFor(i, prev) {
+ const t = T[i];
+ if (!t.spot) {
+  if (i === 0) { segs.forEach((_, k) => drawSeg(k, walked.has(k) ? 1 : 0)); walker.classList.remove("on"); overview(true); }
+  else { segs.forEach((_, k) => drawSeg(k, 1)); overview(true); hud("FINISH", "おつかれさまでした"); }
+  return;
+ }
+ const k = W.indexOf(t.spot), pk = prev >= 0 && T[prev] ? W.indexOf(T[prev].spot) : -1;
+ for (let j = 0; j < k - 1; j++) drawSeg(j, 1);
+ if (k > 0 && (pk === k - 1) && !RM) { focusStop(k - 1, false); walkTo(k, () => focusStop(k, true)); }
+ else { if (k > 0) drawSeg(k - 1, 1); focusStop(k, true); }
+}
+$("#ovBtn").onclick = () => overview(true);
+addEventListener("resize", () => apply(view, false));
+requestAnimationFrame(() => overview(false));
+// intro cue: draw the whole route, then go to stop 1
+let introCue = 0;
+function introTick(ct) {
+ const t = T[0]; if (cur !== 0) return;
+ const a = t.lines[2] ? t.lines[2].t : 8, b = t.lines[4] ? t.lines[4].t : 20;
+ if (ct >= a && introCue < 1) { introCue = 1; const t0 = performance.now(); const run = now => { const f = Math.min(1, (now - t0) / 6000); segs.forEach((_, k) => drawSeg(k, Math.max(0, Math.min(1, f * segs.length - k)))); if (f < 1 && cur === 0) requestAnimationFrame(run); }; requestAnimationFrame(run); }
+ if (ct >= b && introCue < 2) { introCue = 2; segs.forEach((_, k) => drawSeg(k, 0)); focusStop(0, true); }
+}
 // player
 const au = $("#au"); let cur = -1;
 function mark() {
@@ -212,10 +300,13 @@ function mark() {
 }
 function go(i, play) {
  if (i < 0 || i >= T.length) return;
- cur = i; const t = T[i]; au.src = `audio/${t.id}.mp3?v=2`; $("#player").classList.add("on");
+ const prev = cur; cur = i; introCue = 0; const t = T[i]; au.src = `audio/${t.id}.mp3?v=3`; $("#player").classList.add("on");
  $("#pTitle").textContent = (t.spot ? `${Z.walk.indexOf(t.spot) + 1}. ` : "") + t.title; $("#pLine").textContent = "";
  mark(); const el = document.getElementById(t.id); el.querySelector("details").open = true;
- el.scrollIntoView({ behavior: "smooth", block: "start" });
+ const narrow = innerWidth <= 900;
+ if (narrow) { const y = el.getBoundingClientRect().top + scrollY - (49 + stage.clientHeight + 16); scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); }
+ else el.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+ showFor(i, prev);
  if (play) au.play().catch(() => {});
 }
 document.querySelectorAll(".play").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i === cur) { au.paused ? au.play() : au.pause(); } else go(i, true); });
@@ -229,6 +320,7 @@ au.onplay = () => { $("#pPlay").textContent = "❚❚"; $("#pPlay").setAttribute
 au.onpause = () => { $("#pPlay").textContent = "▶"; $("#pPlay").setAttribute("aria-label", "再生"); document.querySelectorAll(".play i").forEach(x => x.textContent = "▶"); };
 au.ontimeupdate = () => {
  const t = T[cur]; if (!t) return; const ct = au.currentTime;
+ introTick(ct);
  $("#pBar i").style.width = (au.duration ? ct / au.duration * 100 : 0) + "%"; $("#pTime").textContent = `${fmt(ct)} / ${fmt(au.duration || t.dur)}`;
  let k = -1; t.lines.forEach((l, j) => { if (ct >= l.t - .1) k = j; });
  const lis = document.getElementById(t.id).querySelectorAll(".tx li"); lis.forEach((li, j) => li.classList.toggle("on", j === k));
