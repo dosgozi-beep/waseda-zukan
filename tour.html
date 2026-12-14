@@ -94,7 +94,18 @@ p,li{word-break:normal;line-break:strict}
 .tx li.q{font-family:var(--serif);color:var(--enji2);padding-left:1em}
 .tx li.on{color:var(--ink);font-weight:700}
 /* end */
-.endbox{margin:70px 0 40px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.photocall{margin:70px 0 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:34px;align-items:center;background:var(--card,#fbf7ef);border:1px solid var(--line);padding:30px}
+.pcimg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:4/3}
+.pcimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pcimg img:first-child{grid-row:1/3}
+.pctx small{font-family:var(--latin);letter-spacing:.3em;color:var(--enji);font-size:11.5px}
+.pctx h3{font-family:var(--serif);font-size:24px;letter-spacing:.06em;margin:6px 0 12px;line-height:1.5}
+.pctx p{font-size:14.5px;line-height:1.95;margin:0 0 10px}
+.pctx ul{margin:0 0 18px;padding-left:1.2em;font-size:13px;color:var(--ink2);line-height:1.8}
+.pcbtn{display:inline-block;background:var(--enji);color:#fff;text-decoration:none;padding:13px 22px;font-weight:600;letter-spacing:.1em;font-size:14.5px}
+.sphsend{display:inline-block;margin-top:2px;color:var(--enji)!important;font-weight:600;text-decoration:none;font-size:12px;border-bottom:1px solid currentColor}
+@media (max-width:760px){.photocall{grid-template-columns:1fr;padding:20px;gap:20px}.pctx h3{font-size:20px}}
+.endbox{margin:40px 0 40px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .endbox a{display:block;text-decoration:none;padding:28px 30px;border:1px solid var(--ink);transition:background .3s}
 .endbox a:hover{background:var(--card)}
 .endbox b{display:block;font-family:var(--serif);font-size:20px;letter-spacing:.08em;margin-bottom:6px}
@@ -263,6 +274,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
   <ol class="stops" id="stops"></ol>
  </div>
 
+ <div class="photocall" id="photos">
+  <div class="pcimg"><img src="img/ph/okumazo.webp" alt="" loading="lazy"><img src="img/ph/library.webp" alt="" loading="lazy"><img src="img/ph/enpaku.webp" alt="" loading="lazy"></div>
+  <div class="pctx"><small>PHOTO WANTED</small><h3><span style="display:inline-block">あなたの写真で、</span><span style="display:inline-block">ツアーを「今」に。</span></h3>
+  <p>ツアーの写真は、ネット上で自由に使える古い写真を借りています。2号館と1号館は、戦前の写真しか見つかりませんでした。キャンパスを歩いたら、ぜひ今の姿を撮って送ってください。選ばれた写真は、撮影者のお名前（ニックネーム可）を添えて、このページで使わせていただきます。</p>
+  <ul><li>ご自身で撮った写真に限ります</li><li>人の顔がはっきり写らないように撮ってください</li><li>送るにはGoogleアカウントでのログインが必要です</li></ul>
+  <a class="pcbtn" href="#" data-ph="">写真を送る（Googleフォーム）</a></div>
+ </div>
  <div class="endbox">
   <a href="./#walk"><b>みんなで歩く「人物さんぽ」</b><span>ド図鑑ラボのメンバーが案内する散歩会。図鑑のページから申し込めます。</span></a>
   <a href="./#yours"><b>あなたが知る、すごい人</b><span>早稲田に来たすごい人を知っていたら、フォームから教えてください。</span></a>
@@ -313,12 +331,15 @@ const PH = {
  enpaku: { src: "img/ph/enpaku.webp", cap: "演劇博物館", by: "投稿者", lic: "パブリックドメイン", link: "https://commons.wikimedia.org/wiki/File:Waseda_Theatre_Museum_Tokyo_Japan_2006-03-22.jpg", year: "2006年" },
  library: { src: "img/ph/library.webp", cap: "中央図書館", by: "XIIIfromTOKYO", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", link: "https://commons.wikimedia.org/wiki/File:Waseda_University_-_Central_Library.JPG", year: "" }
 };
-const credit = p => p.illust ? `${esc(p.by)}` : `写真：${esc(p.by)}${p.year ? "（" + esc(p.year) + "）" : ""} ／ ${p.licUrl ? `<a href="${p.licUrl}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : esc(p.lic)} ／ <a href="${p.link}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+const FORM_PHOTO = "https://docs.google.com/forms/d/e/1FAIpQLSc7EBz-Qlx-LUoZr3hsjKfUaQPBXFxmcMjcpSCKoiIslal3lQ/viewform";
+const PH_OPT = { ono: "1. 27号館（小野記念講堂）", okumahall: "2. 大隈記念講堂", aizu: "3. 2号館（會津八一記念博物館）", history: "4. 1号館（早稲田大学歴史館）", okumazo: "5. 大隈銅像", sugihara: "6. 杉原千畝レリーフ", enpaku: "7. 演劇博物館", library: "8. 中央図書館" };
+const photoForm = spot => PH_OPT[spot] ? `${FORM_PHOTO}?usp=pp_url&entry.266671202=${encodeURIComponent(PH_OPT[spot])}` : FORM_PHOTO;
+const credit = p => p.illust ? `${esc(p.by)}` : `写真：${esc(p.by)}${p.year ? "（" + esc(p.year) + "）" : ""}${p.lic ? " ／ " + (p.licUrl ? `<a href="${p.licUrl}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : esc(p.lic)) : ""}${p.link ? ` ／ <a href="${p.link}" target="_blank" rel="noopener">Wikimedia Commons</a>` : ""}`;
 $("#stops").innerHTML = T.map((t, i) => {
  const who = whoOf(t.spot), n = t.spot ? Z.walk.indexOf(t.spot) + 1 : 0;
  return `<li class="stop" id="${t.id}" data-i="${i}"><div class="num">${n ? String(n).padStart(2, "0") : i ? '<span class="w">Fin.</span>' : "00"}<small>${n ? "STOP" : i ? "END" : "INTRO"}</small></div><div>
   <h3>${esc(t.title)}</h3>
-  ${PH[t.spot] ? `<figure class="sph${PH[t.spot].old ? " old" : ""}"><img src="${PH[t.spot].src}" alt="${esc(PH[t.spot].cap)}" loading="lazy" style="object-position:${PH[t.spot].pos || "50% 50%"}"><figcaption><b>${esc(PH[t.spot].cap)}</b><span>${credit(PH[t.spot])}</span></figcaption></figure>` : ""}
+  ${PH[t.spot] ? `<figure class="sph${PH[t.spot].old ? " old" : ""}"><img src="${PH[t.spot].src}" alt="${esc(PH[t.spot].cap)}" loading="lazy" style="object-position:${PH[t.spot].pos || "50% 50%"}"><figcaption><b>${esc(PH[t.spot].cap)}</b><span>${credit(PH[t.spot])}</span><a class="sphsend" href="${photoForm(t.spot)}" target="_blank" rel="noopener">この場所の今の写真を送る →</a></figcaption></figure>` : ""}
   <div class="row"><button class="play" data-i="${i}"><i>▶</i>音声を聞く</button><span class="dur">${fmt(t.dur)}</span><span class="badge">聞きました</span></div>
   ${who.length ? `<div class="who">${who.map(w => `<a class="${w.v ? "vis" : ""}" href="${w.href}" title="図鑑で見る"><span class="av">${w.img ? `<img src="${w.img}" alt="" loading="lazy" onerror="this.remove()">` : esc(w.name[0])}</span>${esc(w.name)}</a>`).join("")}</div>` : ""}
   <details class="tx"><summary>音声の文字</summary><ol>${t.lines.map((l, k) => `<li data-k="${k}" class="${l.q ? "q" : ""}">${esc(disp(l.text))}</li>`).join("")}</ol></details>
@@ -443,6 +464,7 @@ function showFor(i, prev) {
  if (k > 0 && pk === k - 1 && !RM) walkTo(k, () => focusStop(k));
  else { if (k > 0) drawSeg(k - 1, 1); focusStop(k); }
 }
+document.querySelectorAll(".pcbtn").forEach(a => { a.href = FORM_PHOTO; a.target = "_blank"; a.rel = "noopener"; });
 $("#ovBtn").onclick = () => { sceneHide(); overview(); };
 $("#scene").onclick = e => { if (!e.target.closest("a")) sceneHide(); };
 $("#scBtn").onclick = () => { const t = T[cur]; if (t && t.spot) sceneShow(t.spot, 0); };
