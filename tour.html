@@ -114,18 +114,47 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 .bar{height:4px;background:rgba(243,237,226,.2);margin-top:6px;cursor:pointer;position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold2);width:0}
 .ptime{font-family:var(--latin);font-size:14px;color:#cfc3ae;white-space:nowrap}
+.vsel{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:22px}
+.vsel .vl{flex-basis:100%;font-size:12px;letter-spacing:.24em;color:rgba(246,239,226,.75)}
+.vsel button{flex:1 1 150px;max-width:220px;text-align:left;background:transparent;border:1px solid rgba(246,239,226,.45);color:#f6efe2;padding:11px 16px 10px 40px;cursor:pointer;position:relative;font-family:var(--sans);transition:background .25s,border-color .25s}
+.vsel button:before{content:"";position:absolute;left:15px;top:50%;width:13px;height:13px;margin-top:-7px;border-radius:50%;border:1.5px solid currentColor}
+.vsel button[aria-checked="true"]{background:rgba(246,239,226,.14);border-color:#f6efe2}
+.vsel button[aria-checked="true"]:after{content:"";position:absolute;left:19px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--gold2,#d8bd84)}
+.vsel b{display:block;font-size:14.5px;letter-spacing:.08em}
+.vsel small{display:block;font-size:11.5px;opacity:.75;letter-spacing:.06em;margin-top:2px}
+.pright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.pvoice{background:transparent;border:1px solid rgba(207,195,174,.5);color:#e9dfcd;font:500 11.5px var(--sans);letter-spacing:.06em;padding:4px 9px;cursor:pointer;white-space:nowrap}
 .auto{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#cfc3ae;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
 .auto input{accent-color:var(--gold2)}
 
 .tourgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
 .stagecol{position:sticky;top:66px}
 .stage{position:relative;aspect-ratio:1200/940;max-height:calc(100vh - 170px);width:100%;overflow:hidden;background:#efe8da;border:1px solid var(--line);box-shadow:0 20px 50px -34px rgba(40,20,10,.5)}
-.cam{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;will-change:transform}
-.cam.fly{transition:transform 1.3s cubic-bezier(.45,.05,.2,1)}
+.tilt{position:absolute;inset:0;transform-origin:50% 72%;transform:perspective(1000px) rotateX(var(--tilt,0deg))}
+.cam{position:absolute;left:0;top:0;width:100%;transform-origin:0 0}
 .cam img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .cam svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.cam .mpin{z-index:2;transform:translate(-50%,-50%) scale(var(--inv,1));transform-origin:center}
-.cam .mpin.now{transform:translate(-50%,-50%) scale(calc(var(--inv,1)*1.3))}
+.fx{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(239,232,218,var(--fog,0)) 0%,rgba(239,232,218,0) 26%),radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(40,22,14,.28) 100%)}
+.stage:before,.stage:after{content:"";position:absolute;left:0;right:0;height:9%;background:#16110e;z-index:6;pointer-events:none;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.stage:before{top:0;transform:translateY(-101%)}.stage:after{bottom:0;transform:translateY(101%)}
+.stage.cine:before,.stage.cine:after{transform:none}
+.stage.cine .hud{transform:translateY(-9cqh)}
+.stage{container-type:size}
+.cam .mpin{z-index:2;width:42px;height:42px;padding:0;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--inv,1));transform-origin:center;transition:background .3s,box-shadow .3s}
+.cam .mpin svg{position:static;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.cam .mpin em{position:absolute;right:-7px;top:-7px;min-width:19px;height:19px;border-radius:10px;background:var(--gold2,#d8bd84);color:#2a1d14;font:700 11.5px/19px var(--latin);font-style:normal;box-shadow:0 0 0 2px var(--paper)}
+.cam .mpin .lb{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);white-space:nowrap;background:rgba(31,26,23,.86);color:#f6efe2;font:600 11.5px/1 var(--sans);letter-spacing:.06em;padding:5px 8px;opacity:0;transition:opacity .4s;pointer-events:none}
+.cam.near .mpin .lb,.cam .mpin.now .lb{opacity:1}
+.cam .mpin.now{box-shadow:0 0 0 3px var(--paper),0 0 0 10px rgba(125,29,44,.28),0 8px 18px -4px rgba(60,20,20,.55)}
+.burst{position:absolute;width:0;height:0;z-index:1;pointer-events:none}
+.burst i{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:2px solid var(--enji);transform:scale(var(--inv,1));animation:burst 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+.burst i:nth-child(2){animation-delay:.18s;border-color:var(--gold2,#d8bd84)}
+@keyframes burst{0%{transform:scale(calc(var(--inv,1)*.2));opacity:.9}100%{transform:scale(calc(var(--inv,1)*2.6));opacity:0}}
+.hud{transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.hud.pop b{animation:hudin .7s cubic-bezier(.2,.8,.2,1)}
+.hud.pop span{animation:hudin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes hudin{0%{opacity:0;transform:translateY(8px);letter-spacing:.3em}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tilt{transform:none!important}.burst{display:none}}
 .walker{position:absolute;left:0;top:0;width:0;height:0;z-index:1;opacity:0;transition:opacity .4s}
 .walker.on{opacity:1}
 .walker i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--enji);box-shadow:0 4px 10px rgba(60,20,20,.45);transform:scale(var(--inv,1))}
@@ -142,7 +171,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 .tourgrid .stop .num{font-size:46px}
 .tourgrid .stop h3{font-size:21px}
 @media (max-width:900px){.tourgrid{grid-template-columns:1fr;gap:0}.stagecol{top:49px;z-index:15;margin:0 -24px;background:var(--paper);padding:0 0 6px}.stage{aspect-ratio:auto;max-height:none;height:44vh;min-height:260px;border-left:0;border-right:0}.mapnote{display:none}}
-@media (max-width:560px){.stagecol{margin:0 -18px}.hud b{font-size:14px}.ovbtn{font-size:11.5px;padding:6px 10px}}
+@media (max-width:560px){.cam .mpin{width:36px;height:36px}.cam .mpin svg{width:21px;height:21px}.stagecol{margin:0 -18px}.hud b{font-size:14px}.ovbtn{font-size:11.5px;padding:6px 10px}}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:44px}.harch{height:300px;max-width:260px}.how{grid-template-columns:repeat(2,1fr)}.endbox{grid-template-columns:1fr}}
 @media (max-width:560px){.wrap{padding:0 18px}.stop{grid-template-columns:56px 1fr;gap:8px 14px}.stop .num{font-size:42px}.stop h3{font-size:20px}.how{grid-template-columns:1fr}.how div{padding:16px 0;border-bottom:1px solid var(--line)}.player .in{grid-template-columns:auto 1fr;padding:0 14px;gap:12px}.pright{grid-column:1/-1;display:flex;justify-content:space-between}.facts div{padding-right:0;margin-right:22px}.facts b{font-size:30px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -158,6 +187,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
   <p>イヤホンをつけて、キャンパスを歩いてみましょう。大隈講堂から中央図書館まで、8つの場所で、早稲田をつくった人たちの物語が待っています。新入生のための、音声ガイドつきの散歩道です。</p>
   <div class="facts"><div><b>8</b><span>めぐる場所</span></div><div><b>60</b><span>分ほど歩く</span></div><div><b id="totalMin">9</b><span>分の音声</span></div></div>
   <button class="start" id="startBtn"><i>▶</i>はじめから聞く</button>
+  <div class="vsel" role="radiogroup" aria-label="ナレーションの声"><span class="vl">声をえらぶ</span>
+   <button type="button" role="radio" data-v="f"><b>明るい女性</b><small>キャンパス案内ふう</small></button>
+   <button type="button" role="radio" data-v="m"><b>落ち着いた男性</b><small>朗読劇ふう</small></button></div>
  </div>
  <div class="harch"><img src="img/hero.webp?v=2" alt="夕暮れの大隈講堂（イラスト）"></div>
 </div></section>
@@ -173,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
  <div class="sh"><div class="no">I</div><h2><small>Walk the Map</small>地図を歩く</h2></div>
  <div class="tourgrid">
   <div class="stagecol"><div class="stage" id="stage">
-   <div class="cam" id="cam"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg id="route" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="pins"></div><div class="walker" id="walker" aria-hidden="true"><i></i></div></div>
+   <div class="tilt" id="tilt"><div class="cam" id="cam"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg id="route" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="pins"></div><div class="walker" id="walker" aria-hidden="true"><i></i></div></div></div><div class="fx" aria-hidden="true"></div>
    <div class="hud" id="hud"><span id="hudNo">CAMPUS</span><b id="hudName">早稲田キャンパス</b></div>
    <button class="ovbtn" id="ovBtn" type="button">全体を見る</button>
    <div class="compass" aria-hidden="true">N<i></i></div>
@@ -187,23 +219,28 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
  </div>
 </div>
 
-<footer><div class="wrap">ナレーション：Style-Bert-VITS2「千曲川さかき」（itoolsjp/Style-Bert-VITS2-Voice-Assets）　／　地図データ © OpenStreetMap contributors　／　イラスト：ChatGPTで制作した後ろ姿のイメージ<br>制作：ド図鑑ラボ（早稲田のOB・OGの有志）。早稲田大学の公式のツアーではありません。内容は早稲田大学の公式記事などをもとにしています。</div></footer>
+<footer><div class="wrap">ナレーション：Style-Bert-VITS2「千曲川さかき」「東部湯の丸」（itoolsjp/Style-Bert-VITS2-Voice-Assets）　／　地図データ © OpenStreetMap contributors　／　イラスト：ChatGPTで制作した後ろ姿のイメージ<br>制作：ド図鑑ラボ（早稲田のOB・OGの有志）。早稲田大学の公式のツアーではありません。内容は早稲田大学の公式記事などをもとにしています。</div></footer>
 
 <div class="player" id="player" aria-live="polite"><div class="in">
  <div class="pbtns"><button id="pPrev" aria-label="前へ">⏮</button><button class="main" id="pPlay" aria-label="再生">▶</button><button id="pNext" aria-label="次へ">⏭</button></div>
  <div class="pinfo"><div class="t" id="pTitle">―</div><div class="l" id="pLine"></div><div class="bar" id="pBar"><i></i></div></div>
- <div class="pright"><span class="ptime" id="pTime">0:00</span> <label class="auto"><input type="checkbox" id="pAuto">つづけて再生</label></div>
+ <div class="pright"><button type="button" class="pvoice" id="pVoice" title="声を切りかえる">声：女性</button><span class="ptime" id="pTime">0:00</span> <label class="auto"><input type="checkbox" id="pAuto">つづけて再生</label></div>
 </div></div>
 <audio id="au" preload="none"></audio>
 
 <script src="data.js?v=3"></script>
-<script src="tour-data.js?v=3"></script>
+<script src="tour-data.js?v=4"></script>
 <script>
 const Z = window.ZK, T = window.TOUR, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 let done = {}; try { done = JSON.parse(localStorage.getItem("wz_tour_done") || "{}"); } catch (e) {}
 const save = () => { try { localStorage.setItem("wz_tour_done", JSON.stringify(done)); } catch (e) {} };
+let VO = "f"; try { VO = localStorage.getItem("wz_voice") === "m" ? "m" : "f"; } catch (e) {}
+function applyVoiceData() { T.forEach(t => { t.dur = VO === "m" ? t.durm : t.durf; t.lines.forEach(l => l.t = VO === "m" ? l.tm : l.tf); }); }
+T.forEach(t => { t.durf = t.dur; t.lines.forEach(l => l.tf = l.t); });
+applyVoiceData();
+const srcOf = t => VO === "m" ? `audio/m/${t.id}.mp3?v=1` : `audio/${t.id}.mp3?v=3`;
 $("#totalMin").textContent = Math.round(T.reduce((a, t) => a + t.dur, 0) / 60);
 const NUM = [["千九百二十七年","1927年"],["千九百六十二年","1962年"],["千九百二十五年","1925年"],["千九百二十二年","1922年"],["二千十四年","2014年"],["二十七号館","27号館"],["十一号館","11号館"],["十四号館","14号館"],["二号館","2号館"],["一号館","1号館"],["百二十五尺","125尺"],["百二十五歳","125歳"],["三十八メートル","38メートル"],["三十三歳","33歳"],["一円","1円"],["五十銭","50銭"],["三年","3年"],["七十年","70年"],["百年前","100年前"],["六千人","6000人"],["四十巻","40巻"],["十五年","15年"],["一時間","1時間"],["四年間","4年間"]];
 const disp = s => NUM.reduce((a, [k, v]) => a.split(k).join(v), s);
@@ -227,8 +264,19 @@ $("#stops").innerHTML = T.map((t, i) => {
 // map camera
 const S = Z.spots, W = Z.walk, MW = 1200, MH = 918;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const stage = $("#stage"), cam = $("#cam"), walker = $("#walker");
-let view = { x: MW / 2, y: MH / 2, s: 0 }, anim = 0, walked = new Set();
+const stage = $("#stage"), cam = $("#cam"), tilt = $("#tilt"), walker = $("#walker");
+const ICON = {
+ ono: '<path d="M8 21h8M12 21v-7M6.5 10h11l-1.6 4H8.1z"/><path d="M12 10V7.2"/><circle cx="12" cy="5.2" r="1.9"/>',
+ okumahall: '<path d="M9 21V9.5l3-6 3 6V21M3 21h18M5 21v-6h4M19 21v-6h-4"/><circle cx="12" cy="11.5" r="1.9"/><path d="M12 10.6v1l.7.5"/>',
+ aizu: '<path d="M3 9.2 12 4l9 5.2zM5.5 9.5v8.5M10 9.5v8.5M14 9.5v8.5M18.5 9.5v8.5M3 21h18M4 18.2h16"/>',
+ history: '<path d="M6.5 3h11M6.5 21h11M8 3c0 5 8 4.8 8 9s-8 4-8 9M16 3c0 5-8 4.8-8 9s8 4 8 9"/><path d="M10 18.5h4"/>',
+ okumazo: '<path d="M6.5 21h11M8 21v-3.5h8V21M9.2 17.5 10.3 11h3.4l1.1 6.5"/><circle cx="12" cy="7.3" r="2.2"/>',
+ sugihara: '<path d="M6 3h8.5L18 6.5V21H6z"/><path d="M14.5 3v3.5H18M8.8 9h6.4M8.8 12h4"/><circle cx="13.5" cy="16.8" r="2.4"/>',
+ enpaku: '<path d="M3.5 5.5c3 1.1 6 1.1 9 0V11a4.5 4.5 0 0 1-9 0z"/><path d="M6 9h1.4M9 9h1.4M6.4 12c1.1.9 2.6.9 3.7 0M14.5 9.2c2 .7 4 .7 6 0v4.6a4 4 0 0 1-6.6 3"/><path d="M16.2 12.2h1M18.6 12.2h.4M16.6 15.4c.8-.6 1.8-.6 2.6 0"/>',
+ library: '<path d="M3.5 20.5h17M5 20.5V6h3v14.5M9 20.5V4h3.2v16.5M13.6 20.4l-1-12.6 3-.3 1 12.6M17.6 20.5V9.5h3v11"/>'
+};
+const SHORT = { ono: "小野記念講堂", okumahall: "大隈記念講堂", aizu: "會津八一記念博物館", history: "早稲田大学歴史館", okumazo: "大隈銅像", sugihara: "杉原千畝レリーフ", enpaku: "演劇博物館", library: "中央図書館" };
+let V = { x: MW / 2, y: MH / 2, s: 1 }, anim = 0, walked = new Set();
 const segs = [];
 (() => {
  const pts = W.map(id => [S[id].x, S[id].y]); let full = "";
@@ -236,71 +284,107 @@ const segs = [];
  $("#route").innerHTML = `<path d="${full}" fill="none" stroke="#fdfaf3" stroke-width="9" stroke-linecap="round" opacity=".9" vector-effect="non-scaling-stroke"/><path d="${full}" fill="none" stroke="#7d1d2c" stroke-width="2.6" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".75"/>` +
   segs.map((d, i) => `<path id="seg${i}" d="${d}" fill="none" stroke="#7d1d2c" stroke-width="4.2" stroke-linecap="round"/>`).join("");
  segs.forEach((d, i) => { const p = $("#seg" + i), L = p.getTotalLength(); p.dataset.len = L; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
- $("#pins").innerHTML = W.map((id, i) => `<button class="mpin" data-spot="${id}" style="left:${S[id].x / MW * 100}%;top:${S[id].y / MH * 100}%" aria-label="${i + 1} ${esc(S[id].name)}">${i + 1}</button>`).join("");
+ $("#pins").innerHTML = W.map((id, i) => `<button class="mpin" data-spot="${id}" style="left:${S[id].x / MW * 100}%;top:${S[id].y / MH * 100}%" aria-label="${i + 1} ${esc(S[id].name)}"><svg viewBox="0 0 24 24">${ICON[id] || ""}</svg><em>${i + 1}</em><span class="lb">${SHORT[id] || esc(S[id].name)}</span></button>`).join("");
  document.querySelectorAll(".mpin").forEach(b => b.onclick = () => go(T.findIndex(t => t.spot === b.dataset.spot), true));
 })();
-function fitScale() { const w = stage.clientWidth, h = stage.clientHeight; return Math.min(1, h / (w * MH / MW)); }
-function cover() { const w = stage.clientWidth, h = stage.clientHeight; return Math.max(1, h / (w * MH / MW)); }
-function apply(v, fly) {
- const w = stage.clientWidth, h = stage.clientHeight, u = w / MW;
- let s = v.s ? Math.max(v.s, cover() * 1.05) : fitScale();
+const fitScale = () => Math.min(1, stage.clientHeight / (stage.clientWidth * MH / MW));
+const cover = () => Math.max(1, stage.clientHeight / (stage.clientWidth * MH / MW));
+const zoomS = () => stage.clientWidth < 600 ? 2.6 : 2.3;
+function render(v) {
+ const w = stage.clientWidth, h = stage.clientHeight, u = w / MW, fit = fitScale();
+ const s = Math.max(v.s, fit), zoomed = Math.min(1, Math.max(0, (s - cover()) / (zoomS() - cover() || 1)));
  let tx = w / 2 - s * v.x * u, ty = h / 2 - s * v.y * u;
- if (v.s) { tx = Math.min(0, Math.max(w - s * w, tx)); ty = Math.min(0, Math.max(h - s * MH * u, ty)); }
- cam.classList.toggle("fly", !!fly && !RM);
+ const cw = s * w, ch = s * MH * u, ex = (cw - w) / 2, ey = (ch - h) / 2;
+ tx = cw >= w ? Math.min(0, Math.max(w - cw, tx)) : (w - cw) / 2;
+ ty = ch >= h ? Math.min(h * .06 * zoomed, Math.max(h - ch, ty)) : (h - ch) / 2;
  cam.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
- cam.style.setProperty("--inv", (1 / s).toFixed(3)); view = { x: v.x, y: v.y, s: v.s };
+ cam.style.setProperty("--inv", (1 / s).toFixed(3));
+ const tl = RM ? 0 : 24 * zoomed;
+ tilt.style.setProperty("--tilt", tl.toFixed(2) + "deg"); stage.style.setProperty("--fog", (zoomed * .95).toFixed(2));
+ cam.classList.toggle("near", s > 1.7);
+ V = { x: v.x, y: v.y, s };
 }
-const zoomS = () => stage.clientWidth < 600 ? 2.5 : 2.2;
-function hud(no, name) { $("#hudNo").textContent = no; $("#hudName").textContent = name; }
-function drawSeg(i, f) { const p = $("#seg" + i); if (p) p.style.strokeDashoffset = (+p.dataset.len) * (1 - f); }
-function placeWalker(x, y) { walker.style.left = x / MW * 100 + "%"; walker.style.top = y / MH * 100 + "%"; walker.classList.add("on"); }
-function overview(fly) { cancelAnimationFrame(anim); apply({ x: MW / 2, y: MH / 2, s: 0 }, fly); hud("CAMPUS", "早稲田キャンパス"); }
-function focusStop(k, fly) { cancelAnimationFrame(anim); const s = S[W[k]]; placeWalker(s.x, s.y); apply({ x: s.x, y: s.y, s: zoomS() }, fly); hud("STOP " + String(k + 1).padStart(2, "0"), s.name); }
-function walkTo(k, done) {
- // stop k-1 → stop k, camera follows
- const p = $("#seg" + (k - 1)), L = +p.dataset.len, dur = RM ? 0 : 3200, t0 = performance.now(), s0 = view.s || fitScale(), sw = 1.6;
- hud("WALKING", "→ " + S[W[k]].name);
- cancelAnimationFrame(anim); cam.classList.remove("fly");
+// smooth zoom-and-pan (van Wijk & Nuij): pulls back on long moves, then dives in
+function flyTo(t, done, ms) {
+ cancelAnimationFrame(anim);
+ const r = Math.SQRT2, r2 = 2, r4 = 4, w0 = MW / V.s, w1 = MW / t.s, ux0 = V.x, uy0 = V.y, dx = t.x - ux0, dy = t.y - uy0, d2 = dx * dx + dy * dy;
+ let path, S;
+ if (d2 < 1e-6) { S = Math.log(w1 / w0) / r; path = f => [ux0 + f * dx, uy0 + f * dy, w0 * Math.exp(r * f * S)]; }
+ else {
+  const d1 = Math.sqrt(d2), b0 = (w1 * w1 - w0 * w0 + r4 * d2) / (2 * w0 * r2 * d1), b1 = (w1 * w1 - w0 * w0 - r4 * d2) / (2 * w1 * r2 * d1);
+  const r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1); S = (r1 - r0) / r;
+  const ch = Math.cosh(r0);
+  path = f => { const s = f * S, uu = w0 / (r2 * d1) * (ch * Math.tanh(r * s + r0) - Math.sinh(r0)); return [ux0 + uu * dx, uy0 + uu * dy, w0 * ch / Math.cosh(r * s + r0)]; };
+ }
+ const dur = RM ? 0 : (ms || Math.min(2600, Math.max(1300, Math.abs(S) * 1100))), t0 = performance.now();
+ const ease = f => f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
  const step = now => {
-  const f = dur ? Math.min(1, (now - t0) / dur) : 1, e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
-  const pt = p.getPointAtLength(L * e); placeWalker(pt.x, pt.y); drawSeg(k - 1, e);
-  const sc = f < .25 ? s0 + (sw - s0) * (f / .25) : sw; apply({ x: pt.x, y: pt.y, s: sc }, false);
-  if (f < 1) anim = requestAnimationFrame(step); else { walked.add(k - 1); done && done(); }
+  const f = dur ? Math.min(1, (now - t0) / dur) : 1, [x, y, w] = path(ease(f));
+  render({ x, y, s: MW / w });
+  if (f < 1) anim = requestAnimationFrame(step); else done && done();
  };
  anim = requestAnimationFrame(step);
+}
+function hud(no, name) { const el = $("#hud"); $("#hudNo").textContent = no; $("#hudName").textContent = name; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+const cine = on => stage.classList.toggle("cine", !!on && !RM);
+function drawSeg(i, f) { const p = $("#seg" + i); if (p) p.style.strokeDashoffset = (+p.dataset.len) * (1 - f); }
+function placeWalker(x, y) { walker.style.left = x / MW * 100 + "%"; walker.style.top = y / MH * 100 + "%"; walker.classList.add("on"); }
+function burst(x, y) { if (RM) return; const b = document.createElement("div"); b.className = "burst"; b.style.left = x / MW * 100 + "%"; b.style.top = y / MH * 100 + "%"; b.innerHTML = "<i></i><i></i>"; $("#pins").appendChild(b); setTimeout(() => b.remove(), 1800); }
+const OV = () => ({ x: 570, y: 455, s: cover() });
+function overview(label) { cine(true); flyTo(OV(), () => cine(false)); hud(...(label || ["CAMPUS", "早稲田キャンパス"])); }
+function focusStop(k) {
+ const s = S[W[k]]; cine(true); placeWalker(s.x, s.y);
+ hud("STOP " + String(k + 1).padStart(2, "0"), SHORT[W[k]] || s.name);
+ flyTo({ x: s.x, y: s.y, s: zoomS() }, () => { cine(false); burst(s.x, s.y); walker.classList.remove("on"); });
+}
+function walkTo(k, done) {
+ const p = $("#seg" + (k - 1)), L = +p.dataset.len, dur = 3400, sw = 1.55;
+ hud("WALKING", "→ " + (SHORT[W[k]] || S[W[k]].name)); cine(true);
+ const a = S[W[k - 1]];
+ flyTo({ x: a.x, y: a.y, s: sw }, () => {
+  const t0 = performance.now();
+  const step = now => {
+   const f = Math.min(1, (now - t0) / dur), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+   const pt = p.getPointAtLength(L * e), ah = p.getPointAtLength(Math.min(L, L * e + L * .12));
+   placeWalker(pt.x, pt.y); drawSeg(k - 1, e);
+   render({ x: V.x + ((pt.x + ah.x) / 2 - V.x) * .14, y: V.y + ((pt.y + ah.y) / 2 - V.y) * .14, s: sw });
+   if (f < 1) anim = requestAnimationFrame(step); else { walked.add(k - 1); done && done(); }
+  };
+  anim = requestAnimationFrame(step);
+ }, 700);
 }
 function showFor(i, prev) {
  const t = T[i];
  if (!t.spot) {
-  if (i === 0) { segs.forEach((_, k) => drawSeg(k, walked.has(k) ? 1 : 0)); walker.classList.remove("on"); overview(true); }
-  else { segs.forEach((_, k) => drawSeg(k, 1)); overview(true); hud("FINISH", "おつかれさまでした"); }
+  if (i === 0) { segs.forEach((_, k) => drawSeg(k, walked.has(k) ? 1 : 0)); walker.classList.remove("on"); overview(); }
+  else { segs.forEach((_, k) => drawSeg(k, 1)); overview(["FINISH", "おつかれさまでした"]); }
   return;
  }
  const k = W.indexOf(t.spot), pk = prev >= 0 && T[prev] ? W.indexOf(T[prev].spot) : -1;
  for (let j = 0; j < k - 1; j++) drawSeg(j, 1);
- if (k > 0 && (pk === k - 1) && !RM) { focusStop(k - 1, false); walkTo(k, () => focusStop(k, true)); }
- else { if (k > 0) drawSeg(k - 1, 1); focusStop(k, true); }
+ if (k > 0 && pk === k - 1 && !RM) walkTo(k, () => focusStop(k));
+ else { if (k > 0) drawSeg(k - 1, 1); focusStop(k); }
 }
-$("#ovBtn").onclick = () => overview(true);
-addEventListener("resize", () => apply(view, false));
-requestAnimationFrame(() => overview(false));
+$("#ovBtn").onclick = () => overview();
+addEventListener("resize", () => render(V));
+requestAnimationFrame(() => render(OV()));
 // intro cue: draw the whole route, then go to stop 1
 let introCue = 0;
 function introTick(ct) {
  const t = T[0]; if (cur !== 0) return;
  const a = t.lines[2] ? t.lines[2].t : 8, b = t.lines[4] ? t.lines[4].t : 20;
  if (ct >= a && introCue < 1) { introCue = 1; const t0 = performance.now(); const run = now => { const f = Math.min(1, (now - t0) / 6000); segs.forEach((_, k) => drawSeg(k, Math.max(0, Math.min(1, f * segs.length - k)))); if (f < 1 && cur === 0) requestAnimationFrame(run); }; requestAnimationFrame(run); }
- if (ct >= b && introCue < 2) { introCue = 2; segs.forEach((_, k) => drawSeg(k, 0)); focusStop(0, true); }
+ if (ct >= b && introCue < 2) { introCue = 2; segs.forEach((_, k) => drawSeg(k, 0)); focusStop(0); }
 }
 // player
 const au = $("#au"); let cur = -1;
 function mark() {
  document.querySelectorAll(".stop").forEach(el => { const t = T[el.dataset.i]; el.classList.toggle("done", !!done[t.id]); el.classList.toggle("now", +el.dataset.i === cur); });
- document.querySelectorAll(".mpin").forEach(b => { const t = T.find(x => x.spot === b.dataset.spot); b.classList.toggle("done", !!done[t.id]); b.classList.toggle("now", T[cur] && T[cur].spot === b.dataset.spot); });
+ document.querySelectorAll(".mpin").forEach(b => { const t = T.find(x => x.spot === b.dataset.spot); b.classList.toggle("done", !!done[t.id]); b.classList.toggle("now", !!(T[cur] && T[cur].spot === b.dataset.spot)); });
 }
 function go(i, play) {
  if (i < 0 || i >= T.length) return;
- const prev = cur; cur = i; introCue = 0; const t = T[i]; au.src = `audio/${t.id}.mp3?v=3`; $("#player").classList.add("on");
+ const prev = cur; cur = i; introCue = 0; const t = T[i]; au.src = srcOf(t); $("#player").classList.add("on");
  $("#pTitle").textContent = (t.spot ? `${Z.walk.indexOf(t.spot) + 1}. ` : "") + t.title; $("#pLine").textContent = "";
  mark(); const el = document.getElementById(t.id); el.querySelector("details").open = true;
  const narrow = innerWidth <= 900;
@@ -327,7 +411,23 @@ au.ontimeupdate = () => {
  if (k >= 0) $("#pLine").textContent = disp(t.lines[k].text);
  if (au.duration && ct / au.duration > .9 && !done[t.id]) { done[t.id] = 1; save(); mark(); }
 };
-au.onended = () => { done[T[cur].id] = 1; save(); mark(); if ($("#pAuto").checked) go(cur + 1, true); };
+au.onended = () => { done[T[cur].id] = 1; save(); mark(); if (cur === 0 || $("#pAuto").checked) go(cur + 1, true); };
+function setVoice(v, keep) {
+ if (v === VO) return; VO = v; try { localStorage.setItem("wz_voice", v); } catch (e) {}
+ let k = -1, playing = !au.paused;
+ if (cur >= 0) T[cur].lines.forEach((l, j) => { if (au.currentTime >= l.t - .1) k = j; });
+ applyVoiceData(); voiceUI();
+ document.querySelectorAll(".stop").forEach(el => { const d = el.querySelector(".dur"); if (d) d.textContent = fmt(T[el.dataset.i].dur); });
+ $("#totalMin").textContent = Math.round(T.reduce((a, t) => a + t.dur, 0) / 60);
+ if (cur >= 0) { const t = T[cur]; au.src = srcOf(t); const at = k >= 0 ? t.lines[k].t : 0; au.addEventListener("loadedmetadata", () => { au.currentTime = at; }, { once: true }); if (playing) au.play().catch(() => {}); }
+}
+function voiceUI() {
+ document.querySelectorAll(".vsel button").forEach(b => b.setAttribute("aria-checked", b.dataset.v === VO));
+ $("#pVoice").textContent = "声：" + (VO === "m" ? "男性" : "女性");
+}
+document.querySelectorAll(".vsel button").forEach(b => b.onclick = () => setVoice(b.dataset.v));
+$("#pVoice").onclick = () => setVoice(VO === "m" ? "f" : "m");
+voiceUI();
 if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => go(cur + 1, true)); navigator.mediaSession.setActionHandler("previoustrack", () => go(cur - 1, true)); }
 mark();
 </script>

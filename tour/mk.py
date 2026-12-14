@@ -20,6 +20,6 @@ for tid,title,spot,pfx in T:
         if st=='Q': parts.append(np.zeros(int(SR*0.3),np.float32)); t+=0.3
     parts.append(np.zeros(int(SR*1.2),np.float32))
     a=np.concatenate(parts); raw=f'/tmp/{tid}_x.wav'; sf.write(raw,a,SR)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',raw,'-af','highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11','-ar','44100','-ac','1','-c:a','libmp3lame','-b:a','96k',f'{dst}/{tid}.mp3'],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',raw,'-af','highpass=f='+os.environ.get('HP','70')+',loudnorm=I=-16:TP=-1.5:LRA=11','-ar','44100','-ac','1','-c:a','libmp3lame','-b:a','96k',f'{dst}/{tid}.mp3'],check=True)
     meta.append({'id':tid,'title':title,'spot':spot,'dur':round(len(a)/SR,1),'lines':lines}); print(tid,round(len(a)/SR,1))
 if not only: json.dump(meta,open(f'{dst}/tour.json','w'),ensure_ascii=False)

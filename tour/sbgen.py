@@ -4,8 +4,9 @@ from style_bert_vits2.constants import Languages
 from style_bert_vits2.tts_model import TTSModel
 B="/home/claude/voices/bert"
 bert_models.load_model(Languages.JP,B).float(); bert_models.load_tokenizer(Languages.JP,B)
-p="/home/claude/voices/itools/Chikumagawa_Sakaki/"
-M=TTSModel(model_path=p+"Chikumagawa_Sakaki.safetensors",config_path=p+"config.json",style_vec_path=p+"style_vectors.npy",device="cpu")
+VN=os.environ.get("VOICE","Chikumagawa_Sakaki")
+p=f"/home/claude/voices/itools/{VN}/"
+M=TTSModel(model_path=p+VN+".safetensors",config_path=p+"config.json",style_vec_path=p+"style_vectors.npy",device="cpu")
 YOMI=[('會津八一','あいづやいち'),('會津','あいづ'),('「八一」','「やいち」'),('飛田穂洲','とびたすいしゅう'),('浮田和民','うきたかずたみ'),('大西祝','おおにしはじめ'),('小野梓','おのあずさ'),
  ('新島襄','にいじまじょう'),('杉原千畝','すぎはらちうね'),('坪内逍遥','つぼうちしょうよう'),('逍遥','しょうよう'),('下村観山','しもむらかんざん'),('横山大観','よこやまたいかん'),
  ('都の西北','みやこのせいほく'),('早慶戦','そうけいせん'),('一球入魂','いっきゅうにゅうこん'),('民を','たみを'),('市島謙吉','いちしまけんきち'),('安部磯雄','あべいそお'),
@@ -15,6 +16,7 @@ def yomi(t):
     for a,b in YOMI: t=t.replace(a,b)
     return t
 PR={'lib':dict(L=1.08,V=1.12,S=0.35,K=dict(intonation_scale=0.92,pitch_scale=0.9,assist_text='図書館へようこそ。こちらは、子どもの本のコーナーです。読みたい本が見つからないときは、どうぞお気軽にお声がけください。',use_assist_text=True,assist_text_weight=0.7)),
+    'narr':dict(L=1.1,V=1.16,S=0.4,K=dict(intonation_scale=1.08,pitch_scale=1.0,assist_text='その夜、男は、静かに語りはじめた。長い旅の話を。だれも知らない、ひとつの約束の話を。',use_assist_text=True,assist_text_weight=0.6)),
     'guide':dict(L=1.04,V=1.1,S=0.3,K=dict(intonation_scale=1.02,pitch_scale=0.95,assist_text='キャンパスツアーへようこそ。こちらが、大学のシンボルの講堂です。どうぞ、ゆっくり見ていってくださいね。',use_assist_text=True,assist_text_weight=0.6))}
 def say(t,st,pr):
     sr,a=M.infer(text=yomi(t),length=pr['V'] if st=='Q' else pr['L'],sdp_ratio=pr['S'],noise=0.6,noise_w=0.8,style="Neutral",**pr['K'])
