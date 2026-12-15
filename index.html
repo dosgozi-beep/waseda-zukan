@@ -348,6 +348,71 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
  .band blockquote{letter-spacing:.18em}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ===== hero (cinematic) ===== */
+.hx{position:relative;z-index:1;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#140e0c;color:#f6efe2;isolation:isolate}
+.hxbg{position:absolute;inset:0;z-index:-3}
+.hxbg img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:50% 30%;animation:hxzoom 28s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+@keyframes hxzoom{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hxshade{position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 60% at 72% 34%,rgba(255,190,120,.18),transparent 60%),linear-gradient(180deg,rgba(20,14,12,.55) 0%,rgba(20,14,12,0) 22%,rgba(20,14,12,0) 52%,rgba(20,14,12,.82) 74%,#140e0c 100%)}
+.hx:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px)}
+.hxin{position:relative;max-width:1180px;height:100%;margin:0 auto;padding:clamp(84px,12vh,130px) 28px 0}
+.hxtxt{max-width:560px}
+.hxeye{display:flex;align-items:center;gap:14px;font:600 12px var(--latin);letter-spacing:.38em;color:var(--gold2);text-transform:uppercase;animation:hxup .9s .1s both}
+.hxeye i{flex:none;width:46px;height:1px;background:var(--gold2);opacity:.6}
+.hxt{margin:18px 0 0;font-family:var(--serif);font-weight:800;line-height:1.02;letter-spacing:.04em;font-size:clamp(54px,min(8vw,12.5vh),118px)}
+.hxt span{display:block;white-space:nowrap;animation:hxup 1s both cubic-bezier(.2,.7,.2,1)}
+.hxt span:nth-child(1){animation-delay:.2s;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.hxt .g{animation-delay:.35s;background:linear-gradient(100deg,#f6e4b0 0%,#d8bd84 40%,#b08d4a 70%,#f0dca6 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hxup 1s .35s both cubic-bezier(.2,.7,.2,1),hxsheen 7s 1.6s ease-in-out infinite}
+@keyframes hxsheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.hxsub{display:flex;align-items:baseline;gap:14px;margin:20px 0 0;font-family:var(--serif);font-size:clamp(16px,1.6vw,20px);letter-spacing:.14em;animation:hxup 1s .5s both}
+.hxsub b{font:600 clamp(26px,2.6vw,34px)/1 var(--latin);color:var(--gold2);letter-spacing:.04em}
+.hxlede{font-family:var(--serif);font-size:15.5px;line-height:2;color:rgba(246,239,226,.82);margin:16px 0 0;max-width:520px;animation:hxup 1s .62s both}
+.hxbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;animation:hxup 1s .75s both}
+.hxgo,.hxtour{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:999px;font-weight:700;letter-spacing:.12em;font-size:14.5px;padding:14px 26px;transition:transform .25s,box-shadow .25s,background .25s}
+.hxgo{position:relative;overflow:hidden;color:#2a0a11;background:linear-gradient(115deg,#f3e2b5,#d8bd84 45%,#b08d4a);box-shadow:0 16px 34px -14px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.6)}
+.hxgo:before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:hxshine 4.2s 2s ease-in-out infinite}
+@keyframes hxshine{0%{left:-60%}35%,100%{left:130%}}
+.hxtour{color:#f6efe2;border:1px solid rgba(246,239,226,.4);background:rgba(246,239,226,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:9px 22px 9px 12px}
+.hxtour img{height:30px;width:auto}
+.hxgo:hover,.hxtour:hover{transform:translateY(-2px)}.hxtour:hover{background:rgba(246,239,226,.14)}
+@keyframes hxup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* the eleven, standing on a gold line */
+.hxrow{position:absolute;left:0;right:0;bottom:0;height:clamp(140px,24vh,250px);z-index:2}
+.hxrow:before{content:"";position:absolute;left:0;right:0;bottom:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(216,189,132,.8) 15%,rgba(236,212,154,1) 50%,rgba(216,189,132,.8) 85%,transparent)}
+.hxrow:after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(216,189,132,.12),transparent)}
+.hxtrack{position:absolute;left:0;right:0;bottom:44px;height:100%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.2vw,18px)}
+.hxf{position:relative;flex:none;height:86%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-decoration:none;color:#f6efe2;animation:hxrise .9s both cubic-bezier(.2,.7,.2,1)}
+.hxf img{height:100%;width:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6)) brightness(.92) saturate(.9);transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s}
+.hxf:nth-child(even){height:80%}
+.hxf span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,6px);white-space:nowrap;font:700 12px var(--sans);letter-spacing:.08em;background:#f6efe2;color:#5e1420;padding:5px 10px 4px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.7)}
+.hxf:hover img,.hxf:focus-visible img{transform:translateY(-8px) scale(1.04);filter:drop-shadow(0 16px 16px rgba(0,0,0,.6)) brightness(1.05)}
+.hxf:hover span,.hxf:focus-visible span{opacity:1;transform:translate(-50%,0)}
+@keyframes hxrise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hxcap{position:absolute;right:28px;bottom:12px;z-index:3;font:500 11px var(--sans);letter-spacing:.14em;color:rgba(246,239,226,.55)}
+.hxcap b{font-family:var(--latin);font-size:13px;color:var(--gold2);margin-right:6px}
+/* header over the dark hero */
+.hd:not(.solid){color:#f6efe2}
+.hd:not(.solid) .brand small{color:var(--gold2)}
+.hd:not(.solid) nav a.tourlink{color:var(--gold2)}
+.hd:not(.solid) nav a:after{background:var(--gold2)}
+@media (max-width:900px){
+ .hxbg img{width:100%;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 55%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 55%);object-position:50% 20%}
+ .hxshade{background:linear-gradient(180deg,rgba(20,14,12,.82) 0%,rgba(20,14,12,.55) 38%,rgba(20,14,12,.25) 55%,rgba(20,14,12,.85) 76%,#140e0c 100%)}
+ .hxin{padding:clamp(80px,12vh,110px) 20px 0}
+ .hxeye{font-size:10.5px;letter-spacing:.3em}.hxeye i{width:28px}
+ .hxlede{font-size:14px;line-height:1.9}
+ .hxgo,.hxtour{font-size:13.5px;padding:12px 20px}.hxtour{padding:7px 18px 7px 10px}.hxtour img{height:26px}
+ .hxtrack{justify-content:flex-start;gap:6px;width:max-content;animation:hxmarq 48s linear infinite}
+ .hxrow:hover .hxtrack{animation-play-state:paused}
+ .hxf{animation:none}
+ .hxcap{display:none}
+}
+@keyframes hxmarq{to{transform:translateX(-50%)}}
+@media (max-height:720px) and (max-width:900px){.hxlede{display:none}}
+@media (min-width:901px){.hxin{display:flex;flex-direction:column;justify-content:center;padding:64px 28px calc(clamp(140px,24vh,250px) + 8px)}.hxt{font-size:clamp(50px,min(8vw,10vh),118px)}}
+@media (min-width:901px) and (max-height:760px){.hxlede{display:none}.hxsub{margin-top:12px}.hxbtns{margin-top:18px}}
+@media (max-width:520px){.hxeye i,.hxeye .vol{display:none}.hxeye{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -356,28 +421,21 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
  <nav><a href="#people">人物</a><a href="#visitors">訪れた人</a><a href="#hidden">知る人ぞ知る</a><a href="#unsung">名もなき人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a><a href="https://dosgozi-beep.github.io/waseda-tour-pocket/" class="tourlink">音声ツアー</a></nav>
 </div></header>
 
-<div class="hero" id="top">
- <div class="txt">
-  <h1 class="vtitle"><span>早稲田</span><span class="s">人物図鑑</span></h1>
-  <div class="side">
-   <div class="eyebrow">A Field Guide to Waseda People</div>
-   <div class="issue"><b class="latin">Vol.01</b><span>キャンパスで<wbr>会える十一人</span></div>
-   <p class="lede"><span class="ib">大隈講堂の時計塔、</span><span class="ib">演劇博物館、</span><span class="ib">図書館のそばの胸像。</span><span class="ib">毎日通るあの場所の</span><span class="ib">「あれ誰？」を、</span><span class="ib">一冊の図鑑にしました。</span></p>
-   <a class="btn fill" href="#people">図鑑をひらく <span class="ar">→</span></a>
+<section class="hx" id="top">
+ <div class="hxbg"><img src="img/hero.webp?v=2" alt="" fetchpriority="high"></div>
+ <div class="hxshade"></div>
+ <div class="hxin">
+  <div class="hxtxt">
+   <div class="hxeye"><span>A Field Guide to Waseda People</span><i></i><span class="vol">Vol.01</span></div>
+   <h1 class="hxt"><span>早稲田</span><span class="g">人物図鑑</span></h1>
+   <p class="hxsub"><b>11</b><span>キャンパスで<wbr>会える人たち</span></p>
+   <p class="hxlede"><span class="ib">大隈講堂の時計塔、</span><span class="ib">演劇博物館、</span><span class="ib">図書館のそばの胸像。</span><span class="ib">毎日通るあの場所の</span><span class="ib">「あれ誰？」を、</span><span class="ib">一冊の図鑑にしました。</span></p>
+   <div class="hxbtns"><a class="hxgo" href="#people">図鑑をひらく <span aria-hidden="true">→</span></a><a class="hxtour" href="https://dosgozi-beep.github.io/waseda-tour-pocket/"><img src="https://dosgozi-beep.github.io/waseda-tour-pocket/img/logo/emblem.webp?v=1" alt="" onerror="this.remove()">音声ツアーで歩く</a></div>
   </div>
  </div>
- <div class="art">
-  <svg viewBox="0 0 400 500" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead6b3"/><stop offset=".62" stop-color="#c99b74"/><stop offset="1" stop-color="#8d5545"/></linearGradient></defs>
-   <rect width="400" height="500" fill="url(#sk)"/><circle cx="285" cy="160" r="44" fill="#f6e6c6" opacity=".55"/>
-   <g fill="#3a2422" opacity=".85"><rect x="150" y="150" width="56" height="300"/><path d="M150 150 L178 66 L206 150Z"/><rect x="175" y="36" width="6" height="34"/><rect x="60" y="300" width="290" height="160"/><path d="M60 300 L205 246 L350 300Z"/></g>
-   <circle cx="178" cy="200" r="15" fill="#ead6b3" opacity=".75"/>
-   <g fill="#2a1a18"><ellipse cx="30" cy="440" rx="80" ry="100"/><ellipse cx="380" cy="430" rx="80" ry="110"/><rect y="460" width="400" height="40"/></g>
-  </svg>
-  <img src="img/hero.webp?v=2" alt="夕暮れの大隈講堂（イラスト）" fetchpriority="high" onerror="this.remove()">
-  <div class="cap"><b>大隈講堂</b>時計塔の高さは125尺</div>
- </div>
- <div class="scrollcue">SCROLL</div>
-</div>
+ <div class="hxrow" aria-label="図鑑の人物"><div class="hxtrack" id="hxTrack"></div></div>
+ <div class="hxcap"><b>Okuma Auditorium</b>夕暮れの大隈講堂（イラスト）</div>
+</section>
 
 <section id="people"><div class="wrap">
  <div class="sh rv"><div class="no">01</div><div><h2><small>The People</small>人物一覧</h2></div><p>早稲田をつくった人、学問と文化を育てた人、スポーツの父たち。気になる人を押すと、図鑑のページがひらきます。</p></div>
@@ -612,6 +670,15 @@ function observe() { document.querySelectorAll(".rv:not(.in)").forEach(el => io 
 renderGrid();
 
 (function () { const m = location.hash.match(/^#([pv])=([a-z0-9_-]+)$/); if (!m) return; setTimeout(() => { try { m[1] === "p" ? openPerson(m[2]) : openVisitor(m[2]); } catch (e) {} }, 300); })();
+
+// hero: the eleven standing in a row
+(function () {
+ const tr = document.getElementById("hxTrack"); if (!tr || !window.ZK) return;
+ const P = ZK.people, small = matchMedia("(max-width:900px)").matches;
+ const one = (p, k) => `<a class="hxf" href="#p=${p.id}" data-id="${p.id}" style="animation-delay:${(.9 + k * .07).toFixed(2)}s" aria-label="${p.name}"><img src="img/p/${p.id}.webp" alt="" loading="${k < 6 ? "eager" : "lazy"}"><span>${p.name}</span></a>`;
+ tr.innerHTML = P.map(one).join("") + (small ? P.map(one).join("") : "");
+ tr.addEventListener("click", e => { const a = e.target.closest(".hxf"); if (!a) return; e.preventDefault(); openPerson(a.dataset.id); });
+})();
 </script>
 </body>
 </html>
