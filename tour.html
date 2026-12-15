@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>早稲田キャンパス音声ツアー ― 人物とめぐる、はじめての早稲田 | ド図鑑ラボ</title>
-<meta name="description" content="大隈講堂から中央図書館まで、8か所を音声でめぐる早稲田キャンパスツアー。新入生のための、人物とめぐる約60分の散歩道。">
-<meta property="og:title" content="早稲田キャンパス音声ツアー ― 人物とめぐる、はじめての早稲田">
+<title>早稲田キャンパス音声ツアー ― 人物とめぐる、まだ知らない早稲田 | ド図鑑ラボ</title>
+<meta name="description" content="大隈講堂から中央図書館まで、8か所を音声でめぐる早稲田キャンパスツアー。新入生にも在学生にも。人物とめぐる約60分の散歩道。">
+<meta property="og:title" content="早稲田キャンパス音声ツアー ― 人物とめぐる、まだ知らない早稲田">
 <meta property="og:description" content="イヤホンをつけて、8か所をめぐる約60分。早稲田人物図鑑の特設ページです。">
 <meta name="theme-color" content="#7d1d2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -350,7 +350,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
 <section class="hero"><div class="wrap">
  <div>
   <div class="eb">CAMPUS AUDIO TOUR</div>
-  <h1><span class="ib">人物とめぐる、</span><span class="ib">はじめての早稲田</span></h1>
+  <h1><span class="ib">人物とめぐる、</span><span class="ib">まだ知らない早稲田</span></h1>
   <p>イヤホンをつけて、キャンパスを歩いてみましょう。大隈講堂から中央図書館まで、8つの場所で、早稲田をつくった人たちの物語が待っています。新入生にも、毎日キャンパスに通う在学生にも。見なれた場所の、まだ知らない物語に出会える散歩道です。</p>
   <div class="facts"><div><b>8</b><span>めぐる場所</span></div><div><b>60</b><span>分ほど歩く</span></div><div><b id="totalMin">9</b><span>分の音声</span></div></div>
   <button class="start" id="startBtn"><i>▶</i>はじめから聞く</button>
@@ -438,9 +438,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12.5px;col
  </div>
 </div>
 <script src="data.js?v=3"></script>
-<script src="tour-data.js?v=5"></script>
+<script src="tour-data.js?v=6"></script>
 <script src="deep-data.js?v=1"></script>
-<script src="lips.js?v=2"></script>
+<script src="lips.js?v=3"></script>
 <script>
 const Z = window.ZK, T = window.TOUR, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -451,7 +451,7 @@ let VO = "f"; try { VO = localStorage.getItem("wz_voice") === "m" ? "m" : "f"; }
 function applyVoiceData() { T.forEach(t => { t.dur = VO === "m" ? t.durm : t.durf; t.lines.forEach(l => l.t = VO === "m" ? l.tm : l.tf); }); }
 T.forEach(t => { t.durf = t.dur; t.lines.forEach(l => l.tf = l.t); });
 applyVoiceData();
-const AV = { f: 4, m: 2 };
+const AV = { f: 5, m: 3 };
 const srcOf = t => VO === "m" ? `audio/m/${t.id}.mp3?v=${AV.m}` : `audio/${t.id}.mp3?v=${AV.f}`;
 $("#totalMin").textContent = Math.round(T.reduce((a, t) => a + t.dur, 0) / 60);
 const NUM = [["千九百二十七年","1927年"],["千九百六十二年","1962年"],["千九百二十五年","1925年"],["千九百二十二年","1922年"],["二千十四年","2014年"],["二十七号館","27号館"],["十一号館","11号館"],["十四号館","14号館"],["二号館","2号館"],["一号館","1号館"],["百二十五尺","125尺"],["百二十五歳","125歳"],["三十八メートル","38メートル"],["三十三歳","33歳"],["一円","1円"],["五十銭","50銭"],["三年","3年"],["七十年","70年"],["百年前","100年前"],["六千人","6000人"],["四十巻","40巻"],["十五年","15年"],["一時間","1時間"],["四年間","4年間"]];
