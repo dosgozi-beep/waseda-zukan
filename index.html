@@ -413,12 +413,87 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 @media (min-width:901px) and (max-height:760px){.hxlede{display:none}.hxsub{margin-top:12px}.hxbtns{margin-top:18px}}
 @media (max-width:520px){.hxeye i,.hxeye .vol{display:none}.hxeye{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
+/* ===== 診断・さがす ===== */
+.find{background:#1b1310;color:#f6efe2;position:relative;overflow:hidden}
+.find:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 10%,rgba(201,164,95,.16),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(125,29,44,.35),transparent 70%);pointer-events:none}
+.find .wrap{position:relative}
+.find .sh h2,.find .sh p{color:#f6efe2}.find .sh small{color:var(--gold2)}.find .sh .no{color:var(--gold2);border-color:rgba(216,189,132,.5)}
+.fdgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+@media (max-width:900px){.fdgrid{grid-template-columns:1fr}}
+.qz{position:relative;background:linear-gradient(180deg,#fffaf1,#f1e6d1);color:var(--ink);border-radius:22px;padding:26px 26px 22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);min-height:430px;display:flex;flex-direction:column}
+.qz .qhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qz .qhd small{font:600 11px var(--latin);letter-spacing:.32em;color:var(--enji)}
+.qz .qbar{flex:1;max-width:180px;height:4px;border-radius:2px;background:rgba(125,29,44,.15);overflow:hidden}
+.qz .qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--enji),#c9a45f);width:0;transition:width .4s}
+.qz h3{font:800 clamp(20px,3vw,26px)/1.5 var(--serif);letter-spacing:.06em;margin:14px 0 18px}
+.qz .opts{display:grid;gap:10px}
+.qz .opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1px solid rgba(125,29,44,.22);background:#fff;border-radius:14px;padding:13px 16px;font:500 15px var(--sans);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.qz .opt b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(125,29,44,.08);color:var(--enji);font:600 14px var(--latin)}
+.qz .opt:hover,.qz .opt:focus-visible{transform:translateX(3px);border-color:var(--enji);box-shadow:0 10px 20px -14px rgba(125,29,44,.7)}
+.qz .opt.pick{background:var(--enji);color:#fff;border-color:var(--enji)}.qz .opt.pick b{background:rgba(255,255,255,.2);color:#fff}
+.qz .qback{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--mute);font:500 13px var(--sans);cursor:pointer;padding:14px 0 0}
+.qz .qstart{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:1;justify-content:center}
+.qz .qstart .figs{display:flex;align-items:flex-end;gap:2px;height:150px;margin:-4px 0 4px}
+.qz .qstart .figs img{height:100%;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.qz .qstart .figs img:nth-child(even){height:88%}
+.qz .qstart p{margin:0;color:var(--ink2);line-height:1.9;font-size:14.5px}
+.qgo{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:14px 26px;font:700 15px var(--sans);letter-spacing:.12em;color:#2a0a11;background:linear-gradient(115deg,#f3e2b5,#d8bd84 45%,#b08d4a);box-shadow:0 14px 28px -14px rgba(0,0,0,.7);transition:transform .2s}
+.qgo:hover{transform:translateY(-2px)}
+.qres{animation:qin .6s both cubic-bezier(.2,.7,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qres .rtop{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end}
+.qres .rfig{position:relative;width:120px;height:190px;border-radius:60px 60px 10px 10px;background:radial-gradient(circle at 50% 80%,#f3dfb2,#e8cf9a 45%,#7d1d2c 46%,#5e1420);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.qres .rfig img{height:92%;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.qres .rk{font:600 11px var(--latin);letter-spacing:.3em;color:var(--enji)}
+.qres .rtype{word-break:keep-all;font:800 clamp(18px,2.6vw,22px)/1.4 var(--serif);color:var(--enji);margin:6px 0 2px;letter-spacing:.04em}
+.qres .rname{font:800 clamp(28px,4.6vw,38px)/1.2 var(--serif);letter-spacing:.08em;margin:0}
+.qres .rpct{display:inline-block;margin-top:6px;font:600 12px var(--sans);color:var(--mute)}
+.qres .rpct b{font:600 20px var(--latin);color:var(--enji)}
+.qres .rwhy{margin:16px 0 0;line-height:1.95;font-size:14.5px;color:var(--ink2)}
+.qres .rtr{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.qres .rtr li{font-size:12px;font-weight:700;color:var(--enji);background:rgba(125,29,44,.08);border-radius:999px;padding:5px 10px 4px}
+.qres .ract{margin:16px 0 0;padding:14px 16px;border-left:3px solid #c9a45f;background:rgba(201,164,95,.12);border-radius:0 12px 12px 0;font-size:14px;line-height:1.85}
+.qres .ract small{display:block;font:600 10.5px var(--latin);letter-spacing:.28em;color:#9a7838;margin-bottom:2px}
+.qres .rsub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.qres .rsub button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid rgba(125,29,44,.18);background:#fff;border-radius:14px;padding:8px 12px 8px 8px;cursor:pointer;font-family:var(--sans);color:var(--ink)}
+.qres .rsub img{height:54px;width:auto}
+.qres .rsub small{display:block;font-size:10.5px;color:var(--mute);letter-spacing:.06em}
+.qres .rsub b{font-family:var(--serif);font-size:14.5px;letter-spacing:.04em}
+.qres .rbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.qres .rbtns button{border-radius:999px;padding:11px 18px;font:700 13px var(--sans);letter-spacing:.08em;cursor:pointer;border:1px solid var(--enji);background:#fff;color:var(--enji)}
+.qres .rbtns button.main{background:var(--enji);color:#fff}
+@media (max-width:520px){.qz{padding:22px 18px 18px}.qres .rfig{width:96px;height:156px}.qres .rsub{grid-template-columns:1fr}}
+/* search */
+.sbox{background:rgba(246,239,226,.06);border:1px solid rgba(246,239,226,.16);border-radius:22px;padding:22px;backdrop-filter:blur(4px)}
+.sbox h3{font:800 22px var(--serif);letter-spacing:.08em;margin:0 0 4px}
+.sbox>p{margin:0 0 14px;font-size:13.5px;color:rgba(246,239,226,.75);line-height:1.8}
+.sin{position:relative}
+.sin input{width:100%;box-sizing:border-box;border:1px solid rgba(246,239,226,.3);background:rgba(0,0,0,.25);color:#f6efe2;border-radius:999px;padding:13px 18px 13px 44px;font:500 15px var(--sans);outline:none}
+.sin input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(216,189,132,.2)}
+.sin input::placeholder{color:rgba(246,239,226,.5)}
+.sin svg{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;stroke:var(--gold2);fill:none;stroke-width:2}
+.schips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.schips button{border:1px solid rgba(246,239,226,.25);background:transparent;color:#f6efe2;border-radius:999px;padding:6px 12px 5px;font:500 12.5px var(--sans);cursor:pointer;letter-spacing:.04em}
+.schips button.on{background:var(--gold2);color:#2a0a11;border-color:var(--gold2);font-weight:700}
+.schips.grp button.on{background:#f6efe2}
+.scount{font-size:12px;color:rgba(246,239,226,.6);margin:14px 0 8px;letter-spacing:.06em}
+.sres{display:grid;gap:8px;max-height:430px;overflow:auto;padding-right:4px;scrollbar-width:thin}
+.sr{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;border:0;border-radius:14px;background:rgba(246,239,226,.07);color:#f6efe2;padding:8px 12px 8px 8px;cursor:pointer;font-family:var(--sans);transition:background .2s}
+.sr:hover,.sr:focus-visible{background:rgba(246,239,226,.16)}
+.sr .im{width:44px;height:54px;display:flex;align-items:flex-end;justify-content:center;border-radius:10px;background:rgba(0,0,0,.25);overflow:hidden}
+.sr .im img{height:100%;width:auto}.sr .im i{font:800 18px var(--serif);color:var(--gold2);font-style:normal;align-self:center}
+.sr b{display:block;font:700 15px var(--serif);letter-spacing:.04em}
+.sr small{display:block;font-size:11.5px;color:rgba(246,239,226,.65);margin-top:2px;line-height:1.5}
+.sr em{font-style:normal;font-size:10.5px;letter-spacing:.08em;color:var(--gold2);border:1px solid rgba(216,189,132,.45);border-radius:999px;padding:3px 8px 2px;white-space:nowrap}
+.sr mark{background:rgba(216,189,132,.35);color:inherit;border-radius:3px;padding:0 1px}
+.snone{padding:20px;text-align:center;color:rgba(246,239,226,.6);font-size:13.5px}
+.hxquiz{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--gold2);font:600 13px var(--sans);letter-spacing:.1em;text-decoration:none;border-bottom:1px solid rgba(216,189,132,.5);padding-bottom:2px;animation:hxup 1s .9s both}
 </style>
 </head>
 <body>
 <header class="hd" id="hd"><div class="in">
  <a class="brand" href="#top">早稲田人物図鑑<small>DOZUKAN LAB</small></a>
- <nav><a href="#people">人物</a><a href="#visitors">訪れた人</a><a href="#hidden">知る人ぞ知る</a><a href="#unsung">名もなき人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a><a href="https://dosgozi-beep.github.io/waseda-tour-pocket/" class="tourlink">音声ツアー</a></nav>
+ <nav><a href="#people">人物</a><a href="#find">診断</a><a href="#visitors">訪れた人</a><a href="#hidden">知る人ぞ知る</a><a href="#unsung">名もなき人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a><a href="https://dosgozi-beep.github.io/waseda-tour-pocket/" class="tourlink">音声ツアー</a></nav>
 </div></header>
 
 <section class="hx" id="top">
@@ -431,6 +506,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
    <p class="hxsub"><b>11</b><span>キャンパスで<wbr>会える人たち</span></p>
    <p class="hxlede"><span class="ib">大隈講堂の時計塔、</span><span class="ib">演劇博物館、</span><span class="ib">図書館のそばの胸像。</span><span class="ib">毎日通るあの場所の</span><span class="ib">「あれ誰？」を、</span><span class="ib">一冊の図鑑にしました。</span></p>
    <div class="hxbtns"><a class="hxgo" href="#people">図鑑をひらく <span aria-hidden="true">→</span></a><a class="hxtour" href="https://dosgozi-beep.github.io/waseda-tour-pocket/"><img src="https://dosgozi-beep.github.io/waseda-tour-pocket/img/logo/emblem.webp?v=1" alt="" onerror="this.remove()">音声ツアーで歩く</a></div>
+   <a class="hxquiz" href="#find">あなたに近い早稲田人は？ 30秒診断 →</a>
   </div>
  </div>
  <div class="hxrow" aria-label="図鑑の人物"><div class="hxtrack" id="hxTrack"></div></div>
@@ -441,6 +517,22 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
  <div class="sh rv"><div class="no">01</div><div><h2><small>The People</small>人物一覧</h2></div><p>早稲田をつくった人、学問と文化を育てた人、スポーツの父たち。気になる人を押すと、図鑑のページがひらきます。</p></div>
  <div class="filters rv" id="filters"></div>
  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="find" id="find"><div class="wrap">
+ <div class="sh rv"><div class="no">✦</div><div><h2><small>Find Your Waseda</small><span class="ib">あなたに合う</span><span class="ib">早稲田人は？</span></h2></div><p>7つの質問に答えると、図鑑の11人から、あなたにいちばん近い一人が見つかります。名前やキーワードで、図鑑の全員をさがすこともできます。</p></div>
+ <div class="fdgrid">
+  <div class="qz rv" id="qz" aria-live="polite"></div>
+  <div class="sbox rv">
+   <h3>人物をさがす</h3>
+   <p>名前・場所・キーワード（例：野球、図書館、ノーベル、同志社）で、図鑑の全員から探せます。</p>
+   <label class="sin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sq" type="search" placeholder="名前やキーワードで探す" autocomplete="off" aria-label="人物をさがす"></label>
+   <div class="schips" id="sgenre" aria-label="分野"></div>
+   <div class="schips grp" id="sgroup" aria-label="種類"></div>
+   <div class="scount" id="scount"></div>
+   <div class="sres" id="sres"></div>
+  </div>
+ </div>
 </div></section>
 
 <div class="band"><div class="wrap rv">
@@ -678,6 +770,105 @@ renderGrid();
  const one = (p, k) => `<a class="hxf" href="#p=${p.id}" data-id="${p.id}" style="animation-delay:${(.9 + k * .07).toFixed(2)}s" aria-label="${p.name}"><img src="img/p/${p.id}.webp" alt="" loading="${k < 6 ? "eager" : "lazy"}"><span>${p.name}</span></a>`;
  tr.innerHTML = P.map(one).join("") + (small ? P.map(one).join("") : "");
  tr.addEventListener("click", e => { const a = e.target.closest(".hxf"); if (!a) return; e.preventDefault(); openPerson(a.dataset.id); });
+})();
+
+// ===== 早稲田人物診断 =====
+(function () {
+ const box = document.getElementById("qz"); if (!box || !window.ZK) return;
+ const P = id => ZK.people.find(p => p.id === id);
+ const V = id => ZK.visitors.find(v => v.id === id);
+ const Q = [
+  ["新しくサークルに入るなら？", [["自分で立ち上げる", {okuma: 1, abe: 2, ono: 2}], ["本気の運動部", {tobita: 2, abe: 1}], ["演劇・文芸・美術のサークル", {tsubouchi: 2, aizu: 2}], ["議論する研究会", {onishi: 2, ukita: 2, amano: 1}]]],
+  ["図書館での過ごし方は？", [["気づけば閉館まで", {ichishima: 3, onishi: 1}], ["目当ての本だけ借りて次の予定へ", {takata: 2, amano: 1}], ["古い資料や画集をながめる", {aizu: 1, tsubouchi: 1, amano: 1}], ["友だちと集まって作戦会議", {ukita: 2, abe: 1}]]],
+  ["友だちによく言われるのは？", [["「話が大きいね」", {okuma: 3}], ["「熱すぎる」", {tobita: 2, ono: 1}], ["「なんでもできるね」", {takata: 3}], ["「こだわりが強い」", {aizu: 2, tsubouchi: 1}]]],
+  ["いちばんワクワクする授業は？", [["政治・法律", {ono: 2, ukita: 2}], ["経済・ビジネス", {amano: 3}], ["文学・演劇", {tsubouchi: 3}], ["哲学・宗教", {onishi: 3, ukita: 1}]]],
+  ["ピンチのとき、あなたは？", [["笑って前を向く", {okuma: 2, takata: 1}], ["仕組みから変えて乗りこえる", {abe: 2, ono: 1}], ["黙々と練習量でカバー", {tobita: 2, ichishima: 1}], ["先人の本や言葉にヒントを探す", {aizu: 1, ukita: 1, onishi: 1}]]],
+  ["卒業までに残したいものは？", [["新しいルールや制度", {ono: 2, abe: 1}], ["みんなが使える場所", {ichishima: 2, amano: 1}], ["自分の作品", {aizu: 2, tsubouchi: 1}], ["仲間との伝説", {tobita: 2, okuma: 1}]]],
+  ["キャンパスで好きな場所は？", [["大隈講堂", {okuma: 2, takata: 1}], ["中央図書館", {ichishima: 2, amano: 1}], ["演劇博物館や會津八一記念博物館", {tsubouchi: 1, aizu: 1, onishi: 1}], ["グラウンドや体育館", {abe: 2, tobita: 1}]]]
+ ];
+ const T = {
+  okuma: ["大きな夢の開拓者", ["夢が大きい", "人を巻きこむ", "へこたれない"], "大きな夢を、恥ずかしがらずに口にできる人。足を失う大けがをしても「人は125歳まで生きられる」と笑った大隈重信と同じく、あなたの前向きさは周りを動かします。", "大隈講堂の時計塔を見上げて、「125歳までにやりたいこと」を一つ決めてみよう。", "clinton", "大隈講堂の壇から「学生と話したい」と語りかけた"],
+  ono: ["言葉で未来を描く理想家", ["本質をつかむ", "まっすぐ", "理想をあきらめない"], "大事なことを、短い言葉にまとめる力がある人。33歳で亡くなるまでに「学問の独立」という早稲田の根っこを言葉にした小野梓のように、あなたの一言はあとまで残ります。", "27号館の小野記念講堂の前で、自分にとっての「建学の精神」を一行で書いてみよう。", "banki", "理想を言葉にして、若者に託した"],
+  takata: ["いくつもの顔をもつ名プロデューサー", ["多才", "段取り上手", "顔が広い"], "いくつものことを同時に動かせる人。政治家・新聞人・批評家、そして初代学長と、何役もこなした高田早苗のように、あなたの器用さはチームの土台になります。", "これまで縁のなかった分野のサークルや授業を、一つのぞいてみよう。", "kissinger", "いくつもの立場を行き来しながら、大きな仕事をまとめた"],
+  tsubouchi: ["物語に生きる翻訳者", ["想像力", "根気", "言葉へのこだわり"], "物語の世界に深く入りこめる人。シェイクスピアの全作品をひとりで日本語にした坪内逍遥のように、あなたの根気は大きな作品を形にします。", "演劇博物館で、一つの芝居の世界にひたってみよう。", "ckennedy", "家族の物語を、次の世代へ語りついだ"],
+  ichishima: ["知の番人", ["コツコツ", "縁の下の力持ち", "本好き"], "みんなのための場所を、静かに守れる人。政治家をやめて図書館に15年をささげた市島謙吉のように、あなたの積み重ねは多くの人の力になります。", "中央図書館で、ふと目に入った本を一冊借りてみよう。", "sen", "本と学問を愛し、何度も日本を訪れた"],
+  amano: ["縁の下の経済学者", ["冷静", "数字に強い", "目立たないけれど欠かせない"], "派手さより中身で勝負する人。「早稲田四尊」でただ一人キャンパスに銅像がない天野為之は、経済学で早稲田を支えました。あなたの冷静さは、いざというときに頼られます。", "早稲田大学歴史館で、名前を知らなかった早稲田人を一人さがしてみよう。", "sen", "経済学で、貧しい人の暮らしを見つめた"],
+  abe: ["仕組みをつくる仕掛け人", ["企画力", "ルールづくり", "仲間思い"], "楽しいことの「場」をつくれる人。早慶戦も六大学野球も、この人から始まりました。あなたの企画が、何十年も続く伝統になるかもしれません。", "早慶戦を、スタンドで応援してみよう。", "hujintao", "卓球のラケットで、国と国の距離を縮めた"],
+  tobita: ["一球入魂の熱血漢", ["全力", "まっすぐ", "練習の鬼"], "一つのことに全力で打ちこめる人。「一球入魂」の言葉を生んだ飛田穂洲のように、あなたの熱さは仲間の背中を押します。", "中央図書館そばの飛田穂洲の胸像に会いに行って、全力を出す日を一日決めよう。", "gagarin", "人類で初めて宇宙へ飛び出した勇気をもつ"],
+  aizu: ["本物を愛する目利き", ["審美眼", "こだわり", "自分の道を行く"], "本物とにせものを見分けられる人。何より本物にふれることを大切にした會津八一のように、あなたのこだわりは、いつか人を感動させる作品になります。", "會津八一記念博物館で、本物の美術品をじっくり見よう。", "einstein", "身近なものから、宇宙の本物の姿を見ぬいた"],
+  ukita: ["橋をかける思想家", ["視野が広い", "対話上手", "柔らかい頭"], "ちがう考えの人どうしをつなげる人。同志社から来て「早稲田の至宝」と呼ばれた浮田和民のように、あなたは場所をこえて新しい考えを運びます。", "ほかの学部やほかの大学の友だちと、一つのテーマで語りあってみよう。", "nehru", "国と国、考えと考えのあいだに橋をかけた"],
+  onishi: ["問いつづける哲学者", ["深く考える", "まじめ", "なぜ？を大事にする"], "「そもそもなぜ？」を考えぬける人。新島襄から洗礼を受け、早稲田で哲学を教えた大西祝のように、あなたの問いは議論を深くします。", "授業で、一つ質問をしてみよう。", "reischauer", "日本とアメリカの両方から、深く問いつづけた"]
+ };
+ let i = 0, ans = [];
+ const figs = ["okuma", "tsubouchi", "abe", "aizu", "ono"].map(id => `<img src="img/p/${id}.webp" alt="" loading="lazy">`).join("");
+ function start() {
+  box.innerHTML = `<div class="qhd"><small>WASEDA PERSON TYPE</small></div><div class="qstart"><div class="figs" aria-hidden="true">${figs}</div><h3 style="margin:0">あなたに近い早稲田人は、だれ？</h3><p>7つの質問に答えるだけ（約30秒）。図鑑の11人から、あなたにいちばん近い一人と、キャンパスでやってみたいことが見つかります。</p><button class="qgo" id="qgo">診断をはじめる <span aria-hidden="true">→</span></button></div>`;
+  box.querySelector("#qgo").onclick = () => { i = 0; ans = []; ask(); };
+ }
+ function ask() {
+  const [q, os] = Q[i];
+  box.innerHTML = `<div class="qhd"><small>Q${i + 1} / ${Q.length}</small><span class="qbar"><i style="width:${i / Q.length * 100}%"></i></span></div><h3>${esc(q)}</h3><div class="opts">${os.map((o, k) => `<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b>${esc(o[0])}</button>`).join("")}</div>${i ? `<button class="qback">← ひとつ前へ</button>` : ""}`;
+  requestAnimationFrame(() => box.querySelector(".qbar i").style.width = ((i + 1) / Q.length * 100) + "%");
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => { b.classList.add("pick"); ans[i] = +b.dataset.k; setTimeout(() => { i++; i < Q.length ? ask() : result(); }, 230); });
+  const bk = box.querySelector(".qback"); if (bk) bk.onclick = () => { i--; ask(); };
+  box.querySelector(".opt").focus({ preventScroll: true });
+ }
+ function score() {
+  const s = {}; Object.keys(T).forEach(k => s[k] = 0);
+  ans.forEach((k, n) => Object.entries(Q[n][1][k][1]).forEach(([id, w]) => s[id] += w));
+  const r = Object.entries(s).sort((a, b) => b[1] - a[1]), tied = r.filter(x => x[1] === r[0][1]);
+  const h = ans.reduce((a, k, n) => a * 7 + k * (n + 3), 11), win = tied[h % tied.length];
+  return [win, ...r.filter(x => x !== win)];
+ }
+ function result(forced) {
+  const r = score(), id = forced || r[0][0], t = T[id], p = P(id), v = V(t[4]);
+  const top = r[0][1] || 1, pct = forced ? null : Math.round(72 + 26 * (r[0][1] - (r[1] ? r[1][1] : 0)) / top);
+  const near = r.filter(x => x[0] !== id).slice(0, 2).map(x => P(x[0]));
+  box.innerHTML = `<div class="qres"><div class="qhd"><small>YOUR WASEDA PERSON</small></div>
+  <div class="rtop" style="margin-top:12px"><div class="rfig"><img src="img/p/${id}.webp" alt=""></div><div><div class="rk">あなたは</div><div class="rtype">${esc(t[0])}<span class="ib">タイプ</span></div><h3 class="rname">${esc(p.name)}</h3><div style="font-size:12.5px;color:var(--mute);margin-top:4px">${esc(p.role)}　${esc(p.yr)}</div>${pct ? `<span class="rpct">シンクロ率 <b>${Math.min(98, pct)}</b>%</span>` : ""}</div></div>
+  <ul class="rtr">${t[1].map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+  <p class="rwhy">${esc(t[2])}</p>
+  <div class="ract"><small>CAMPUS MISSION</small>${esc(t[3])}</div>
+  <div class="rsub">${near.map(n => `<button data-p="${n.id}"><img src="img/p/${n.id}.webp" alt=""><span><small>あなたに近い人</small><b>${esc(n.name)}</b></span></button>`).join("")}${v ? `<button data-v="${v.id}"><img src="img/v/${v.id}.webp?v=1" alt=""><span><small>話が合いそうな来訪者</small><b>${esc(v.name)}</b><small>${esc(t[5])}</small></span></button>` : ""}</div>
+  <div class="rbtns"><button class="main" data-open="${id}">${esc(p.name)}のページを読む</button><button data-share>結果をシェア</button><button data-again>もう一度</button></div></div>`;
+  box.querySelector("[data-open]").onclick = () => openPerson(id);
+  box.querySelectorAll(".rsub [data-p]").forEach(b => b.onclick = () => openPerson(b.dataset.p));
+  box.querySelectorAll(".rsub [data-v]").forEach(b => b.onclick = () => openVisitor(b.dataset.v));
+  box.querySelector("[data-again]").onclick = () => { i = 0; ans = []; ask(); };
+  box.querySelector("[data-share]").onclick = async e => {
+   const url = location.origin + location.pathname + "#type=" + id;
+   const text = `早稲田人物診断の結果、わたしは「${t[0]}タイプ」の${p.name}でした！ #早稲田人物図鑑`;
+   try { if (navigator.share) { await navigator.share({ title: "早稲田人物診断", text, url }); return; } await navigator.clipboard.writeText(text + "\n" + url); e.target.textContent = "コピーしました"; } catch (err) {}
+  };
+  if (!forced) try { localStorage.setItem("wz_type", id); } catch (e) {}
+ }
+ window.__quiz = { start, result };
+ const m = location.hash.match(/^#type=([a-z]+)$/);
+ if (m && T[m[1]]) { result(m[1]); setTimeout(() => document.getElementById("find").scrollIntoView(), 300); } else start();
+})();
+
+// ===== 人物をさがす =====
+(function () {
+ const inp = document.getElementById("sq"); if (!inp || !window.ZK) return;
+ const G = [["all", "すべて"], ["pol", "政治・外交", /政治|大統領|首相|大使|外交|国連|国務|主席|改革|司法|総理/], ["sci", "学問", /学者|学長|研究|哲学|経済|図書|物理|教育|学問|英文学/], ["art", "文学・芸術", /文学|演劇|美術|歌人|書家|作家|翻訳|シェイクスピア|芝居/], ["spo", "スポーツ・冒険", /野球|宇宙|卓球|スポーツ|応援|球/], ["peace", "平和・人権", /平和|人権|ノーベル|核|福祉|命|難民|ビザ/]];
+ const R = [["all", "すべて"], ["people", "人物"], ["visitors", "訪れた人"], ["hidden", "知る人ぞ知る"], ["unsung", "名もなき人"]];
+ const L = { people: "人物", visitors: "訪れた人", hidden: "知る人ぞ知る", unsung: "名もなき人" };
+ const items = [];
+ ZK.people.forEach(p => items.push({ g: "people", id: p.id, name: p.name, sub: `${p.role}　${p.yr}`, img: `img/p/${p.id}.webp`, key: [p.name, p.role, p.catch].join(" "), text: [p.name, p.kana, p.role, p.catch, p.story, (p.trivia || ""), p.place && p.place.name].join(" ") }));
+ ["visitors", "hidden", "unsung"].forEach(g => (ZK[g] || []).forEach(v => items.push({ g, id: v.id, name: v.name, sub: `${v.date}　${v.tag}`, img: v.img ? `img/u/${v.id}.webp?v=1` : (v.noimg ? "" : `img/v/${v.id}.webp?v=1`), key: [v.name, v.tag, v.catch].join(" "), text: [v.name, v.en, v.tag, v.catch, v.story, v.date].join(" ") })));
+ let gen = "all", grp = "all";
+ const chip = (box, arr, cur, set) => { box.innerHTML = arr.map(a => `<button data-k="${a[0]}" class="${a[0] === cur ? "on" : ""}">${a[1]}</button>`).join(""); box.querySelectorAll("button").forEach(b => b.onclick = () => { set(b.dataset.k); draw(); }); };
+ const norm = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
+ const hl = (s, q) => { const e = esc(s); if (!q) return e; const k = e.toLowerCase().indexOf(q.toLowerCase()); return k < 0 ? e : e.slice(0, k) + "<mark>" + e.slice(k, k + q.length) + "</mark>" + e.slice(k + q.length); };
+ function draw() {
+  chip(document.getElementById("sgenre"), G, gen, k => gen = k); chip(document.getElementById("sgroup"), R, grp, k => grp = k);
+  const q = inp.value.trim(), nq = norm(q), gx = G.find(x => x[0] === gen)[2];
+  const res = items.filter(it => (grp === "all" || it.g === grp) && (!gx || gx.test(it.key)) && (!nq || norm(it.text).includes(nq)));
+  document.getElementById("scount").textContent = `${res.length}人 見つかりました`;
+  document.getElementById("sres").innerHTML = res.length ? res.map(it => `<button class="sr" data-g="${it.g}" data-id="${it.id}"><span class="im">${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : `<i>${esc(it.name[0])}</i>`}</span><span><b>${hl(it.name, q)}</b><small>${esc(it.sub)}</small></span><em>${L[it.g]}</em></button>`).join("") : `<div class="snone">見つかりませんでした。別のことばで試してみてください。</div>`;
+  document.querySelectorAll("#sres .sr").forEach(b => b.onclick = () => b.dataset.g === "people" ? openPerson(b.dataset.id) : openVisitor(b.dataset.id));
+ }
+ inp.addEventListener("input", draw); draw();
 })();
 </script>
 </body>
