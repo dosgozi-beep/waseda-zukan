@@ -556,7 +556,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <section class="unsung" id="unsung"><div class="wrap">
  <div class="sh rv"><div class="no">03</div><div><h2><small>Unsung</small><span class="ib">名もなき</span><span class="ib">人たち</span></h2></div><p>名前は残っていない、あるいは誰にも知られていない。それでも、その人がいなければ、いまの早稲田はちがう姿だったかもしれません。</p></div>
  <div class="ulist" id="ulist"></div>
- <p class="note rv" style="margin-top:26px">早稲田大学のニュース、早稲田ウィークリーの記事をもとにしています。</p>
+ <p class="note rv" style="margin-top:26px">早稲田大学のニュース、早稲田ウィークリー、早稲田大学歴史館、競技スポーツセンターの記事をもとにしています。</p>
 </div></section>
 
 <section id="walk"><div class="wrap">
@@ -688,12 +688,12 @@ const spotName = id => id && Z.spots[id] ? Z.spots[id].name : "";
 (function () {
  const box = $("#ulist"); if (!box || !Z.unsung) return;
  const UT = ["#e2d3cc","#dcd9c6","#d6dcd3","#e4d6bf"];
- box.innerHTML = Z.unsung.map((v, i) => `<button class="ucard rv" data-v="${v.id}" style="--ut:${UT[i % 4]}"><span class="q${v.unknown ? "" : " named"}${v.img ? " hasimg" : ""}" aria-hidden="true">${v.img ? `<img src="img/u/${v.id}.webp?v=1" alt="" loading="lazy">` : ""}<i>${v.unknown ? "?" : esc(v.name[0])}</i></span>${v.img && v.unknown ? `<b class="qb" aria-hidden="true">?</b>` : ""}<div class="date">${esc(v.date)}</div><h3>${esc(v.name).replace("した", "した<wbr>")}</h3><div class="tg">${v.unknown ? "<b>NAME UNKNOWN</b>" : ""}${esc(v.tag)}</div><p class="ct">${esc(v.catch)}</p></button>`).join("");
+ box.innerHTML = [...Z.unsung].sort((a, b) => a.y - b.y).map((v, i) => `<button class="ucard rv" data-v="${v.id}" style="--ut:${UT[i % 4]}"><span class="q${v.unknown ? "" : " named"}${v.img ? " hasimg" : ""}" aria-hidden="true">${v.img ? `<img src="img/u/${v.id}.webp?v=1" alt="" loading="lazy">` : ""}<i>${v.unknown ? "?" : esc(v.name[0])}</i></span>${v.img && v.unknown ? `<b class="qb" aria-hidden="true">?</b>` : ""}<div class="date">${esc(v.date)}</div><h3>${esc(v.name).replace("した", "した<wbr>")}</h3><div class="tg">${v.unknown ? "<b>NAME UNKNOWN</b>" : ""}${esc(v.tag)}</div><p class="ct">${esc(v.catch)}</p></button>`).join("");
  box.querySelectorAll(".ucard").forEach(c => c.onclick = () => openVisitor(c.dataset.v));
 })();
 function openVisitor(id) {
  const v = ALLV().find(x => x.id === id);
- $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div class="vmdl">${stampHTML(v)}<div class="eyebrow">${(Z.unsung || []).includes(v) ? "Unsung" : v.noimg ? "Hidden Visitors" : "Visitors' Book"}</div><div class="vhead${v.noimg && !v.img ? " nofig" : ""}">${vfig(v, Z.visitors.indexOf(v))}<div><div class="date" style="font-family:var(--latin);letter-spacing:.16em;color:var(--enji);margin-top:14px">${esc(v.date)}</div><h3 class="serif" style="font-size:clamp(26px,3.6vw,36px);margin:4px 0 0;letter-spacing:.06em;line-height:1.35">${esc(v.name)}</h3><div style="font-family:var(--latin);font-style:italic;color:var(--mute);font-size:17px">${esc(v.en)}${v.yr ? "　" + esc(v.yr) : ""}</div><div style="font-size:13px;letter-spacing:.12em;color:var(--ink2);margin-top:4px">${esc(v.tag)}</div></div></div>
+ $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div class="vmdl">${stampHTML(v)}<div class="eyebrow">${(Z.unsung || []).includes(v) ? "Unsung" : "Visitors' Book"}</div><div class="vhead${v.noimg && !v.img ? " nofig" : ""}">${vfig(v, Z.visitors.indexOf(v))}<div><div class="date" style="font-family:var(--latin);letter-spacing:.16em;color:var(--enji);margin-top:14px">${esc(v.date)}</div><h3 class="serif" style="font-size:clamp(26px,3.6vw,36px);margin:4px 0 0;letter-spacing:.06em;line-height:1.35">${esc(v.name)}</h3><div style="font-family:var(--latin);font-style:italic;color:var(--mute);font-size:17px">${esc(v.en)}${v.yr ? "　" + esc(v.yr) : ""}</div><div style="font-size:13px;letter-spacing:.12em;color:var(--ink2);margin-top:4px">${esc(v.tag)}</div></div></div>
  <p class="serif" style="font-size:19px;line-height:1.85;margin:24px 0 18px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);clear:both">${esc(v.catch)}</p>
  <p style="line-height:2.05">${esc(v.story)}</p>
  ${v.spot ? `<p style="margin-top:20px"><a class="btn" href="#walk" data-close>地図で「${esc(spotName(v.spot))}」を見る <span class="ar">→</span></a></p>` : ""}
