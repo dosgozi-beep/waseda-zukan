@@ -403,8 +403,9 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
  .hxshade{background:linear-gradient(180deg,rgba(20,14,12,.82) 0%,rgba(20,14,12,.55) 38%,rgba(20,14,12,.25) 55%,rgba(20,14,12,.85) 76%,#140e0c 100%)}
  .hx{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
  .hxin{height:auto;width:100%;box-sizing:border-box;padding:clamp(80px,12vh,110px) 20px 0}
- .hxrow{position:relative;flex:none;margin-top:auto;height:clamp(224px,35vh,300px);padding-top:44px}
- .hxtrack{bottom:44px;height:calc(100% - 88px)}
+ .hxrow{position:relative;flex:none;margin-top:auto;height:clamp(272px,44vh,350px);padding-top:0}
+ .hxtrack{bottom:44px;height:calc(100% - 150px)}
+ .hxtxt{padding-bottom:40px}
  .hxeye{font-size:10.5px;letter-spacing:.3em}.hxeye i{width:28px}
  .hxlede{font-size:14px;line-height:1.9}
  .hxgo,.hxtour{font-size:13.5px;padding:12px 20px}.hxtour{padding:7px 18px 7px 10px}.hxtour img{height:26px}
@@ -871,6 +872,23 @@ renderGrid();
   document.querySelectorAll("#sres .sr").forEach(b => b.onclick = () => b.dataset.g === "people" ? openPerson(b.dataset.id) : openVisitor(b.dataset.id));
  }
  inp.addEventListener("input", draw); draw();
+})();
+
+// hero guard: never let the row of people cover the text (fonts, text-size settings)
+(function () {
+ const hx = document.querySelector(".hx"), row = document.querySelector(".hxrow"); if (!hx || !row) return;
+ function fit() {
+  row.style.marginTop = "";
+  if (innerWidth > 900) return;
+  const txt = [...document.querySelectorAll(".hxtxt > *")].reduce((m, e) => Math.max(m, e.getBoundingClientRect().bottom), 0);
+  const im = [...row.querySelectorAll(".hxf img")].map(e => e.getBoundingClientRect().top).filter(Boolean);
+  if (!im.length) return;
+  const gap = Math.min(...im) - txt;
+  if (gap < 48) row.style.marginTop = (48 - gap + (parseFloat(getComputedStyle(row).marginTop) || 0)) + "px";
+ }
+ addEventListener("load", fit); addEventListener("resize", fit);
+ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+ setTimeout(fit, 1500);
 })();
 </script>
 </body>
