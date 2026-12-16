@@ -523,7 +523,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
    <p class="hxsub"><b>11</b><span>キャンパスで<wbr>会える人たち</span></p>
    <p class="hxlede"><span class="ib">大隈講堂の時計塔、</span><span class="ib">演劇博物館、</span><span class="ib">図書館のそばの胸像。</span><span class="ib">毎日通るあの場所の</span><span class="ib">「あれ誰？」を、</span><span class="ib">一冊の図鑑にしました。</span></p>
    <div class="hxbtns"><a class="hxgo" href="#people">図鑑をひらく <span aria-hidden="true">→</span></a><a class="hxtour" href="https://dosgozi-beep.github.io/waseda-tour-pocket/"><img src="https://dosgozi-beep.github.io/waseda-tour-pocket/img/logo/emblem.webp?v=1" alt="" onerror="this.remove()">音声ツアーで歩く</a></div>
-   <a class="hxquiz" href="#find"><img src="img/quiz/qmark.webp?v=1" alt="" style="width:22px;height:22px;vertical-align:-6px;margin-right:6px">早稲田人物診断　30秒 →</a>
+   <a class="hxquiz" href="#find"><img src="img/quiz/qmark.webp?v=2" alt="" style="width:22px;height:22px;vertical-align:-6px;margin-right:6px">早稲田人物診断　30秒 →</a>
   </div>
  </div>
  <div class="hxrow" aria-label="図鑑の人物"><div class="hxtrack" id="hxTrack"></div></div>
@@ -815,12 +815,12 @@ renderGrid();
  let i = 0, ans = [];
  const figs = ["okuma", "tsubouchi", "abe", "aizu", "ono"].map(id => `<img src="img/p/${id}.webp" alt="" loading="lazy">`).join("");
  function start() {
-  box.innerHTML = `<div class="qstart"><div class="qlogo"><img src="img/quiz/qmark.webp?v=1" alt=""><span><small>WASEDA PERSON TYPE</small><b>早稲田</b><strong>人物診断</strong></span></div><div class="figs" aria-hidden="true">${figs}</div><h3 style="margin:0">あなたに近い早稲田人は、だれ？</h3><p>7つの質問に答えるだけ（約30秒）。図鑑の11人から、あなたにいちばん近い一人と、キャンパスでやってみたいことが見つかります。</p><button class="qgo" id="qgo">診断をはじめる <span aria-hidden="true">→</span></button></div>`;
+  box.innerHTML = `<div class="qstart"><div class="qlogo"><img src="img/quiz/qmark.webp?v=2" alt=""><span><small>WASEDA PERSON TYPE</small><b>早稲田</b><strong>人物診断</strong></span></div><div class="figs" aria-hidden="true">${figs}</div><h3 style="margin:0">あなたに近い早稲田人は、だれ？</h3><p>7つの質問に答えるだけ（約30秒）。図鑑の11人から、あなたにいちばん近い一人と、キャンパスでやってみたいことが見つかります。</p><button class="qgo" id="qgo">診断をはじめる <span aria-hidden="true">→</span></button></div>`;
   box.querySelector("#qgo").onclick = () => { i = 0; ans = []; ask(); };
  }
  function ask() {
   const [q, os] = Q[i];
-  box.innerHTML = `<div class="qhd"><span class="qlogo sm"><img src="img/quiz/qmark.webp?v=1" alt=""><span><strong>人物診断</strong></span></span><small>Q${i + 1} / ${Q.length}</small><span class="qbar"><i style="width:${i / Q.length * 100}%"></i></span></div><h3>${esc(q)}</h3><div class="opts">${os.map((o, k) => `<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b>${esc(o[0])}</button>`).join("")}</div>${i ? `<button class="qback">← ひとつ前へ</button>` : ""}`;
+  box.innerHTML = `<div class="qhd"><span class="qlogo sm"><img src="img/quiz/qmark.webp?v=2" alt=""><span><strong>人物診断</strong></span></span><small>Q${i + 1} / ${Q.length}</small><span class="qbar"><i style="width:${i / Q.length * 100}%"></i></span></div><h3>${esc(q)}</h3><div class="opts">${os.map((o, k) => `<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b>${esc(o[0])}</button>`).join("")}</div>${i ? `<button class="qback">← ひとつ前へ</button>` : ""}`;
   requestAnimationFrame(() => box.querySelector(".qbar i").style.width = ((i + 1) / Q.length * 100) + "%");
   box.querySelectorAll(".opt").forEach(b => b.onclick = () => { b.classList.add("pick"); ans[i] = +b.dataset.k; setTimeout(() => { i++; i < Q.length ? ask() : result(); }, 230); });
   const bk = box.querySelector(".qback"); if (bk) bk.onclick = () => { i--; ask(); };
@@ -837,7 +837,7 @@ renderGrid();
   const r = score(), id = forced || r[0][0], t = T[id], p = P(id), v = V(t[4]);
   const top = r[0][1] || 1, pct = forced ? null : Math.round(72 + 26 * (r[0][1] - (r[1] ? r[1][1] : 0)) / top);
   const near = r.filter(x => x[0] !== id).slice(0, 2).map(x => P(x[0]));
-  box.innerHTML = `<div class="qres"><div class="qhd"><span class="qlogo sm"><img src="img/quiz/qmark.webp?v=1" alt=""><span><strong>早稲田人物診断</strong></span></span><small>YOUR TYPE</small></div>
+  box.innerHTML = `<div class="qres"><div class="qhd"><span class="qlogo sm"><img src="img/quiz/qmark.webp?v=2" alt=""><span><strong>早稲田人物診断</strong></span></span><small>YOUR TYPE</small></div>
   <div class="rtop" style="margin-top:12px"><div class="rfig"><img src="img/p/${id}.webp" alt=""></div><div><div class="rk">あなたは</div><div class="rtype">${esc(t[0])}<span class="ib">タイプ</span></div><h3 class="rname">${esc(p.name)}</h3><div style="font-size:12.5px;color:var(--mute);margin-top:4px">${esc(p.role)}　${esc(p.yr)}</div>${pct ? `<span class="rpct">シンクロ率 <b>${Math.min(98, pct)}</b>%</span>` : ""}</div></div>
   <ul class="rtr">${t[1].map(x => `<li>${esc(x)}</li>`).join("")}</ul>
   <p class="rwhy">${esc(t[2])}</p>
