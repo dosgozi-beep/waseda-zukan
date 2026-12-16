@@ -203,6 +203,9 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 @media (max-width:980px){.vlist{grid-template-columns:1fr}}
 .vcard{grid-template-columns:118px 1fr 92px}
 .vcard .vfig{grid-column:1;grid-row:1/4;position:relative;align-self:stretch;min-height:170px;border-radius:999px 999px 4px 4px;background:var(--vt,#e4dccb);overflow:hidden}
+.vcard .vfig.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.vcard .vfig.ph i{font:800 44px var(--serif);font-style:normal;color:var(--enji);opacity:.75}
+.vcard .vfig.ph small{font:600 8.5px var(--latin);letter-spacing:.24em;color:var(--mute)}
 .vcard .vfig img{position:absolute;left:50%;bottom:4%;height:90%;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(40,20,10,.18));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .vcard:hover .vfig img{transform:translateX(-50%) translateY(-6px)}
 .vcard>div:not(.vfig):not(.pl){grid-column:2}
@@ -496,7 +499,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <body>
 <header class="hd" id="hd"><div class="in">
  <a class="brand" href="#top">早稲田人物図鑑<small>DOZUKAN LAB</small></a>
- <nav><a href="#people">人物</a><a href="#find">診断</a><a href="#visitors">訪れた人</a><a href="#hidden">知る人ぞ知る</a><a href="#unsung">名もなき人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a><a href="https://dosgozi-beep.github.io/waseda-tour-pocket/" class="tourlink">音声ツアー</a></nav>
+ <nav><a href="#people">人物</a><a href="#find">診断</a><a href="#visitors">訪れた人</a><a href="#unsung">名もなき人</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a><a href="https://dosgozi-beep.github.io/waseda-tour-pocket/" class="tourlink">音声ツアー</a></nav>
 </div></header>
 
 <section class="hx" id="top">
@@ -544,25 +547,20 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 </div></div>
 
 <section class="visitors" id="visitors"><div class="wrap">
- <div class="sh rv"><div class="no">02</div><div><h2><small>Visitors' Book</small><span class="ib">早稲田を</span><span class="ib">訪れた人たち</span></h2></div><p>アインシュタインも、ヘレン・ケラーも、この場所に立ちました。世界の歴史をつくった人たちが、早稲田で何を語ったのか。訪れた日の記録をのぞいてみましょう。</p></div>
+ <div class="sh rv"><div class="no">02</div><div><h2><small>Visitors' Book</small><span class="ib">早稲田を</span><span class="ib">訪れた人たち</span></h2></div><p>アインシュタインも、ヘレン・ケラーも、小泉八雲も、この場所に立ちました。世界の歴史をつくった人たちが、早稲田で何を語ったのか。訪れた日の記録をのぞいてみましょう。</p></div>
  <div class="vlist" id="vlist"></div>
- <p class="note rv" style="margin-top:26px">早稲田ウィークリーの創立記念特集「早稲田の杜を訪れし、歴史に名を刻む偉人たち」（2024年）、早稲田大学歴史館、早稲田大学のニュース記事、中国外交部とChina Dailyの報道などをもとにしています。後ろ姿のイラストは、2007年以降の6人をGeminiで、それ以外をChatGPTで描いています。</p>
+ <p class="note rv" style="margin-top:26px">早稲田大学のニュース、競技スポーツセンターの記事、早稲田ウィークリーの創立記念特集「早稲田の杜を訪れし、歴史に名を刻む偉人たち」（2024年）、早稲田大学歴史館、早稲田大学のニュース記事、中国外交部とChina Dailyの報道などをもとにしています。後ろ姿のイラストは、2007年以降の6人をGeminiで、それ以外をChatGPTで描いています。</p>
 </div></section>
 
-<section class="hidden" id="hidden"><div class="wrap">
- <div class="sh rv"><div class="no">03</div><div><h2><small>Hidden Visitors</small><span class="ib">知る人ぞ知る、</span><span class="ib">早稲田の来訪者</span></h2></div><p>教科書には大きく載らないけれど、早稲田との物語がとびきり深い人たち。キャンパスのどこかに、いまも足あとが残っています。</p></div>
- <ul class="hlist" id="hlist"></ul>
- <p class="note rv" style="margin-top:26px">早稲田大学のニュース、早稲田大学歴史館、競技スポーツセンターの記事などをもとにしています。</p>
-</div></section>
 
 <section class="unsung" id="unsung"><div class="wrap">
- <div class="sh rv"><div class="no">04</div><div><h2><small>Unsung</small><span class="ib">名もなき</span><span class="ib">人たち</span></h2></div><p>名前は残っていない、あるいは誰にも知られていない。それでも、その人がいなければ、いまの早稲田はちがう姿だったかもしれません。</p></div>
+ <div class="sh rv"><div class="no">03</div><div><h2><small>Unsung</small><span class="ib">名もなき</span><span class="ib">人たち</span></h2></div><p>名前は残っていない、あるいは誰にも知られていない。それでも、その人がいなければ、いまの早稲田はちがう姿だったかもしれません。</p></div>
  <div class="ulist" id="ulist"></div>
  <p class="note rv" style="margin-top:26px">早稲田大学のニュース、早稲田ウィークリーの記事をもとにしています。</p>
 </div></section>
 
 <section id="walk"><div class="wrap">
- <div class="sh rv"><div class="no">05</div><div><h2><small>Campus Walk</small>人物さんぽ</h2></div><p>キャンパスをめぐって、人物に会いにいくルートです。ゆっくり歩いて1時間ほどが目安です。</p></div>
+ <div class="sh rv"><div class="no">04</div><div><h2><small>Campus Walk</small>人物さんぽ</h2></div><p>キャンパスをめぐって、人物に会いにいくルートです。ゆっくり歩いて1時間ほどが目安です。</p></div>
  <div class="mapbox">
   <div class="mapsvg rv"><div class="mapscroll"><div class="mapinner" id="mapinner"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg class="mapov" id="mapov" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="mappins"></div></div></div><p class="note" style="margin:10px 0 0">地図データ © OpenStreetMap contributors。建物の中の展示は、開館日をたしかめてから訪ねてください。<span class="sp-only">（地図は横にスクロールできます）</span></p></div>
   <div class="rv">
@@ -583,7 +581,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <section class="yours" id="yours"><div class="wrap">
  <div class="ya rv" aria-hidden="true"><b>?</b><span>YOUR STORY</span></div>
  <div class="rv">
-  <div class="no">07</div><small>Your Story</small>
+  <div class="no">06</div><small>Your Story</small>
   <h2><span class="ib">あなたが知る、</span><span class="ib">早稲田に来た</span><span class="ib">すごい人</span></h2>
   <p class="lead">この図鑑は、まだ途中です。早稲田を訪れた「すごい人」を知っていたら、教えてください。有名な人でも、名前の残っていない人でもかまいません。家族から聞いた話、本で読んだ話、サークルで語り継がれている伝説も大歓迎です。</p>
   <div class="ychips"><span>祖父母が大隈講堂で見た人</span><span>本で読んだ来訪の記録</span><span>部やサークルに伝わる話</span><span>名前はわからないけれど…</span></div>
@@ -678,7 +676,8 @@ const stampHTML = v => `<span class="stamp" aria-hidden="true"><span><b>${v.y}</
 const spotName = id => id && Z.spots[id] ? Z.spots[id].name : "";
 (function () {
  const box = $("#vlist"); if (!box || !Z.visitors) return;
- box.innerHTML = Z.visitors.map((v, i) => `<button class="vcard rv" data-v="${v.id}">${vfig(v, i)}<div><div class="date">${esc(v.date)}</div><h3>${v.name.split("・").map(t => `<span class="ib">${esc(t)}</span>`).join("・<wbr>")}</h3><div class="en">${esc(v.en)}</div><div class="tag">${esc(v.tag)}　<span class="ib">${esc(v.yr)}</span></div></div>${stampHTML(v)}<p class="ct">${esc(v.catch)}</p>${v.spot ? `<div class="pl">訪れた場所　<b>${esc(spotName(v.spot))}</b></div>` : ""}</button>`).join("");
+ const all = [...Z.visitors, ...(Z.hidden || [])].sort((a, b) => a.y - b.y);
+ box.innerHTML = all.map((v, i) => `<button class="vcard rv" data-v="${v.id}">${v.noimg && !v.img ? `<div class="vfig ph" style="--vt:${VT[i % 4]}" aria-hidden="true"><i>${esc(v.name.replace(/^[「『]/, "")[0])}</i><small>NO PORTRAIT</small></div>` : vfig(v, i)}<div><div class="date">${esc(v.date)}</div><h3>${v.name.split("・").map(t => `<span class="ib">${esc(t)}</span>`).join("・<wbr>")}</h3><div class="en">${esc(v.en)}</div><div class="tag">${esc(v.tag)}　<span class="ib">${esc(v.yr)}</span></div></div>${stampHTML(v)}<p class="ct">${esc(v.catch)}</p>${v.spot ? `<div class="pl">訪れた場所　<b>${esc(spotName(v.spot))}</b></div>` : ""}</button>`).join("");
  box.querySelectorAll(".vcard").forEach(c => c.onclick = () => openVisitor(c.dataset.v));
 })();
 (function () {
@@ -745,7 +744,7 @@ function openSpot(id) {
 (() => {
  const b = Z.bridgePerson;
  $("#bArch").innerHTML = `<div class="ini">新</div><img src="img/p/niijima.webp?v=2" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()">`;
- $("#bridgebox").innerHTML = `<div class="sh" style="margin-bottom:24px;grid-template-columns:auto 1fr"><div class="no">06</div><div><h2><small>Waseda &amp; Doshisha</small><span class="ib">早稲田と同志社を</span><span class="ib">つないだ人</span></h2></div></div>
+ $("#bridgebox").innerHTML = `<div class="sh" style="margin-bottom:24px;grid-template-columns:auto 1fr"><div class="no">05</div><div><h2><small>Waseda &amp; Doshisha</small><span class="ib">早稲田と同志社を</span><span class="ib">つないだ人</span></h2></div></div>
   <p style="font-family:var(--serif);font-size:22px;margin:0 0 6px;color:#fff">${esc(b.name)}<span class="latin" style="font-size:16px;margin-left:12px;color:#b9c6bf">${yrL(b)}</span></p>
   <p style="margin:0 0 4px;font-size:13px;letter-spacing:.14em;color:var(--gold2)">${esc(b.role)}</p>
   <p>${esc(b.text)}</p>
@@ -854,11 +853,11 @@ renderGrid();
 (function () {
  const inp = document.getElementById("sq"); if (!inp || !window.ZK) return;
  const G = [["all", "すべて"], ["pol", "政治・外交", /政治|大統領|首相|大使|外交|国連|国務|主席|改革|司法|総理/], ["sci", "学問", /学者|学長|研究|哲学|経済|図書|物理|教育|学問|英文学/], ["art", "文学・芸術", /文学|演劇|美術|歌人|書家|作家|翻訳|シェイクスピア|芝居/], ["spo", "スポーツ・冒険", /野球|宇宙|卓球|スポーツ|応援|球/], ["peace", "平和・人権", /平和|人権|ノーベル|核|福祉|命|難民|ビザ/]];
- const R = [["all", "すべて"], ["people", "人物"], ["visitors", "訪れた人"], ["hidden", "知る人ぞ知る"], ["unsung", "名もなき人"]];
+ const R = [["all", "すべて"], ["people", "人物"], ["visitors", "訪れた人"], ["unsung", "名もなき人"]];
  const L = { people: "人物", visitors: "訪れた人", hidden: "知る人ぞ知る", unsung: "名もなき人" };
  const items = [];
  ZK.people.forEach(p => items.push({ g: "people", id: p.id, name: p.name, sub: `${p.role}　${p.yr}`, img: `img/p/${p.id}.webp`, key: [p.name, p.role, p.catch].join(" "), text: [p.name, p.kana, p.role, p.catch, p.story, (p.trivia || ""), p.place && p.place.name].join(" ") }));
- ["visitors", "hidden", "unsung"].forEach(g => (ZK[g] || []).forEach(v => items.push({ g, id: v.id, name: v.name, sub: `${v.date}　${v.tag}`, img: v.img ? `img/u/${v.id}.webp?v=1` : (v.noimg ? "" : `img/v/${v.id}.webp?v=1`), key: [v.name, v.tag, v.catch].join(" "), text: [v.name, v.en, v.tag, v.catch, v.story, v.date].join(" ") })));
+ ["visitors", "hidden", "unsung"].forEach(g0 => (ZK[g0] || []).forEach(v => { const g = g0 === "hidden" ? "visitors" : g0; items.push({ g, id: v.id, name: v.name, sub: `${v.date}　${v.tag}`, img: v.img ? `img/u/${v.id}.webp?v=1` : (v.noimg ? "" : `img/v/${v.id}.webp?v=1`), key: [v.name, v.tag, v.catch].join(" "), text: [v.name, v.en, v.tag, v.catch, v.story, v.date].join(" ") }); }));
  let gen = "all", grp = "all";
  const chip = (box, arr, cur, set) => { box.innerHTML = arr.map(a => `<button data-k="${a[0]}" class="${a[0] === cur ? "on" : ""}">${a[1]}</button>`).join(""); box.querySelectorAll("button").forEach(b => b.onclick = () => { set(b.dataset.k); draw(); }); };
  const norm = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
