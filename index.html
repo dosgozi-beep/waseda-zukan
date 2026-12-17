@@ -295,7 +295,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 .afrow .km small{display:block;font-size:12px;letter-spacing:.18em;color:#a89f8f;margin-top:4px}
 .afrow .pl{font-family:var(--latin);font-style:italic;font-size:14px;letter-spacing:.12em;color:#a89f8f}
 .afrow h3{margin:2px 0 0;font-family:var(--serif);font-size:22px;letter-spacing:.06em;line-height:1.45;color:#f6eedf}
-.afrow h3 span{font-size:13px;color:#a89f8f;letter-spacing:.1em;margin-left:10px;font-family:var(--sans)}
+.afrow h3 span{display:inline-block;font-size:13px;color:#a89f8f;letter-spacing:.1em;margin-left:10px;font-family:var(--sans)}
 .afrow .ct{grid-column:2;margin:8px 0 0;font-family:var(--serif);font-size:16px;line-height:1.85;color:#d9d0bf}
 .afrow .ar{grid-row:1/4;grid-column:3;align-self:center;color:#c9a75a;transition:transform .3s}
 .afrow:hover .ar{transform:translateX(4px)}
@@ -304,6 +304,11 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 @media (max-width:640px){.afmap .pt text{font-size:19px}.afmap .pt text.en{font-size:17px}.afmap .rl{font-size:17px}.afmap .home text{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.afmap .pt .halo{animation:none}}
 
+.afrow.hasfig{grid-template-columns:96px 110px 1fr 24px}
+.afrow .aff{grid-row:1/4;position:relative;width:96px;height:136px;border-radius:999px 999px 4px 4px;background:linear-gradient(180deg,#2a2c38,#1c1d26);border:1px solid rgba(201,167,90,.35);overflow:hidden;align-self:start}
+.afrow .aff img{position:absolute;left:50%;bottom:4%;height:92%;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.afrow.hasfig .ct{grid-column:3}.afrow.hasfig .ar{grid-column:4}
+@media (max-width:640px){.afrow.hasfig{grid-template-columns:62px 1fr 16px}.afrow.hasfig .aff{width:62px;height:86px;grid-row:1/3}.afrow.hasfig .km{grid-row:auto;grid-column:2;display:flex;align-items:baseline;gap:8px}.afrow.hasfig .km small{margin:0}.afrow.hasfig .pl,.afrow.hasfig h3{grid-column:2}.afrow.hasfig .ct{grid-column:1/3}.afrow.hasfig .ar{grid-column:3;grid-row:1/4}}
 /* unsung */
 .unsung{background:#e9e1d1;border-top:1px solid var(--line)}
 .ulist{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--line)}
@@ -600,7 +605,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <section class="visitors" id="visitors"><div class="wrap">
  <div class="sh rv"><div class="no">02</div><div><h2><small>Visitors' Book</small><span class="ib">早稲田を</span><span class="ib">訪れた人たち</span></h2></div><p>アインシュタインも、ヘレン・ケラーも、小泉八雲も、この場所に立ちました。世界の歴史をつくった人たちが、早稲田で何を語ったのか。訪れた日の記録をのぞいてみましょう。</p></div>
  <div class="vlist" id="vlist"></div>
- <p class="note rv" style="margin-top:26px">早稲田大学のニュース、競技スポーツセンターの記事、早稲田ウィークリーの創立記念特集「早稲田の杜を訪れし、歴史に名を刻む偉人たち」（2024年）、早稲田大学歴史館、早稲田大学のニュース記事、中国外交部とChina Dailyの報道などをもとにしています。後ろ姿のイラストは、2007年以降の6人をGeminiで、それ以外をChatGPTで描いています（全員分そろいました）。</p>
+ <p class="note rv" style="margin-top:26px">早稲田大学のニュース、競技スポーツセンターの記事、早稲田ウィークリーの創立記念特集「早稲田の杜を訪れし、歴史に名を刻む偉人たち」（2024年）、早稲田大学歴史館、早稲田大学のニュース記事、中国外交部とChina Dailyの報道などをもとにしています。後ろ姿のイラストは、2007年以降の6人をGeminiで、それ以外をChatGPTで描いています（全員分そろいました）。カラヤン、マンデラ、キーン、ゲイツ、マータイの5人は、名誉博士の学位を受けた日の記録をもとに追加しました。</p>
 </div></section>
 
 
@@ -616,7 +621,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
   <figure class="afmap rv" aria-label="早稲田からの距離の図"><svg id="afsvg" viewBox="0 0 560 560" role="img"></svg><figcaption>中心が早稲田。外の輪ほど遠い場所です（距離は対数の目もり）。</figcaption></figure>
   <ol class="aflist" id="aflist"></ol>
  </div>
- <p class="note rv" style="margin-top:26px">早稲田大学の公式ページ、早稲田ウィークリー、早稲田大学図書館、早稲田文化の展示紹介をもとにしています。距離は早稲田キャンパスからのおおよその直線距離です。</p>
+ <p class="note rv" style="margin-top:26px">早稲田大学の公式ページ、早稲田ウィークリー、早稲田大学図書館、早稲田文化の展示紹介をもとにしています。後ろ姿のイラストはChatGPTで描いています。距離は早稲田キャンパスからのおおよその直線距離です。</p>
 </div></section>
 
 <section id="walk"><div class="wrap">
@@ -731,7 +736,7 @@ function openPerson(id) {
 /* 早稲田を訪れた人たち */
 const ALLV = () => [...(Z.visitors || []), ...(Z.hidden || []), ...(Z.unsung || []), ...(Z.afar || [])];
 const VT = ["#e7d6cf","#dfe3d6","#e6dcc7","#d9e1e1"];
-const vfig = (v, i) => v.noimg && !v.img ? "" : `<div class="vfig" style="--vt:${VT[(i < 0 ? 1 : i) % 4]}"><img src="img/${v.img ? "u" : "v"}/${v.id}.webp?v=1" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`;
+const vfig = (v, i) => v.fig ? `<div class="vfig" style="--vt:#dfe3d6"><img src="img/a/${v.id}.webp?v=1" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>` : v.noimg && !v.img ? "" : `<div class="vfig" style="--vt:${VT[(i < 0 ? 1 : i) % 4]}"><img src="img/${v.img ? "u" : "v"}/${v.id}.webp?v=1" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`;
 const stampHTML = v => `<span class="stamp" aria-hidden="true"><span><b>${v.y}</b><i>WASEDA</i></span></span>`;
 const spotName = id => id && Z.spots[id] ? Z.spots[id].name : "";
 (function () {
@@ -760,7 +765,7 @@ const afKm = v => Math.round(afGeo(v).d / 10) * 10;
 (function () {
  const box = $("#aflist"), svg = $("#afsvg"); if (!box || !Z.afar) return;
  const list = [...Z.afar].sort((a, b) => a.y - b.y);
- box.innerHTML = list.map(v => `<li class="rv"><button class="afrow" data-v="${v.id}"><div class="km"><b>${afKm(v).toLocaleString()}</b><small>KM FROM WASEDA</small></div><div class="pl"><span class="ib">${esc(v.pen)}</span>　·　<span class="ib">${esc(v.date)}</span></div><h3>${esc(v.name)}<span>${esc(v.tag)}</span></h3><p class="ct">${esc(v.catch)}</p><span class="ar">→</span></button></li>`).join("");
+ box.innerHTML = list.map(v => `<li class="rv"><button class="afrow${v.fig ? " hasfig" : ""}" data-v="${v.id}">${v.fig ? `<span class="aff" aria-hidden="true"><img src="img/a/${v.id}.webp?v=1" alt="" loading="lazy"></span>` : ""}<div class="km"><b>${afKm(v).toLocaleString()}</b><small>KM FROM WASEDA</small></div><div class="pl"><span class="ib">${esc(v.pen)}</span>　·　<span class="ib">${esc(v.date)}</span></div><h3>${esc(v.name)}<span>${esc(v.tag)}</span></h3><p class="ct">${esc(v.catch)}</p><span class="ar">→</span></button></li>`).join("");
  const C = 280, rr = d => 36 + 214 * Math.log10(d / 200) / Math.log10(15000 / 200);
  const rings = [[500, "500 km"], [1000, "1,000 km"], [3000, "3,000 km"], [10000, "10,000 km"]];
  let h = rings.map(([d, l], k) => `<circle class="ring${k % 2 ? " d" : ""}" cx="${C}" cy="${C}" r="${rr(d).toFixed(1)}"/><text class="rl" x="${C}" text-anchor="middle" y="${(C + rr(d) + 15).toFixed(1)}">${l}</text>`).join("");
@@ -775,7 +780,7 @@ const afKm = v => Math.round(afGeo(v).d / 10) * 10;
 })();
 function openVisitor(id) {
  const v = ALLV().find(x => x.id === id);
- $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div class="vmdl">${stampHTML(v)}<div class="eyebrow">${(Z.unsung || []).includes(v) ? "Unsung" : (Z.afar || []).includes(v) ? "From Afar" : "Visitors' Book"}</div><div class="vhead${v.noimg && !v.img ? " nofig" : ""}">${vfig(v, Z.visitors.indexOf(v))}<div><div class="date" style="font-family:var(--latin);letter-spacing:.16em;color:var(--enji);margin-top:14px">${esc(v.date)}</div><h3 class="serif" style="font-size:clamp(26px,3.6vw,36px);margin:4px 0 0;letter-spacing:.06em;line-height:1.35">${esc(v.name)}</h3><div style="font-family:var(--latin);font-style:italic;color:var(--mute);font-size:17px">${esc(v.en)}${v.yr ? "　" + esc(v.yr) : ""}</div><div style="font-size:13px;letter-spacing:.12em;color:var(--ink2);margin-top:4px">${esc(v.tag)}</div>${v.pen ? `<div style="font-size:13px;letter-spacing:.1em;color:var(--enji);margin-top:8px">◎ ${esc(v.place)}（${esc(v.country)}）から　早稲田まで約${afKm(v).toLocaleString()} km</div>` : ""}</div></div>
+ $("#dlgc").innerHTML = `<button class="x" aria-label="閉じる">×</button><div class="vmdl">${stampHTML(v)}<div class="eyebrow">${(Z.unsung || []).includes(v) ? "Unsung" : (Z.afar || []).includes(v) ? "From Afar" : "Visitors' Book"}</div><div class="vhead${v.noimg && !v.img && !v.fig ? " nofig" : ""}">${vfig(v, Z.visitors.indexOf(v))}<div><div class="date" style="font-family:var(--latin);letter-spacing:.16em;color:var(--enji);margin-top:14px">${esc(v.date)}</div><h3 class="serif" style="font-size:clamp(26px,3.6vw,36px);margin:4px 0 0;letter-spacing:.06em;line-height:1.35">${esc(v.name)}</h3><div style="font-family:var(--latin);font-style:italic;color:var(--mute);font-size:17px">${esc(v.en)}${v.yr ? "　" + esc(v.yr) : ""}</div><div style="font-size:13px;letter-spacing:.12em;color:var(--ink2);margin-top:4px">${esc(v.tag)}</div>${v.pen ? `<div style="font-size:13px;letter-spacing:.1em;color:var(--enji);margin-top:8px">◎ ${esc(v.place)}（${esc(v.country)}）から　早稲田まで約${afKm(v).toLocaleString()} km</div>` : ""}</div></div>
  <p class="serif" style="font-size:19px;line-height:1.85;margin:24px 0 18px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);clear:both">${esc(v.catch)}</p>
  <p style="line-height:2.05">${esc(v.story)}</p>
  ${v.spot ? `<p style="margin-top:20px"><a class="btn" href="#walk" data-close>地図で「${esc(spotName(v.spot))}」を見る <span class="ar">→</span></a></p>` : ""}
@@ -939,7 +944,7 @@ renderGrid();
  const L = { people: "人物", visitors: "訪れた人", hidden: "知る人ぞ知る", unsung: "名もなき人", afar: "遠くから" };
  const items = [];
  ZK.people.forEach(p => items.push({ g: "people", id: p.id, name: p.name, sub: `${p.role}　${p.yr}`, img: `img/p/${p.id}.webp`, key: [p.name, p.role, p.catch].join(" "), text: [p.name, p.kana, p.role, p.catch, p.story, (p.trivia || ""), p.place && p.place.name].join(" ") }));
- ["visitors", "hidden", "unsung", "afar"].forEach(g0 => (ZK[g0] || []).forEach(v => { const g = g0 === "hidden" ? "visitors" : g0; items.push({ g, id: v.id, name: v.name, sub: `${v.date}　${v.tag}`, img: v.img ? `img/u/${v.id}.webp?v=1` : (v.noimg ? "" : `img/v/${v.id}.webp?v=1`), key: [v.name, v.tag, v.catch].join(" "), text: [v.name, v.en, v.tag, v.catch, v.story, v.date, v.place || "", v.pen || ""].join(" ") }); }));
+ ["visitors", "hidden", "unsung", "afar"].forEach(g0 => (ZK[g0] || []).forEach(v => { const g = g0 === "hidden" ? "visitors" : g0; items.push({ g, id: v.id, name: v.name, sub: `${v.date}　${v.tag}`, img: v.fig ? `img/a/${v.id}.webp?v=1` : v.img ? `img/u/${v.id}.webp?v=1` : (v.noimg ? "" : `img/v/${v.id}.webp?v=1`), key: [v.name, v.tag, v.catch].join(" "), text: [v.name, v.en, v.tag, v.catch, v.story, v.date, v.place || "", v.pen || ""].join(" ") }); }));
  let gen = "all", grp = "all";
  const chip = (box, arr, cur, set) => { box.innerHTML = arr.map(a => `<button data-k="${a[0]}" class="${a[0] === cur ? "on" : ""}">${a[1]}</button>`).join(""); box.querySelectorAll("button").forEach(b => b.onclick = () => { set(b.dataset.k); draw(); }); };
  const norm = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
