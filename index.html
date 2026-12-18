@@ -465,37 +465,59 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 @media (min-width:901px) and (max-height:760px){.hxlede{display:none}.hxsub{margin-top:12px}.hxbtns{margin-top:18px}}
 @media (max-width:520px){.hxeye i,.hxeye .vol{display:none}.hxeye{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
-/* hero index: what you can do here */
-.hxmenu{flex:none;width:min(360px,34vw);animation:hxup 1s .9s both}
-.hxmh{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;text-shadow:0 2px 10px rgba(0,0,0,.8);font:700 12.5px var(--sans);letter-spacing:.2em;color:rgba(246,239,226,.86)}
-.hxmh span{font:italic 500 17px var(--latin);letter-spacing:.12em;color:var(--gold2)}
-.hxmenu ol{list-style:none;margin:0;padding:6px;border-radius:18px;background:rgba(20,14,12,.64);border:1px solid rgba(216,189,132,.28);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
-.hxm{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:2px 12px;padding:8px 12px;border-radius:12px;text-decoration:none;color:#f6efe2;transition:background .25s,transform .25s}
-.hxm:hover,.hxm:focus-visible{background:rgba(246,239,226,.09);transform:translateX(3px)}
-.hxm svg{grid-row:1/3;width:30px;height:30px;stroke:var(--gold2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.hxm b{font:700 14.5px var(--sans);letter-spacing:.1em;line-height:1.3}
-.hxm small{grid-column:2;font-size:11.5px;letter-spacing:.05em;color:rgba(246,239,226,.62);line-height:1.4}
-.hxm em{grid-row:1/3;grid-column:3;font:500 22px var(--latin);font-style:normal;color:var(--gold2);letter-spacing:.02em;text-align:right;min-width:34px}
-.hxm em i{font:600 10.5px var(--sans);font-style:normal;margin-left:2px;color:rgba(246,239,226,.6);letter-spacing:.06em}
-.hxm.main{background:linear-gradient(115deg,rgba(243,226,181,.2),rgba(176,141,74,.12))}
+/* hero: three ways in */
+.hxtour,.hxquiz{display:none!important}
+.hxpr{flex:none;width:min(420px,38vw);display:flex;flex-direction:column;gap:12px;animation:hxup 1s .9s both}
+.pb{position:relative;display:grid;grid-template-columns:118px 1fr;align-items:center;min-height:118px;border-radius:18px;overflow:hidden;text-decoration:none;color:#f6efe2;isolation:isolate;box-shadow:0 24px 44px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.pb:before{content:"";position:absolute;inset:0;z-index:-1}
+.pb:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.pb:hover,.pb:focus-visible{transform:translateY(-3px)}
+.pbq:before{background:linear-gradient(120deg,#f6ead0 0%,#e4cf9d 55%,#c8a96a 100%)}
+.pbq{color:#3a0d16}
+.pbw:before{background:radial-gradient(120% 120% at 0% 100%,#3f5f4c 0%,#24392e 60%,#18251e 100%)}
+.pba:before{background:radial-gradient(120% 120% at 0% 100%,#9a2a3d 0%,#6e1626 55%,#4a0f1a 100%)}
+.pbart{position:relative;height:100%;min-height:118px;overflow:hidden}
+.pbq .qm{position:absolute;left:12px;top:50%;width:96px;height:96px;transform:translateY(-50%);filter:drop-shadow(0 8px 12px rgba(90,50,10,.35));animation:pbspin 14s ease-in-out infinite}
+@keyframes pbspin{0%,100%{transform:translateY(-50%) rotate(-6deg)}50%{transform:translateY(-50%) rotate(6deg)}}
+.pbw svg{position:absolute;inset:10px 8px;width:calc(100% - 16px);height:calc(100% - 20px)}
+.pbw svg .rt{fill:none;stroke:#d8bd84;stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round;animation:pbdash 6s linear infinite}
+.pbw svg circle{fill:#d8bd84}
+@keyframes pbdash{to{stroke-dashoffset:-80}}
+.pbw img{position:absolute;bottom:-4px;height:84%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.pbw .w1{left:6px;height:88%}.pbw .w2{left:40px;height:74%}.pbw .w3{left:72px;height:80%}
+.pba .em{position:absolute;left:8px;top:12px;width:40px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));z-index:2}
+.pba .g1,.pba .g2{position:absolute;top:10px;height:210%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.pba .g1{left:24px}.pba .g2{left:66px;top:14px}
+.pbtx{display:flex;flex-direction:column;gap:3px;padding:14px 18px 14px 6px}
+.pbtx small{font:italic 500 13px var(--latin);letter-spacing:.14em;opacity:.75}
+.pbtx b{font:800 20px var(--serif);letter-spacing:.08em;line-height:1.3}
+.pbtx>span{font-size:12px;line-height:1.6;opacity:.8;letter-spacing:.03em}
+.pbtx em{font-style:normal;font-weight:700;font-size:12.5px;letter-spacing:.12em;margin-top:4px;color:#d8bd84}
+.pbq .pbtx em{color:#7d1d2c}
+.pbtx em i{font-style:normal;display:inline-block;transition:transform .3s}
+.pb:hover .pbtx em i{transform:translateX(4px)}
 @media (min-width:901px){.hxin{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}}
-@media (min-width:901px) and (max-height:760px){.hxm{padding:5px 12px}.hxm small{display:none}.hxm svg{width:24px;height:24px;grid-row:1}.hxm em{grid-row:1;font-size:19px}}
+@media (min-width:901px) and (max-height:760px){.hxpr{gap:8px}.pb{min-height:96px;grid-template-columns:100px 1fr}.pbart{min-height:96px}.pbtx>span{display:none}.pbq .qm{width:78px;height:78px}.pbtx{padding:10px 16px 10px 4px}}
 @media (max-width:900px){
- .hxmenu{width:auto;margin:22px 0 0;animation-delay:.7s}
- .hxmh{font-size:11.5px;margin-bottom:8px}.hxmh span{font-size:15px}
- .hxmenu ol{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:16px}
- .hxm{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:9px 2px 8px;position:relative}
- .hxm:hover{transform:none}
- .hxm svg{grid-row:auto;width:26px;height:26px}
- .hxm b{font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
- .hxm small{display:none}
- .hxm em{display:none}
+ .hxpr{width:auto;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;animation-delay:.6s}
+ .pb{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0;border-radius:16px;text-align:center}
+ .pbart{min-height:0;height:78px}
+ .pbq .qm{left:50%;width:64px;height:64px;transform:translate(-50%,-50%);animation:none}
+ .pbw svg{inset:6px}
+ .pbw .w1{left:calc(50% - 46px);height:92%}.pbw .w2{left:calc(50% - 14px);height:78%}.pbw .w3{left:calc(50% + 14px);height:84%}
+ .pba .em{left:50%;top:8px;width:30px;transform:translateX(-50%)}
+ .pba .g1{left:calc(50% - 50px);height:240%;top:14px}.pba .g2{left:calc(50% + 4px);top:18px;height:240%}
+ .pbtx{padding:6px 4px 10px;gap:1px;align-items:center}
+ .pbtx small,.pbtx>span{display:none}
+ .pbtx b{font-size:14px;letter-spacing:.04em;white-space:nowrap}
+ .pbtx em{font-size:10.5px;letter-spacing:.04em;margin-top:2px;white-space:nowrap}
  .hxbtns,.hxquiz{display:none!important}
  .hxtxt{padding-bottom:0}
  .hxrow{height:clamp(230px,36vh,320px)!important}
  .hxtrack{height:calc(100% - 96px)!important}
 }
-@media (max-width:900px) and (max-height:720px){.hxt{font-size:46px}.hxsub{margin-top:12px}.hxmenu{margin-top:14px}.hxm{padding:7px 2px 6px}}
+@media (max-width:900px) and (max-height:720px){.hxt{font-size:46px}.hxsub{margin-top:12px}.hxpr{margin-top:14px}.pbart{height:64px}.pbq .qm{width:54px;height:54px}}
+@media (max-width:360px){.pbtx b{font-size:12.5px}.pbtx em{font-size:9.5px}}
 /* ===== 診断・さがす ===== */
 .find{background:#1b1310;color:#f6efe2;position:relative;overflow:hidden}
 .find:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 10%,rgba(201,164,95,.16),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(125,29,44,.35),transparent 70%);pointer-events:none}
@@ -586,7 +608,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 <body>
 <header class="hd" id="hd"><div class="in">
  <a class="brand" href="#top">早稲田人物図鑑<small>DOZUKAN LAB</small></a>
- <nav><a href="#people">人物</a><a href="#find">人物診断</a><a href="#visitors">訪れた人</a><a href="#unsung">名もなき人</a><a href="#afar">遠くから</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a><a href="https://dosgozi-beep.github.io/waseda-tour-pocket/" class="tourlink">音声ツアー</a></nav>
+ <nav><a href="#people">人物</a><a href="#find">人物診断</a><a href="#visitors">訪れた人</a><a href="#unsung">名もなき人</a><a href="#afar">遠くから</a><a href="#walk">人物さんぽ</a><a href="#bridge">早稲田と同志社</a><a href="#yours">募集</a><a href="https://dosgozi-beep.github.io/waseda-tour-pocket/" class="tourlink">音声ガイド</a></nav>
 </div></header>
 
 <section class="hx" id="top">
@@ -598,13 +620,23 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
    <h1 class="hxt"><span>早稲田</span><span class="g">人物図鑑</span></h1>
    <p class="hxsub"><b>11</b><span>キャンパスで<wbr>会える人たち</span></p>
    <p class="hxlede"><span class="ib">大隈講堂の時計塔、</span><span class="ib">演劇博物館、</span><span class="ib">図書館のそばの胸像。</span><span class="ib">毎日通るあの場所の</span><span class="ib">「あれ誰？」を、</span><span class="ib">一冊の図鑑にしました。</span></p>
-   <div class="hxbtns"><a class="hxgo" href="#people">図鑑をひらく <span aria-hidden="true">→</span></a><a class="hxtour" href="https://dosgozi-beep.github.io/waseda-tour-pocket/"><img src="https://dosgozi-beep.github.io/waseda-tour-pocket/img/logo/emblem.webp?v=1" alt="" onerror="this.remove()">音声ツアーで歩く</a></div>
+   <div class="hxbtns"><a class="hxgo" href="#people">図鑑をひらく <span aria-hidden="true">→</span></a><a class="hxtour" href="https://dosgozi-beep.github.io/waseda-tour-pocket/"><img src="img/tour/emblem.webp" alt="" onerror="this.remove()">音声ガイドで歩く</a></div>
    <a class="hxquiz" href="#find"><img src="img/quiz/qmark.webp?v=2" alt="" style="width:22px;height:22px;vertical-align:-6px;margin-right:6px">早稲田人物診断　30秒 →</a>
   </div>
-  <nav class="hxmenu" aria-label="この図鑑でできること">
-   <p class="hxmh"><span>Index</span>この図鑑でできること</p>
-   <ol id="hxMenu"></ol>
-  </nav>
+  <div class="hxpr" aria-label="おすすめの楽しみ方">
+   <a class="pb pbq" href="#find" data-quiz>
+    <span class="pbart"><img class="qm" src="img/quiz/qmark.webp?v=2" alt=""></span>
+    <span class="pbtx"><small>Personality Type</small><b>早稲田人物診断</b><span>7つの質問で、あなたに近い早稲田の人がわかる</span><em>30秒で診断する <i>→</i></em></span>
+   </a>
+   <a class="pb pbw" href="#walk">
+    <span class="pbart"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="rt" d="M10 74 C30 70 28 44 50 46 S70 70 86 52 108 22 112 16"/><circle cx="10" cy="74" r="4"/><circle cx="50" cy="46" r="4"/><circle cx="86" cy="52" r="4"/><circle cx="112" cy="16" r="4"/></svg><img class="w1" src="img/p/okuma.webp" alt=""><img class="w2" src="img/p/tsubouchi.webp" alt=""><img class="w3" src="img/p/ono.webp" alt=""></span>
+    <span class="pbtx"><small>Campus Walk</small><b>人物さんぽ</b><span>地図を片手に、キャンパスの銅像や胸像に会いに行く</span><em>地図でめぐる <i>→</i></em></span>
+   </a>
+   <a class="pb pba" href="https://dosgozi-beep.github.io/waseda-tour-pocket/">
+    <span class="pbart"><img class="em" src="img/tour/emblem.webp" alt=""><img class="g1" src="img/g/f.webp" alt=""><img class="g2" src="img/g/m.webp" alt=""></span>
+    <span class="pbtx"><small>Audio Guide</small><b>音声ガイド</b><span>イヤホンをつけて、案内役のキャラクターと歩く</span><em>聴きながら歩く <i>↗</i></em></span>
+   </a>
+  </div>
  </div>
  <div class="hxrow" aria-label="図鑑の人物"><div class="hxtrack" id="hxTrack"></div></div>
  <div class="hxcap"><b>Okuma Auditorium</b>夕暮れの大隈講堂（イラスト）</div>
@@ -665,7 +697,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
   <div class="mapsvg rv"><div class="mapscroll"><div class="mapinner" id="mapinner"><img src="img/map.svg?v=2" alt="早稲田キャンパス周辺の地図" width="1200" height="918"><svg class="mapov" id="mapov" viewBox="0 0 1200 918" aria-hidden="true"></svg><div id="mappins"></div></div></div><p class="note" style="margin:10px 0 0">地図データ © OpenStreetMap contributors。建物の中の展示は、開館日をたしかめてから訪ねてください。<span class="sp-only">（地図は横にスクロールできます）</span></p></div>
   <div class="rv">
    <ol class="stations" id="stations"></ol>
-   <div><a class="tourcta" href="https://dosgozi-beep.github.io/waseda-tour-pocket/"><span class="ic" aria-hidden="true">▶</span><span><b>音声ツアーで歩く</b><small>姉妹サイト「早稲田ツアーポケット」で、イヤホンで聞きながら8か所をめぐる</small></span><span class="ar">→</span></a>
+   <div><a class="tourcta" href="https://dosgozi-beep.github.io/waseda-tour-pocket/"><span class="ic" aria-hidden="true">▶</span><span><b>音声ガイドで歩く</b><small>姉妹サイト「早稲田ツアーポケット」で、イヤホンで聞きながら8か所をめぐる</small></span><span class="ar">→</span></a>
    <div class="join"><h3>みんなで歩く「人物さんぽ」</h3><p>ド図鑑ラボのメンバーが案内します。参加は無料、途中で抜けても大丈夫です。</p><a class="btn" id="joinBtn" href="#">参加を申し込む <span class="ar">→</span></a></div></div>
   </div>
  </div>
@@ -994,39 +1026,14 @@ renderGrid();
  inp.addEventListener("input", draw); draw();
 })();
 
-// hero index (what you can do here)
-(function () {
- const box = document.getElementById("hxMenu"); if (!box) return;
- const I = {
-  people: '<circle cx="12" cy="7" r="3.2"/><path d="M5.5 21v-2.5a6.5 6.5 0 0 1 13 0V21"/><path d="M8.5 21h7"/>',
-  quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.4"/><circle cx="12" cy="17" r=".6"/>',
-  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
-  visit: '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M2.5 20h19"/>',
-  unsung: '<path d="M12 3v2"/><path d="M8 8a4 4 0 0 1 8 0c0 3-1.5 4-1.5 6h-5C9.5 12 8 11 8 8z"/><path d="M9.8 17h4.4M10.5 20h3"/>',
-  afar: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/>',
-  walk: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>',
-  tour: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'
- };
- const nv = (Z.visitors || []).length + (Z.hidden || []).length;
- const M = [
-  ["people", "#people", "人物図鑑", "キャンパスの銅像・胸像の人", Z.people.length, "人", 1],
-  ["quiz", "#find", "人物診断", "7問であなたに近い人がわかる", 30, "秒"],
-  ["search", "#sbox", "さがす", "名前・分野・キーワードで", "", ""],
-  ["visit", "#visitors", "訪れた人", "大隈講堂に来た世界の人たち", nv, "人"],
-  ["unsung", "#unsung", "名もなき人", "名前の残らなかった人たち", (Z.unsung || []).length, "話"],
-  ["afar", "#afar", "遠くから", "海の向こうから支えた人", (Z.afar || []).length, "人"],
-  ["walk", "#walk", "人物さんぽ", "地図でキャンパスを歩く", (Z.walk || []).length || "", (Z.walk || []).length ? "か所" : ""],
-  ["tour", "https://dosgozi-beep.github.io/waseda-tour-pocket/", "音声ツアー", "耳で聴きながら歩く", "", ""]
- ];
- box.innerHTML = M.map(m => `<li><a class="hxm${m[6] ? " main" : ""}" href="${m[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[m[0]]}</svg><b>${m[2]}</b><small>${m[3]}</small>${m[4] !== "" ? `<em>${m[4]}<i>${m[5]}</i></em>` : ""}</a></li>`).join("");
-})();
+document.querySelectorAll("[data-quiz]").forEach(a => a.addEventListener("click", () => { try { window.__quiz && window.__quiz.start(); } catch (e) {} }));
 // hero guard: never let the row of people cover the text (fonts, text-size settings)
 (function () {
  const hx = document.querySelector(".hx"), row = document.querySelector(".hxrow"); if (!hx || !row) return;
  function fit() {
   row.style.marginTop = "";
   if (innerWidth > 900) return;
-  const txt = [...document.querySelectorAll(".hxtxt > *, .hxmenu")].reduce((m, e) => Math.max(m, e.getBoundingClientRect().bottom), 0);
+  const txt = [...document.querySelectorAll(".hxtxt > *, .hxpr")].reduce((m, e) => Math.max(m, e.getBoundingClientRect().bottom), 0);
   const im = [...row.querySelectorAll(".hxf img")].map(e => e.getBoundingClientRect().top).filter(Boolean);
   if (!im.length) return;
   const gap = Math.min(...im) - txt;
