@@ -24,6 +24,8 @@ a{color:inherit}
 .ib{display:inline-block}
 /* backdrop */
 .sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(80% 60% at 50% 0%,#3a1a1f 0%,#1d1110 55%,#120c0b 100%)}
+.sky .chbg{position:absolute;inset:0;background:center 30%/cover no-repeat;opacity:0;transition:opacity 1.2s;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.sky .chbg.on{opacity:.26}
 .sky:before{content:"";position:absolute;inset:0;background:url(../img/hero.webp) center 30%/cover no-repeat;opacity:.18;filter:saturate(.8);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
 .sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3e2b5;opacity:.0;animation:tw 4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.85}}
@@ -71,6 +73,10 @@ h1{margin:4px 0 0;font:800 clamp(38px,10vw,60px)/1.15 var(--serif);letter-spacin
 .mode .go{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 14px;border-radius:999px;font:700 13.5px var(--sans);letter-spacing:.1em;background:rgba(255,255,255,.1)}
 .mode.deep .go{background:linear-gradient(120deg,#f6e4b6,#c9a75a);color:#3a0d16}
 .mode .go i{font-style:normal;transition:transform .3s}.mode:hover .go i{transform:translateX(4px)}
+.mode>*{position:relative}.mode .mbg,.mode .shine{position:absolute!important}
+.mode .mbg{inset:0;background:center 40%/cover no-repeat;opacity:.28;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.mode .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
+.mode .strip img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(231,207,152,.35)}
 .mode .shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
 @keyframes shine{60%,100%{transform:translateX(100%)}}
 .prev{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12.5px;color:var(--mute);text-decoration:none}
@@ -98,7 +104,11 @@ h1{margin:4px 0 0;font:800 clamp(38px,10vw,60px)/1.15 var(--serif);letter-spacin
 .qnav{display:flex;justify-content:space-between;margin-top:18px}
 .qnav button{border:0;background:none;color:var(--mute);font-size:13px;padding:8px 2px}
 /* chapter card */
-.chcard{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:radial-gradient(60% 50% at 50% 50%,#3a1a1f,#120c0b);animation:chin 1.5s ease both;pointer-events:none}
+.chcard{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:#120c0b;animation:chin 2.1s ease both;pointer-events:none;overflow:hidden}
+.chcard .art{position:absolute;inset:0;background:center/cover no-repeat;animation:kb 2.1s ease-out both}
+.chcard .art:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 50%,rgba(18,12,11,.55),rgba(18,12,11,.2) 70%),linear-gradient(180deg,rgba(18,12,11,.5),transparent 30%,transparent 70%,rgba(18,12,11,.8))}
+.chcard>div:last-child{position:relative;text-shadow:0 4px 20px rgba(0,0,0,.9)}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 @keyframes chin{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
 .chcard small{font:italic 500 18px var(--latin);letter-spacing:.3em;color:var(--gold2)}
 .chcard b{display:block;margin:6px 0;font:800 46px var(--serif);letter-spacing:.2em}
@@ -195,8 +205,8 @@ footer a{color:var(--gold2)}
  <p class="lead"><span class="ib">あなたの中に、</span><span class="ib">どの早稲田人がいる？</span><br><span class="ib">キャンパスに名前が残る<b>11人</b>から、</span><span class="ib">あなたにいちばん近い一人を見つけます。</span></p>
  <div class="stats"><div><b>11</b>タイプ</div><div><b>6</b>つの軸</div><div><b>38</b>の質問</div></div>
  <div class="modes">
-  <button class="mode" data-mode="quick"><span class="shine"></span><span class="tag">QUICK</span><span class="t"><b>簡単診断</b><span>1<small>分</small></span></span><p><span class="ib">8つの質問で、</span><span class="ib">まずは気軽に。</span><span class="ib">友だちと</span><span class="ib">見せあうなら</span><span class="ib">こちら。</span></p><ul><li>8問・約1分</li><li>あなたのタイプとシンクロ率</li></ul><span class="go">はじめる <i>→</i></span></button>
-  <button class="mode deep" data-mode="deep"><span class="shine"></span><span class="tag">DEEP</span><span class="t"><b>本格診断</b><span>5<small>分</small></span></span><p><span class="ib">入学から卒業まで、</span><span class="ib">5つの章をたどる30問。</span><span class="ib">あなたを深く</span><span class="ib">分析します。</span></p><ul><li>6つの軸のグラフ</li><li>あなたの早稲田人「成分」</li><li>強み・落とし穴・相性</li></ul><span class="go">本格的にはじめる <i>→</i></span></button>
+  <button class="mode" data-mode="quick"><span class="mbg" style="background-image:url(img/ch1.webp)"></span><span class="shine"></span><span class="tag">QUICK</span><span class="t"><b>簡単診断</b><span>1<small>分</small></span></span><p><span class="ib">8つの質問で、</span><span class="ib">まずは気軽に。</span><span class="ib">友だちと</span><span class="ib">見せあうなら</span><span class="ib">こちら。</span></p><ul><li>8問・約1分</li><li>あなたのタイプとシンクロ率</li></ul><span class="go">はじめる <i>→</i></span></button>
+  <button class="mode deep" data-mode="deep"><span class="shine"></span><span class="tag">DEEP</span><span class="t"><b>本格診断</b><span>5<small>分</small></span></span><p><span class="ib">入学から卒業まで、</span><span class="ib">5つの章をたどる30問。</span><span class="ib">あなたを深く</span><span class="ib">分析します。</span></p><ul><li>6つの軸のグラフ</li><li>あなたの早稲田人「成分」</li><li>強み・落とし穴・相性</li></ul><span class="strip" aria-hidden="true"><img src="img/ch1.webp" alt=""><img src="img/ch2.webp" alt=""><img src="img/ch3.webp" alt=""><img src="img/ch4.webp" alt=""><img src="img/ch5.webp" alt=""></span><span class="go">本格的にはじめる <i>→</i></span></button>
  </div>
  <div id="prevBox"></div>
  <div class="howto"><div><b>1</b>質問に直感で答える</div><div><b>2</b>11人と照らしあわせ</div><div><b>3</b>キャンパスで会いに行く</div></div>
@@ -237,7 +247,9 @@ footer a{color:var(--gold2)}
  IDS.forEach(id => { const im = new Image(); im.src = `../img/p/${id}.webp`; });
 
  let mode = "quick", qs = [], ans = [], i = 0;
- const show = id => { document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); };
+ const chbg = document.createElement("div"); chbg.className = "chbg"; sky.appendChild(chbg);
+ const setChapBg = c => { if (c == null) { chbg.classList.remove("on"); return; } chbg.style.backgroundImage = `url(img/ch${c + 1}.webp)`; chbg.classList.add("on"); };
+ const show = id => { if (id !== "quiz") setChapBg(null); document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); };
  function prev() {
   let r; try { r = JSON.parse(localStorage.getItem("wz_shindan") || "null"); } catch (e) {}
   if (!r || !SD.PF[r.id]) { try { const o = localStorage.getItem("wz_type"); if (o && SD.PF[o]) r = { id: o, m: "q" }; } catch (e) {} }
@@ -248,8 +260,8 @@ footer a{color:var(--gold2)}
  function chapIdx(n) { let c = 0, k = n; while (k >= SD.DEEP[c][3].length) { k -= SD.DEEP[c][3].length; c++; } return [c, k]; }
  function chapter(c, then) {
   const ch = SD.DEEP[c], d = document.createElement("div"); d.className = "chcard";
-  d.innerHTML = `<div><small>CHAPTER ${c + 1}</small><b>${esc(ch[1])}</b><span>${esc(ch[2])}</span></div>`;
-  document.body.appendChild(d); show("quiz"); then(); setTimeout(() => d.remove(), 1500);
+  d.innerHTML = `<div class="art" style="background-image:url(img/ch${c + 1}.webp)"></div><div><small>CHAPTER ${c + 1}</small><b>${esc(ch[1])}</b><span>${esc(ch[2])}</span></div>`;
+  document.body.appendChild(d); show("quiz"); then(); setChapBg(c); setTimeout(() => d.remove(), 2100);
  }
  function ask() {
   const [q, os] = qs[i];
