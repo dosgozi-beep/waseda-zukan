@@ -39,16 +39,20 @@ header.top .back{font:500 12.5px var(--sans);letter-spacing:.08em;color:var(--mu
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* ===== home ===== */
 .home{text-align:center;padding-top:18px}
-.orbit{position:relative;width:min(330px,78vw);aspect-ratio:1;margin:6px auto 0}
-.orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(216,189,132,.3);animation:spin 60s linear infinite}
-.orbit .ring:after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(216,189,132,.14)}
-.orbit .face{position:absolute;width:19%;aspect-ratio:1;margin:-9.5% 0 0 -9.5%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#3a2522,#221413);border:1.5px solid rgba(216,189,132,.55);box-shadow:0 6px 14px rgba(0,0,0,.5);animation:spinr 60s linear infinite}
-.orbit .face img{width:100%;height:220%;object-fit:cover;object-position:50% 0}
+.stage{position:relative;width:min(210px,52vw);margin:10px auto 0}
+.stage .arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;background:radial-gradient(80% 60% at 50% 30%,#4a2424,#1d1110 75%);box-shadow:inset 0 0 0 1.5px var(--gold2),0 0 50px rgba(231,207,152,.18),0 24px 40px -20px #000}
+.stage .arch:before{content:"";position:absolute;inset:8px;border-radius:999px 999px 12px 12px;border:1px solid rgba(231,207,152,.25);z-index:2;pointer-events:none}
+.stage .arch img{position:absolute;left:50%;bottom:-2%;height:96%;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.stage .arch img.on{opacity:1;animation:pop .32s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes pop{from{transform:translateX(-50%) scale(1.06);filter:brightness(1.8) drop-shadow(0 10px 14px rgba(0,0,0,.6))}to{transform:translateX(-50%) scale(1)}}
+.stage .arch .fl{position:absolute;inset:0;z-index:1;background:radial-gradient(closest-side,rgba(255,246,220,.55),transparent);opacity:0;pointer-events:none}
+.stage .arch .fl.go{animation:afl .3s ease-out}
+@keyframes afl{from{opacity:1}to{opacity:0}}
+.stage .nm{position:absolute;left:0;right:0;bottom:-14px;z-index:3;text-align:center}
+.stage .nm span{display:inline-block;padding:3px 12px;border-radius:999px;background:#120c0b;box-shadow:inset 0 0 0 1px rgba(231,207,152,.5);font:700 12px var(--serif);letter-spacing:.14em;color:var(--gold2);white-space:nowrap}
+.stage .medal{position:absolute;right:-30px;top:-6px;z-index:3;width:74px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6));animation:sway 8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinr{to{transform:rotate(-360deg)}}
-.orbit .medal{position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:sway 8s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:translate(-50%,-50%) rotate(-5deg)}50%{transform:translate(-50%,-52%) rotate(5deg)}}
-.orbit .glow{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(231,207,152,.35),transparent);animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.15);opacity:.6}}
 .kick{margin:18px 0 0;font:italic 500 15px var(--latin);letter-spacing:.3em;color:var(--gold2)}
 h1{margin:4px 0 0;font:800 clamp(38px,10vw,60px)/1.15 var(--serif);letter-spacing:.08em;background:linear-gradient(180deg,#fff4d6,#d9b56b 60%,#b0843c);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -185,11 +189,13 @@ h1{margin:4px 0 0;font:800 clamp(38px,10vw,60px)/1.15 var(--serif);letter-spacin
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:40;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:#f6e4b6;color:#2a0f12;font-size:13px;font-weight:700;animation:in .3s both}
 footer{margin:40px 0 0;text-align:center;font-size:12px;color:var(--mute)}
 footer a{color:var(--gold2)}
-.orbit{margin-bottom:22px}
-@media (max-width:620px){.orbit{width:min(236px,60vw)}.kick{margin-top:8px;font-size:13px}.lead{font-size:13.5px;margin-top:8px}.stats{display:none}
+.stage{margin-bottom:30px}
+@media (max-width:620px){.stage{width:min(150px,40vw)}.stage .medal{width:56px;right:-26px}.kick{margin-top:8px;font-size:13px}.lead{font-size:13.5px;margin-top:8px}.stats{display:none}
  .modes{gap:10px;margin-top:18px}.mode{padding:14px 12px 12px;border-radius:18px}.mode .t{margin:8px 0 0;flex-wrap:wrap;gap:4px}.mode .t b{font-size:18px}.mode .t span{font-size:24px}
  .mode p{font-size:11.5px;line-height:1.6}.mode ul{display:none}.mode .go{margin-top:10px;padding:8px 10px;font-size:12px;letter-spacing:.04em}.card .fig{height:240px}}
-@media (min-width:621px){.home{padding-top:0}.orbit{width:230px;margin-bottom:16px}.kick{margin-top:6px}.stats{margin-top:10px}.modes{margin-top:18px}.mode{padding:16px 18px 14px}.mode ul{margin-top:6px}}
+@media (min-width:621px){.home{padding-top:0}.stage{width:168px;margin-bottom:26px}.kick{margin-top:6px}.stats{margin-top:10px}.modes{margin-top:18px}.mode{padding:16px 18px 14px}.mode ul{margin-top:6px}}
+@media (max-width:620px) and (max-height:720px){.stage{width:118px;margin-bottom:24px}.stage .medal{width:46px;right:-22px}h1{font-size:34px}}
+@media (min-width:621px) and (max-height:880px){.stage{width:128px}.stage .medal{width:56px;right:-24px}.stats{display:none}.lead{margin-top:6px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -199,7 +205,7 @@ footer a{color:var(--gold2)}
 <main class="wrap">
 
 <section class="scr home on" id="home">
- <div class="orbit" id="orbit"><div class="glow"></div><div class="ring" id="ring"></div><img class="medal" src="../img/quiz/qmark.webp?v=2" alt=""></div>
+ <div class="stage" aria-hidden="true"><div class="arch" id="arch"><div class="fl" id="afl"></div></div><div class="nm"><span id="anm">？</span></div><img class="medal" src="../img/quiz/qmark.webp?v=2" alt=""></div>
  <p class="kick">WASEDA PERSON TYPE</p>
  <h1><span class="ib">早稲田</span><span class="ib">人物診断</span></h1>
  <p class="lead"><span class="ib">あなたの中に、</span><span class="ib">どの早稲田人がいる？</span><br><span class="ib">キャンパスに名前が残る<b>11人</b>から、</span><span class="ib">あなたにいちばん近い一人を見つけます。</span></p>
@@ -242,8 +248,17 @@ footer a{color:var(--gold2)}
  const buzz = n => { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} };
  // stars
  const sky = $("#sky"); for (let k = 0; k < 40; k++) { const i = document.createElement("i"); i.style.left = Math.random() * 100 + "%"; i.style.top = Math.random() * 70 + "%"; i.style.animationDelay = (Math.random() * 4) + "s"; sky.appendChild(i); }
- // orbit faces
- const ring = $("#ring"); IDS.forEach((id, k) => { const a = k / IDS.length * Math.PI * 2 - Math.PI / 2; const d = document.createElement("div"); d.className = "face"; d.style.left = (50 + 50 * Math.cos(a)) + "%"; d.style.top = (50 + 50 * Math.sin(a)) + "%"; d.innerHTML = `<img src="../img/p/${id}.webp" alt="">`; ring.appendChild(d); });
+ // back-view flipper
+ const arch = $("#arch"), anm = $("#anm"), afl = $("#afl"), order = [...IDS].sort(() => Math.random() - .5);
+ const figs = order.map(id => { const im = document.createElement("img"); im.src = `../img/p/${id}.webp`; im.alt = ""; arch.appendChild(im); return im; });
+ let fi = 0;
+ (function flip() {
+  if (!$("#home").classList.contains("on")) return setTimeout(flip, 600);
+  figs.forEach(f => f.classList.remove("on")); const f = figs[fi % figs.length]; void f.offsetWidth; f.classList.add("on");
+  afl.classList.remove("go"); void afl.offsetWidth; afl.classList.add("go");
+  anm.textContent = P(order[fi % figs.length]).name.replace(/（.*?）/, "");
+  fi++; setTimeout(flip, fi % figs.length === 0 ? 1400 : 520);
+ })();
  IDS.forEach(id => { const im = new Image(); im.src = `../img/p/${id}.webp`; });
 
  let mode = "quick", qs = [], ans = [], i = 0;
