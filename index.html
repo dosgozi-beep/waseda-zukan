@@ -465,59 +465,50 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
 @media (min-width:901px) and (max-height:760px){.hxlede{display:none}.hxsub{margin-top:12px}.hxbtns{margin-top:18px}}
 @media (max-width:520px){.hxeye i,.hxeye .vol{display:none}.hxeye{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
-/* hero: three ways in */
+/* hero: two ways in (transparent banners) */
 .hxtour,.hxquiz{display:none!important}
-.hxpr{flex:none;width:min(420px,38vw);display:flex;flex-direction:column;gap:12px;animation:hxup 1s .9s both}
-.pb{position:relative;display:grid;grid-template-columns:118px 1fr;align-items:center;min-height:118px;border-radius:18px;overflow:hidden;text-decoration:none;color:#f6efe2;isolation:isolate;box-shadow:0 24px 44px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
-.pb:before{content:"";position:absolute;inset:0;z-index:-1}
-.pb:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.hxpr{position:relative;flex:none;width:min(470px,40vw);display:flex;flex-direction:column;gap:26px;animation:hxup 1s .9s both}
+.hxpr:before{content:"";position:absolute;inset:-70px -90px -70px -60px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(18,10,8,.72),rgba(18,10,8,.45) 55%,rgba(18,10,8,0) 100%)}
+.pb{position:relative;display:grid;grid-template-columns:190px 1fr;align-items:center;gap:18px;text-decoration:none;color:#f6efe2;background:none;border:0;padding:0;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .pb:hover,.pb:focus-visible{transform:translateY(-3px)}
-.pbq:before{background:linear-gradient(120deg,#f6ead0 0%,#e4cf9d 55%,#c8a96a 100%)}
-.pbq{color:#3a0d16}
-.pbw:before{background:radial-gradient(120% 120% at 0% 100%,#3f5f4c 0%,#24392e 60%,#18251e 100%)}
-.pba:before{background:radial-gradient(120% 120% at 0% 100%,#9a2a3d 0%,#6e1626 55%,#4a0f1a 100%)}
-.pbart{position:relative;height:100%;min-height:118px;overflow:hidden}
-.pbq .qm{position:absolute;left:12px;top:50%;width:96px;height:96px;transform:translateY(-50%);filter:drop-shadow(0 8px 12px rgba(90,50,10,.35));animation:pbspin 14s ease-in-out infinite}
-@keyframes pbspin{0%,100%{transform:translateY(-50%) rotate(-6deg)}50%{transform:translateY(-50%) rotate(6deg)}}
-.pbw svg{position:absolute;inset:10px 8px;width:calc(100% - 16px);height:calc(100% - 20px)}
-.pbw svg .rt{fill:none;stroke:#d8bd84;stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round;animation:pbdash 6s linear infinite}
-.pbw svg circle{fill:#d8bd84}
-@keyframes pbdash{to{stroke-dashoffset:-80}}
-.pbw img{position:absolute;bottom:-4px;height:84%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
-.pbw .w1{left:6px;height:88%}.pbw .w2{left:40px;height:74%}.pbw .w3{left:72px;height:80%}
-.pba .em{position:absolute;left:8px;top:12px;width:40px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));z-index:2}
-.pba .g1,.pba .g2{position:absolute;top:10px;height:210%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-.pba .g1{left:24px}.pba .g2{left:66px;top:14px}
-.pbtx{display:flex;flex-direction:column;gap:3px;padding:14px 18px 14px 6px}
-.pbtx small{font:italic 500 13px var(--latin);letter-spacing:.14em;opacity:.75}
-.pbtx b{font:800 20px var(--serif);letter-spacing:.08em;line-height:1.3}
-.pbtx>span{font-size:12px;line-height:1.6;opacity:.8;letter-spacing:.03em}
-.pbtx em{font-style:normal;font-weight:700;font-size:12.5px;letter-spacing:.12em;margin-top:4px;color:#d8bd84}
-.pbq .pbtx em{color:#7d1d2c}
+.pbart{position:relative;height:150px;overflow:hidden}
+.pbq .pbart{overflow:visible}
+.pbq .qm{position:absolute;left:50%;top:50%;width:132px;height:132px;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));animation:pbspin 14s ease-in-out infinite}
+@keyframes pbspin{0%,100%{transform:translate(-50%,-50%) rotate(-6deg)}50%{transform:translate(-50%,-50%) rotate(6deg)}}
+.pba .pbart{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+.pba .g1,.pba .g2{position:absolute;top:2px;height:300px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));transition:transform .4s}
+.pba .g1{left:-6px;height:290px}.pba .g2{left:86px;top:10px;height:290px}
+.pb:hover .g1{transform:translateY(-3px)}.pb:hover .g2{transform:translateY(-5px)}
+.pbtx{display:flex;flex-direction:column;gap:4px;text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+.pbtx small{display:flex;align-items:center;gap:8px;font:italic 600 15px var(--latin);letter-spacing:.14em;color:#f3dfae}
+.pbtx small .em{width:22px;height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.pbtx b{font:800 25px var(--serif);letter-spacing:.08em;line-height:1.3;color:#fbf4e4}
+.pbtx>span{font-size:13px;line-height:1.7;color:#f1e8d6;letter-spacing:.03em}
+.pbtx em{align-self:flex-start;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.12em;margin-top:8px;padding:8px 16px;border-radius:999px;color:#2a0f12;background:linear-gradient(120deg,#f3e2b5,#c9a75a);text-shadow:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
+.pba .pbtx em{color:#fbf4e4;background:linear-gradient(120deg,#9a2a3d,#6e1626);border:1px solid rgba(216,189,132,.5)}
 .pbtx em i{font-style:normal;display:inline-block;transition:transform .3s}
 .pb:hover .pbtx em i{transform:translateX(4px)}
 @media (min-width:901px){.hxin{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}}
-@media (min-width:901px) and (max-height:760px){.hxpr{gap:8px}.pb{min-height:96px;grid-template-columns:100px 1fr}.pbart{min-height:96px}.pbtx>span{display:none}.pbq .qm{width:78px;height:78px}.pbtx{padding:10px 16px 10px 4px}}
+@media (min-width:901px) and (max-height:760px){.hxpr{gap:14px}.pb{grid-template-columns:150px 1fr}.pbart{height:118px}.pbq .qm{width:104px;height:104px}.pba .g1,.pba .g2{height:230px}.pba .g2{left:70px}.pbtx>span{display:none}.pbtx b{font-size:22px}}
 @media (max-width:900px){
- .hxpr{width:auto;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;animation-delay:.6s}
- .pb{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0;border-radius:16px;text-align:center}
- .pbart{min-height:0;height:78px}
- .pbq .qm{left:50%;width:64px;height:64px;transform:translate(-50%,-50%);animation:none}
- .pbw svg{inset:6px}
- .pbw .w1{left:calc(50% - 46px);height:92%}.pbw .w2{left:calc(50% - 14px);height:78%}.pbw .w3{left:calc(50% + 14px);height:84%}
- .pba .em{left:50%;top:8px;width:30px;transform:translateX(-50%)}
- .pba .g1{left:calc(50% - 50px);height:240%;top:14px}.pba .g2{left:calc(50% + 4px);top:18px;height:240%}
- .pbtx{padding:6px 4px 10px;gap:1px;align-items:center}
- .pbtx small,.pbtx>span{display:none}
- .pbtx b{font-size:14px;letter-spacing:.04em;white-space:nowrap}
- .pbtx em{font-size:10.5px;letter-spacing:.04em;margin-top:2px;white-space:nowrap}
+ .hxpr:before{inset:-30px -20px -20px}
+ .hxpr{width:auto;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;animation-delay:.6s}
+ .pb{grid-template-columns:1fr;gap:6px;justify-items:center;text-align:center}
+ .pbart{height:96px;width:100%}
+ .pbq .qm{width:86px;height:86px;animation:none}
+ .pba .g1,.pba .g2{height:196px}.pba .g1{left:calc(50% - 56px)}.pba .g2{left:calc(50% - 4px)}
+ .pbtx{align-items:center;gap:2px}
+ .pbtx small{display:none}
+ .pbtx>span{display:none}
+ .pbtx b{display:flex;align-items:center;gap:5px;font-size:16px;letter-spacing:.04em;white-space:nowrap}
+ .pbtx em{align-self:center;font-size:11px;letter-spacing:.04em;margin-top:5px;padding:6px 12px;white-space:nowrap}
  .hxbtns,.hxquiz{display:none!important}
  .hxtxt{padding-bottom:0}
  .hxrow{height:clamp(230px,36vh,320px)!important}
  .hxtrack{height:calc(100% - 96px)!important}
 }
-@media (max-width:900px) and (max-height:720px){.hxt{font-size:46px}.hxsub{margin-top:12px}.hxpr{margin-top:14px}.pbart{height:64px}.pbq .qm{width:54px;height:54px}}
-@media (max-width:360px){.pbtx b{font-size:12.5px}.pbtx em{font-size:9.5px}}
+@media (max-width:900px) and (max-height:720px){.hxt{font-size:46px}.hxsub{margin-top:12px}.hxpr{margin-top:14px}.pbart{height:72px}.pbq .qm{width:66px;height:66px}.pba .g1,.pba .g2{height:150px}.pba .g1{left:calc(50% - 44px)}.pba .g2{left:calc(50% - 2px)}}
+@media (max-width:360px){.pbtx b{font-size:14px}.pbtx em{font-size:10px;padding:5px 9px}}
 /* ===== 診断・さがす ===== */
 .find{background:#1b1310;color:#f6efe2;position:relative;overflow:hidden}
 .find:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 10%,rgba(201,164,95,.16),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(125,29,44,.35),transparent 70%);pointer-events:none}
@@ -628,13 +619,9 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #3a322c;font-
     <span class="pbart"><img class="qm" src="img/quiz/qmark.webp?v=2" alt=""></span>
     <span class="pbtx"><small>Personality Type</small><b>早稲田人物診断</b><span>7つの質問で、あなたに近い早稲田の人がわかる</span><em>30秒で診断する <i>→</i></em></span>
    </a>
-   <a class="pb pbw" href="#walk">
-    <span class="pbart"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="rt" d="M10 74 C30 70 28 44 50 46 S70 70 86 52 108 22 112 16"/><circle cx="10" cy="74" r="4"/><circle cx="50" cy="46" r="4"/><circle cx="86" cy="52" r="4"/><circle cx="112" cy="16" r="4"/></svg><img class="w1" src="img/p/okuma.webp" alt=""><img class="w2" src="img/p/tsubouchi.webp" alt=""><img class="w3" src="img/p/ono.webp" alt=""></span>
-    <span class="pbtx"><small>Campus Walk</small><b>人物さんぽ</b><span>地図を片手に、キャンパスの銅像や胸像に会いに行く</span><em>地図でめぐる <i>→</i></em></span>
-   </a>
    <a class="pb pba" href="https://dosgozi-beep.github.io/waseda-tour-pocket/">
-    <span class="pbart"><img class="em" src="img/tour/emblem.webp" alt=""><img class="g1" src="img/g/f.webp" alt=""><img class="g2" src="img/g/m.webp" alt=""></span>
-    <span class="pbtx"><small>Audio Guide</small><b>音声ガイド</b><span>イヤホンをつけて、案内役のキャラクターと歩く</span><em>聴きながら歩く <i>↗</i></em></span>
+    <span class="pbart"><img class="g1" src="img/g/f.webp" alt=""><img class="g2" src="img/g/m.webp" alt=""></span>
+    <span class="pbtx"><small><img class="em" src="img/tour/emblem.webp" alt="">Audio Guide</small><b>音声ガイド</b><span>イヤホンをつけて、案内役のキャラクターと歩く</span><em>聴きながら歩く <i>↗</i></em></span>
    </a>
   </div>
  </div>
