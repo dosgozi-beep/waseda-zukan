@@ -61,7 +61,7 @@ h1{margin:4px 0 0;font:800 clamp(38px,10vw,60px)/1.15 var(--serif);letter-spacin
 .stats{display:flex;justify-content:center;gap:22px;margin:16px 0 0;font-size:12px;letter-spacing:.1em;color:var(--mute)}
 .stats b{display:block;font:500 28px/1 var(--latin);color:var(--gold2)}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 0;text-align:left}
-.mode{position:relative;overflow:hidden;border:0;border-radius:22px;padding:20px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -24px #000;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;text-align:left}
+.mode{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;position:relative;overflow:hidden;border:0;border-radius:22px;padding:20px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -24px #000;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;text-align:left}
 .mode:hover,.mode:focus-visible{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(231,207,152,.6),0 26px 50px -24px #000}
 .mode.deep{background:linear-gradient(160deg,#8a2234,#4a0f1a);box-shadow:inset 0 0 0 1px rgba(231,207,152,.45),0 24px 44px -20px rgba(90,10,25,.9)}
 .mode .tag{display:inline-block;padding:2px 10px;border-radius:999px;font:700 11px var(--sans);letter-spacing:.14em;background:rgba(231,207,152,.16);color:var(--gold2)}
@@ -74,13 +74,18 @@ h1{margin:4px 0 0;font:800 clamp(38px,10vw,60px)/1.15 var(--serif);letter-spacin
 .mode.deep p{color:rgba(255,240,225,.8)}
 .mode ul{list-style:none;margin:10px 0 0;padding:0;font-size:12px;line-height:1.9}
 .mode ul li:before{content:"✦ ";color:var(--gold2)}
-.mode .go{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 14px;border-radius:999px;font:700 13.5px var(--sans);letter-spacing:.1em;background:rgba(255,255,255,.1)}
+.mode .go{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:10px 14px;border-radius:999px;font:700 13.5px var(--sans);letter-spacing:.1em;background:rgba(255,255,255,.1)}
 .mode.deep .go{background:linear-gradient(120deg,#f6e4b6,#c9a75a);color:#3a0d16}
 .mode .go i{font-style:normal;transition:transform .3s}.mode:hover .go i{transform:translateX(4px)}
 .mode>*{position:relative}.mode .mbg,.mode .shine{position:absolute!important}
 .mode .mbg{inset:0;background:center 40%/cover no-repeat;opacity:.28;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
-.mode .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
-.mode .strip img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(231,207,152,.35)}
+.mode .tag{align-self:flex-start}
+.mode .t{min-height:0}
+.mode p{min-height:3.4em}
+.mode .art{display:block;height:92px;margin:12px 0 14px}
+.mode .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.mode .strip img{width:100%;height:92px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(231,207,152,.35)}
+.mode .qart img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:8px;box-shadow:0 0 0 1px rgba(231,207,152,.35)}
 .mode .shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
 @keyframes shine{60%,100%{transform:translateX(100%)}}
 .prev{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12.5px;color:var(--mute);text-decoration:none}
@@ -192,7 +197,7 @@ footer a{color:var(--gold2)}
 .stage{margin-bottom:30px}
 @media (max-width:620px){.stage{width:min(150px,40vw)}.stage .medal{width:56px;right:-26px}.kick{margin-top:8px;font-size:13px}.lead{font-size:13.5px;margin-top:8px}.stats{display:none}
  .modes{gap:10px;margin-top:18px}.mode{padding:14px 12px 12px;border-radius:18px}.mode .t{margin:8px 0 0;flex-wrap:wrap;gap:4px}.mode .t b{font-size:18px}.mode .t span{font-size:24px}
- .mode p{font-size:11.5px;line-height:1.6}.mode ul{display:none}.mode .go{margin-top:10px;padding:8px 10px;font-size:12px;letter-spacing:.04em}.card .fig{height:240px}}
+ .mode p{font-size:11.5px;line-height:1.6}.mode ul{display:none}.mode p{min-height:4.9em}.mode .art{height:58px;margin:10px 0 12px}.mode .strip{gap:3px}.mode .strip img{height:58px;border-radius:4px}.mode .go{margin-top:auto;padding:8px 10px;font-size:12px;letter-spacing:.04em}.card .fig{height:240px}}
 @media (min-width:621px){.home{padding-top:0}.stage{width:168px;margin-bottom:26px}.kick{margin-top:6px}.stats{margin-top:10px}.modes{margin-top:18px}.mode{padding:16px 18px 14px}.mode ul{margin-top:6px}}
 @media (max-width:620px) and (max-height:720px){.stage{width:118px;margin-bottom:24px}.stage .medal{width:46px;right:-22px}h1{font-size:34px}}
 @media (min-width:621px) and (max-height:960px){h1{font-size:46px}.mode ul{display:none}.stage{width:128px}.stage .medal{width:56px;right:-24px}.stats{display:none}.lead{margin-top:6px}}
@@ -211,8 +216,8 @@ footer a{color:var(--gold2)}
  <p class="lead"><span class="ib">あなたの中に、</span><span class="ib">どの早稲田人がいる？</span><br><span class="ib">キャンパスに名前が残る<b>11人</b>から、</span><span class="ib">あなたにいちばん近い一人を見つけます。</span></p>
  <div class="stats"><div><b>11</b>タイプ</div><div><b>6</b>つの軸</div><div><b>38</b>の質問</div></div>
  <div class="modes">
-  <button class="mode" data-mode="quick"><span class="mbg" style="background-image:url(img/ch1.webp)"></span><span class="shine"></span><span class="tag">QUICK</span><span class="t"><b>簡単診断</b><span>1<small>分</small></span></span><p><span class="ib">8つの質問で、</span><span class="ib">まずは気軽に。</span><span class="ib">友だちと</span><span class="ib">見せあうなら</span><span class="ib">こちら。</span></p><ul><li>8問・約1分</li><li>あなたのタイプとシンクロ率</li></ul><span class="go">はじめる <i>→</i></span></button>
-  <button class="mode deep" data-mode="deep"><span class="shine"></span><span class="tag">DEEP</span><span class="t"><b>本格診断</b><span>5<small>分</small></span></span><p><span class="ib">入学から卒業まで、</span><span class="ib">5つの章をたどる30問。</span><span class="ib">あなたを深く</span><span class="ib">分析します。</span></p><ul><li>6つの軸のグラフ</li><li>あなたの早稲田人「成分」</li><li>強み・落とし穴・相性</li></ul><span class="strip" aria-hidden="true"><img src="img/ch1.webp" alt=""><img src="img/ch2.webp" alt=""><img src="img/ch3.webp" alt=""><img src="img/ch4.webp" alt=""><img src="img/ch5.webp" alt=""></span><span class="go">本格的にはじめる <i>→</i></span></button>
+  <button class="mode" data-mode="quick"><span class="shine"></span><span class="tag">QUICK</span><span class="t"><b>簡単診断</b><span>1<small>分</small></span></span><p><span class="ib">8つの質問で、</span><span class="ib">まずは気軽に。</span><span class="ib">友だちと</span><span class="ib">見せあうなら</span><span class="ib">こちら。</span></p><ul><li>8問・約1分</li><li>あなたのタイプとシンクロ率</li><li>結果を画像でシェア</li></ul><span class="art qart" aria-hidden="true"><img src="img/quick.webp" alt=""></span><span class="go">はじめる <i>→</i></span></button>
+  <button class="mode deep" data-mode="deep"><span class="shine"></span><span class="tag">DEEP</span><span class="t"><b>本格診断</b><span>5<small>分</small></span></span><p><span class="ib">入学から卒業まで、</span><span class="ib">5つの章をたどる30問。</span><span class="ib">あなたを深く</span><span class="ib">分析します。</span></p><ul><li>6つの軸のグラフ</li><li>あなたの早稲田人「成分」</li><li>強み・落とし穴・相性</li></ul><span class="art strip" aria-hidden="true"><img src="img/ch1.webp" alt=""><img src="img/ch2.webp" alt=""><img src="img/ch3.webp" alt=""><img src="img/ch4.webp" alt=""><img src="img/ch5.webp" alt=""></span><span class="go">本格的にはじめる <i>→</i></span></button>
  </div>
  <div id="prevBox"></div>
  <div class="howto"><div><b>1</b>質問に直感で答える</div><div><b>2</b>11人と照らしあわせ</div><div><b>3</b>キャンパスで会いに行く</div></div>
